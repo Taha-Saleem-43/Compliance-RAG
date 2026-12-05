@@ -1,0 +1,112 @@
+name: policy-rag
+x-app: &app
+  image: policy-rag:local
+  build: .
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+    interval: 15s
+    timeout: 5s
+    retries: 5
+    start_period: 120s
+x-qdrant: &qdrant
+  image: qdrant/qdrant:v1.14.1
+  environment:
+    QDRANT__CLUSTER__ENABLED: "true"
+  restart: unless-stopped
+services:
+  gateway:
+    <<: *app
+    environment:
+      ROLE: gateway
+    volumes:
+      - state:/state
+  embedding:
+    <<: *app
+    environment:
+      ROLE: embedding
+    volumes: ["models:/models"]
+  offline_embedding:
+    <<: *app
+    environment:
+      ROLE: offline_embedding
+    volumes: ["models:/models"]
+  retrieval:
+    <<: *app
+    environment:
+      ROLE: retrieval
+      MIN_SCORE: ${MIN_SCORE:-0.35}
+    volumes:
+      - state:/state
+  generation:
+    <<: *app
+    environment:
+      ROLE: generation
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      PRICE_INPUT_PER_M: ${PRICE_INPUT_PER_M:-0}
+      PRICE_OUTPUT_PER_M: ${PRICE_OUTPUT_PER_M:-0}
+  ingestion:
+    <<: *app
+    environment:
+      ROLE: ingestion
+      CHUNK_SIZE: ${CHUNK_SIZE:-512}
+      OVERLAP: ${OVERLAP:-0.10}
+    volumes:
+      - state:/state
+      - ${DATA_DIR:-./data/candidate}:/data:ro
+  qdrant1:
+    <<: *qdrant
+    command: ["./qdrant", "--uri", "http://qdrant1:6335"]
+    volumes: ["qdrant1:/qdrant/storage"]
+  qdrant2:
+    <<: *qdrant
+    command: ["./qdrant", "--uri", "http://qdrant2:6335", "--bootstrap", "http://qdrant1:6335"]
+    volumes: ["qdrant2:/qdrant/storage"]
+    depends_on: [qdrant1]
+  qdrant3:
+    <<: *qdrant
+    command: ["./qdrant", "--uri", "http://qdrant3:6335", "--bootstrap", "http://qdrant1:6335"]
+    volumes: ["qdrant3:/qdrant/storage"]
+    depends_on: [qdrant1]
+  router:
+    image: haproxy:3.0-alpine
+    volumes: ["./ops/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro"]
+    ports: ["127.0.0.1:8000:8000"]
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.4.1
+    volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "./ops/alerts.yml:/etc/prometheus/alerts.yml:ro","prom:/prometheus"]
+    ports: ["127.0.0.1:9090:9090"]
+  storage-metrics:
+    image: policy-rag:local
+    command: ["python","/metrics/storage.py"]
+    volumes: ["./ops/storage.py:/metrics/storage.py:ro","qdrant1:/storage/qdrant1:ro","qdrant2:/storage/qdrant2:ro","qdrant3:/storage/qdrant3:ro"]
+  loki:
+    image: grafana/loki:3.5.1
+    volumes: ["logs:/loki"]
+  alloy:
+    image: grafana/alloy:v1.9.1
+    command: ["run","/etc/alloy/config.alloy"]
+    volumes: ["./ops/config.alloy:/etc/alloy/config.alloy:ro","/var/run/docker.sock:/var/run/docker.sock:ro"]
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.2
+    privileged: true
+    volumes: ["/:/rootfs:ro","/var/run:/var/run:ro","/sys:/sys:ro","/var/lib/docker:/var/lib/docker:ro"]
+  grafana:
+    image: grafana/grafana:12.0.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Set GRAFANA_PASSWORD in .env}
+    ports: ["127.0.0.1:3000:3000"]
+    volumes: ["./ops/provisioning:/etc/grafana/provisioning:ro","./ops/dashboards:/dashboards:ro","graf:/var/lib/grafana"]
+volumes:
+  qdrant1: {}
+  qdrant2: {}
+  qdrant3: {}
+  state: {}
+  models: {}
+  prom: {}
+  graf: {}
+  logs: {}
+

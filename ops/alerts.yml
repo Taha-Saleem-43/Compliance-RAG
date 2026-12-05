@@ -1,0 +1,13 @@
+groups:
+- name: insurance
+  rules:
+  - alert: HighP95Latency
+    expr: histogram_quantile(0.95, sum by (le) (rate(rag_request_seconds_bucket{service="gateway",route="/query"}[5m]))) > 10
+    for: 2m
+  - alert: HighErrorRate
+    expr: sum(rate(rag_request_seconds_count{service="gateway",status=~"5.."}[5m])) / sum(rate(rag_request_seconds_count{service="gateway"}[5m])) > 0.05
+    for: 2m
+  - alert: ServiceUnavailable
+    expr: (sum(up{job="gateway"}) == 0 or absent(up{job="gateway"})) or (sum(up{job="embedding"}) == 0 or absent(up{job="embedding"})) or (sum(up{job="offline_embedding"}) == 0 or absent(up{job="offline_embedding"})) or (sum(up{job="retrieval"}) == 0 or absent(up{job="retrieval"})) or (sum(up{job="generation"}) == 0 or absent(up{job="generation"})) or (sum(up{job="ingestion"}) == 0 or absent(up{job="ingestion"})) or (sum(up{job="qdrant"}) == 0 or absent(up{job="qdrant"}))
+    for: 1m
+

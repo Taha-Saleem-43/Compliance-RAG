@@ -1,0 +1,93 @@
+[
+  {
+    "chunk_size": 512,
+    "overlap": 0.1,
+    "top_k": 3,
+    "documents": 5,
+    "questions": 40,
+    "chunks": 98,
+    "vector_bytes": 150528,
+    "embedding_build_seconds": 118.086206400003,
+    "mean_page_recall": 0.6083333333333333,
+    "mean_chunk_page_precision": 0.29166666666666663,
+    "mean_exact_search_ms": 5.676984999809065
+  },
+  {
+    "chunk_size": 512,
+    "overlap": 0.1,
+    "top_k": 5,
+    "documents": 5,
+    "questions": 40,
+    "chunks": 98,
+    "vector_bytes": 150528,
+    "embedding_build_seconds": 118.086206400003,
+    "mean_page_recall": 0.6916666666666667,
+    "mean_chunk_page_precision": 0.22,
+    "mean_exact_search_ms": 0.028272500367165776
+  },
+  {
+    "chunk_size": 512,
+    "overlap": 0.1,
+    "top_k": 10,
+    "documents": 5,
+    "questions": 40,
+    "chunks": 98,
+    "vector_bytes": 150528,
+    "embedding_build_seconds": 118.086206400003,
+    "mean_page_recall": 0.8291666666666667,
+    "mean_chunk_page_precision": 0.1475,
+    "mean_exact_search_ms": 0.04507500025283662
+  },
+  {
+    "chunk_size": 256,
+    "overlap": 0.1,
+    "top_k": 5,
+    "documents": 5,
+    "questions": 40,
+    "chunks": 163,
+    "vector_bytes": 250368,
+    "embedding_build_seconds": 77.07931819999794,
+    "mean_page_recall": 0.8166666666666667,
+    "mean_chunk_page_precision": 0.29000000000000004,
+    "mean_exact_search_ms": 0.5927424999754294
+  },
+  {
+    "chunk_size": 1024,
+    "overlap": 0.1,
+    "top_k": 5,
+    "documents": 5,
+    "questions": 40,
+    "chunks": 65,
+    "vector_bytes": 99840,
+    "embedding_build_seconds": 84.5982819000019,
+    "mean_page_recall": 0.6833333333333333,
+    "mean_chunk_page_precision": 0.18000000000000002,
+    "mean_exact_search_ms": 0.0211249999665597
+  },
+  {
+    "chunk_size": 512,
+    "overlap": 0,
+    "top_k": 5,
+    "documents": 5,
+    "questions": 40,
+    "chunks": 97,
+    "vector_bytes": 148992,
+    "embedding_build_seconds": 117.05044759999873,
+    "mean_page_recall": 0.6791666666666667,
+    "mean_chunk_page_precision": 0.20500000000000002,
+    "mean_exact_search_ms": 0.04059000029883464
+  },
+  {
+    "chunk_size": 512,
+    "overlap": 0.2,
+    "top_k": 5,
+    "documents": 5,
+    "questions": 40,
+    "chunks": 99,
+    "vector_bytes": 152064,
+    "embedding_build_seconds": 112.38023980000071,
+    "mean_page_recall": 0.6166666666666667,
+    "mean_chunk_page_precision": 0.22,
+    "mean_exact_search_ms": 0.09654499972384656
+  }
+]

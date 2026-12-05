@@ -1,0 +1,99 @@
+import json
+import tempfile
+import unittest
+from collections import Counter
+from pathlib import Path
+from unittest.mock import patch
+import httpx
+
+from fastapi import HTTPException
+from fastapi.testclient import TestClient
+
+from rag import answer, index, common, service
+from rag.documents import chunks
+
+
+class PipelineTests(unittest.TestCase):
+    def test_provider_unavailable_has_bounded_retries(self):
+        calls = []
+        def unavailable(req):
+            calls.append(req)
+            return httpx.Response(503,json={"error":"temporarily unavailable"})
+        with httpx.Client(transport=httpx.MockTransport(unavailable)) as client:
+            with patch.object(common,"client",client), patch.object(common.time,"sleep"):
+                with self.assertRaises(HTTPException) as caught:
+                    common.call("POST","https://provider.invalid/example",{})
+        self.assertEqual(caught.exception.status_code,503)
+        self.assertEqual(len(calls),2)
+
+    def test_invalid_pdf_is_never_published(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            path=root/"broken.pdf"
+            path.write_bytes(b"invalid PDF")
+            with patch.object(common,"STATE",root),patch.object(index,"DATA",root):
+                with self.assertRaises(RuntimeError):
+                    index.index(path)
+                self.assertEqual(service.catalog(),[])
+
+    def test_token_coverage_and_overlap(self):
+        for size in (256,512,1024):
+            for fraction in (0,.1,.2):
+                source = "flood "*1200
+                parts = list(chunks(source,size,fraction,index.TOKENIZER))
+                self.assertEqual(len(parts[0][1].split()),size)
+                self.assertEqual(sum(len(t.split()) for _,t in parts)-(len(parts)-1)*int(size*fraction),1200)
+
+    def test_invalid_citations_fail_closed(self):
+        with patch.object(answer,"completion",return_value=({"claims":[{"text":"wrong","evidence":[0]}]}, {}, 0)):
+            with self.assertRaises(HTTPException):
+                answer.generate("coverage?",[dict(source="a",page=1,text="evidence")])
+
+    def test_missing_context_abstains_without_provider(self):
+        with patch.object(answer,"completion",side_effect=AssertionError):
+            self.assertTrue(answer.generate("no match?",[])["abstained"])
+
+    def test_gateway_response(self):
+        context=dict(source="motor.pdf",page=1,text="Flood covered",document_id="abc")
+        with patch.object(service,"internal",side_effect=[{"contexts":[context]},
+                 {"answer":"Flood is covered [1]","citations":[{"number":1}],"abstained":False}]):
+            res=TestClient(service.app).post("/query",json={"question":"Flood?","include_context":True})
+        self.assertEqual(res.status_code,200)
+        self.assertEqual(res.json()["request_id"],res.headers["X-Request-ID"])
+        self.assertEqual(res.json()["contexts"],[context])
+        self.assertGreaterEqual(res.json()["latency_seconds"],0)
+
+    def test_gateway_rejects_empty_question(self):
+        self.assertEqual(TestClient(service.app).post("/query",json={"question":"  "}).status_code,422)
+
+    def test_duplicate_and_failed_replacement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            path=root/"policy.txt"
+            path.write_text("An approved flood policy.")
+            with patch.object(common,"STATE",root),patch.object(index,"DATA",root),patch.object(index,"internal",return_value={"vectors":[[1]]}),patch.object(index,"call") as upsert:
+                index.index(path)
+                old=service.catalog()
+                index.index(path)
+                duplicate=root/"alias.txt"
+                duplicate.write_bytes(path.read_bytes())
+                index.index(duplicate)
+                self.assertEqual(upsert.call_count,1)
+                self.assertEqual(len(service.catalog()),1)
+                path.write_text("A changed policy.")
+                upsert.side_effect=RuntimeError()
+                with self.assertRaises(RuntimeError):
+                    index.index(path)
+                self.assertEqual(service.catalog()[0][0],old[0][0])
+
+    def test_reference_set(self):
+        rows=[json.loads(s) for s in Path("eval/questions.jsonl").read_text(encoding="utf8").splitlines()]
+        self.assertEqual(Counter(r["category"] for r in rows),dict(simple=15,conditional=10,cross=10,exclusions=5,unanswerable=5,irrelevant=5))
+        import pymupdf
+        for r in rows:
+            if r["category"]=="cross":
+                self.assertGreaterEqual(len({s["source"] for s in r["sources"]}),2)
+            for s in r["sources"]:
+                with pymupdf.open(Path("data/candidate")/s["source"]) as pdf:
+                    self.assertTrue(1<=s["page"]<=len(pdf))
+

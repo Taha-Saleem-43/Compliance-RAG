@@ -1,0 +1,36 @@
+# Engineering and evaluation report
+
+## Corpus and publication
+
+The assignment's candidate UBL snapshot has 62 PDF pages across five files. Motor, home and personal accident require OCR. Ingestion records page, source, document hash, section label and chunk ID. Most clauses are page-local. Tables, OCR errors, Urdu text and clauses that span pages can weaken retrieval. A heading inferred from OCR can be noisy, so the primary citation locator is the PDF page.
+
+Both embedding services use the same BGE-small English model, 384-dimensional normalized vectors and tokenizer offsets. Longer chunks are encoded in subwindows of 480 tokens and pooled. Separate embedding pools isolate ingestion from interactive queries. Content-derived point IDs make upserts retryable. Atomic catalog publication keeps partial versions out of search. Retired vectors persist until maintenance, so physical point count can exceed the active chunk count.
+
+## Candidate retrieval experiment
+
+The controlled experiment measured exact cosine search over real BGE embeddings for all 40 answerable reference questions. A retrieved chunk counted as a page match when its source and page were in the question's references. Recall measures the fraction of distinct expected pages recovered per question. Precision measures the fraction of returned chunks on those pages. The experiment excludes the live service's document-diversity heuristic. These measurements describe page retrieval only. The raw [study output](results/retrieval-study.json) includes build time, vector memory and search timing.
+
+| Tokens | Overlap | Top-k | Mean page recall | Mean chunk page precision |
+|---:|---:|---:|---:|---:|
+| 256 | 10% | 5 | .817 | .290 |
+| 512 | 10% | 3 | .608 | .292 |
+| 512 | 10% | 5 | .692 | .220 |
+| 512 | 10% | 10 | .829 | .147 |
+| 1024 | 10% | 5 | .683 | .180 |
+| 512 | 0% | 5 | .679 | .205 |
+| 512 | 20% | 5 | .617 | .220 |
+
+At fixed top-k and overlap, 256-token chunks recovered more reference pages than 512 or 1,024. They produced 163 vectors, compared with 98 and 65 respectively. Raising top-k from 5 to 10 at 512 tokens recovered more evidence but lowered page precision and increased the amount of text available to send to the model. More overlap did not consistently improve recall. Small differences in in-memory search timing are sensitive to warm-up and host load. Network, Qdrant and LLM latency must be measured through the live gateway.
+
+## Reliability and scale
+
+Nine regression tests passed. They cover token overlap, duplicate upserts, failed replacement publication, malformed PDFs, bounded provider retries, invalid citations, empty-context abstention, gateway validation and reference integrity. In the live cluster both shards had two active copies and all three peers were present. Prometheus scraped every application role and Qdrant peer. Loki listed logs for all six application services. A live question about flood damage returned a citation to the private car wording on page 1. [Saved response](results/live-example.json)
+
+The first unpaced live evaluation attempted all 50 questions at top-k 5. Only one completed both required stages or its abstention check. Forty requests returned an HTTP error, eight failed during provider judging and one judge result failed validation. The provider reported a token limit of 8,000 and returned HTTP 429 under repeated calls. Aggregate semantic scores from this run would be misleading. The raw errors are retained to demonstrate this operational limit. [Unpaced run](results/evaluation.json)
+
+For a live fault demonstration, scale embedding to two, issue repeated queries, pause one embedding instance and observe HAProxy health and request IDs. Resume it before the next scenario. Inspect Qdrant's collection cluster state to verify shard replicas are active before stopping one peer. Query the surviving peers and restore the stopped node. For ingestion failure, add a disposable malformed PDF to the watched directory, check the failure log, then remove the fixture. Add an identical copy of a valid policy and compare active revisions and physical vector counts. Select an unrelated question from the evaluation set for the abstention demonstration.
+
+## Reproducibility and limits
+
+Prometheus histograms separate end-to-end and stage latency. Provider token prices come from environment configuration, and estimates assume uncached input pricing. Account quotas constrain live experiments. A 429, timeout or unavailable model is a service failure and is counted separately from a correct abstention. The evaluator reports macro averages on successfully graded cases alongside error counts. Compare results only after checking the denominator. For public submission the deployment owner must provide the approved dataset identity, human reference review and a hosted URL accessible to the examiner.
+
