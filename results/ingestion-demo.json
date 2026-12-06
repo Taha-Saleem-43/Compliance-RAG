@@ -1,0 +1,10 @@
+{
+  "query_id": "09951c65-3d58-4511-8087-20c154a78191",
+  "cited_answer": "Yes, the policy covers flooding. [1]",
+  "query_latency_seconds": 0.9690544149998459,
+  "query_during_indexing": true,
+  "invalid_document_logged": true,
+  "input_copies": 2,
+  "physical_points": 12,
+  "chunks_per_copy": 12
+}

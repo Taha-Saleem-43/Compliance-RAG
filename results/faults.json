@@ -1,0 +1,12 @@
+{
+  "embedding_paused": {
+    "request_id": "e3ff086d-bc8a-476a-abf6-89c9aa380d95",
+    "latency": 1.8870270350000737,
+    "answer": "Yes, the policy covers flooding. [1]"
+  },
+  "qdrant1_paused": {
+    "request_id": "30815f9f-5dfe-4b08-9b12-753492763ebd",
+    "latency": 1.6432264320001195,
+    "answer": "Yes, the policy covers flooding. [1]"
+  }
+}
