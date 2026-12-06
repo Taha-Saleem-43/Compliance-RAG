@@ -1,5 +1,7 @@
 # Insurance policy question answering
 
+[Published evaluation dashboard](https://taha-saleem-43.github.io/Compliance-RAG/) · [GitHub repository](https://github.com/Taha-Saleem-43/Compliance-RAG)
+
 This project implements the two RAG pipelines in the MLOps assignment. The bundled development corpus contains five UBL policy wordings, including three image-only PDFs. The offline worker applies English OCR to scanned pages. Document references use **one-based PDF page numbers**.
 
 ## Deploy
@@ -69,6 +71,7 @@ python -m unittest discover -s tests
 python -m eval.run --workers 1 --out results/evaluation.json
 python -m scripts.experiments --workers 1
 python -m scripts.benchmark --mode simulated --seconds 60
+python -m scripts.benchmark --mode simulated --scale-service gateway --seconds 15
 ```
 
 The [50-case reference set](eval/questions.jsonl) contains 15 factual, 10 conditional, 10 cross-document, 5 exclusion, 5 unanswerable and 5 irrelevant questions. Each answerable case identifies the document and page. A human reviewer should sign off on these references against the instructor's edition. For another snapshot, provide matching references with `--questions` and pass the same corpus directory to `scripts.experiments --data`.
@@ -78,6 +81,10 @@ The evaluator stores per-question answers, citations' retrieval identifiers, app
 ```sh
 docker compose up -d --scale gateway=1 --scale embedding=1 --scale retrieval=1 --scale generation=1 generation gateway embedding retrieval
 ```
+
+To run the evaluator inside its own container, use `docker compose --profile tools run --rm evaluate`. For a lower-memory quality study, install `qdrant-client==1.14.3` in the Python environment and run `python -m eval.local_quality`. The latter uses an in-process Qdrant collection and real provider calls. Set `JUDGE_MODEL` to a separately available judge model and configure `EVAL_INTERVAL` in seconds to respect the provider's token limit. Its measurements exclude service networking and load balancing.
+
+The online retriever expands the candidate pool for explicitly named products, then combines vector similarity with a BM25 term score and selects evidence from each matched product for comparisons. Evaluation prompts and reference answers are separate from indexing and serving.
 
 [Technical report and measured results](REPORT.md) · [Candidate source index](https://ublinsurers.com/media/policy-wordings)
 

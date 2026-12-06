@@ -12,6 +12,7 @@ from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from .common import (ROLE, MODEL, call, db, duration, hits, internal, log, new_id, qurl,
                      request_id, stage)
 from .answer import generate
+from .ranking import order, product_revisions
 
 encoder = None
 stop = threading.Event()
@@ -133,16 +134,12 @@ if ROLE == "retrieval":
                     filter={"must":[{"key":"revision","match":{"any":revisions}}]}))
             return [dict(**{**h["payload"],"source":names[h["payload"]["revision"]]},id=h["id"],score=h["score"])
                     for h in result["result"] if h["score"] >= float(os.getenv("MIN_SCORE","0.35"))]
-        ranked = search(list(names),query.top_k)
-        words = set(re.findall(r"[a-z]+",query.question.lower()))
-        ignored = {"policy","wording","insurance","air","travel","the","and","a","of","countries"}
-        groups = [rev for rev,name in names.items() if words & (set(re.findall("[a-z]+",name.lower()))-ignored)]
-        # The publisher's international-travel filename omits its product name.
-        if "international" in words:
-            groups += [rev for rev,name in names.items() if "scheduleex" in name.lower()]
-        if len(set(groups)) > 1:
-            anchors = [h for rev in dict.fromkeys(groups) for h in search([rev],1)]
-            ranked = list({h["id"]:h for h in anchors+ranked}.values())[:query.top_k]
+        window = max(20,3*query.top_k)
+        candidates = search(list(names),window)
+        groups = product_revisions(query.question,names)
+        for revision in groups:
+            candidates.extend(search([revision],window))
+        ranked = order(query.question,candidates,groups,query.top_k)
         hits.observe(len(ranked))
         log("retrieval",document_ids=list(dict.fromkeys(h["document_id"] for h in ranked)))
         return {"contexts":ranked}

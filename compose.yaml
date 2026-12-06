@@ -1,7 +1,7 @@
 name: policy-rag
 x-app: &app
   image: policy-rag:local
-  build: .
+  pull_policy: never
   restart: unless-stopped
   healthcheck:
     test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
@@ -17,6 +17,7 @@ x-qdrant: &qdrant
 services:
   gateway:
     <<: *app
+    build: .
     environment:
       ROLE: gateway
     volumes:
@@ -83,6 +84,19 @@ services:
     image: policy-rag:local
     command: ["python","/metrics/storage.py"]
     volumes: ["./ops/storage.py:/metrics/storage.py:ro","qdrant1:/storage/qdrant1:ro","qdrant2:/storage/qdrant2:ro","qdrant3:/storage/qdrant3:ro"]
+  evaluate:
+    image: policy-rag:local
+    profiles: [tools]
+    command: ["python","-m","eval.run","--base","http://router:8000","--workers","1"]
+    environment:
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      JUDGE_API_KEY: ${JUDGE_API_KEY:-}
+      JUDGE_BASE_URL: ${JUDGE_BASE_URL:-}
+      JUDGE_MODEL: ${JUDGE_MODEL:-}
+      EVAL_INTERVAL: ${EVAL_INTERVAL:-16}
+    volumes: ["./eval:/app/eval:ro","./results:/app/results"]
   loki:
     image: grafana/loki:3.5.1
     volumes: ["logs:/loki"]

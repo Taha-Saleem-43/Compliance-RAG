@@ -11,9 +11,21 @@ from fastapi.testclient import TestClient
 
 from rag import answer, index, common, service
 from rag.documents import chunks
+from rag.ranking import order, product_revisions
 
 
 class PipelineTests(unittest.TestCase):
+    def test_policy_comparison_keeps_distinct_evidence(self):
+        names={"d":"Domestic-Air-Travel-Policy-Wording.pdf","i":"Policy-Wording-ScheduleEx.-Countries.pdf"}
+        question="Compare domestic and international maximum trip duration"
+        groups=product_revisions(question,names)
+        self.assertCountEqual(groups,["d","i"])
+        passages=[dict(id=1,revision="d",score=.88,text="Maximum trip duration is seven days."),
+                  dict(id=2,revision="d",score=.87,text="Trip duration starts at home."),
+                  dict(id=3,revision="i",score=.69,text="Maximum international trip duration depends on the programme.")]
+        ranked=order(question,passages+[passages[0]],groups,2)
+        self.assertEqual({p["revision"] for p in ranked},{"d","i"})
+
     def test_provider_unavailable_has_bounded_retries(self):
         calls = []
         def unavailable(req):

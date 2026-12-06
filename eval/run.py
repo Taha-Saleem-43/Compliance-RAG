@@ -56,6 +56,17 @@ def score(row, base, k, ask=None):
     return output
 
 
+def summarize(scores,k):
+    summary = dict(cases=len(scores),errors=sum("error" in r for r in scores),top_k=k)
+    for key in ("latency","context_precision","recall","faithfulness","relevancy","correctness","cost_usd"):
+        values = [r[key] for r in scores if key in r and "error" not in r]
+        summary[key] = statistics.mean(values) if values else None
+    for category in ("unanswerable","irrelevant"):
+        group = [r for r in scores if r["category"]==category]
+        summary[category+"_abstention"] = sum(r.get("correct_abstention",0) for r in group)/len(group) if group else None
+    return summary
+
+
 def evaluate(path,base,k,workers,out,ask=None,snapshot=None):
     settings = Path(".env")
     if settings.is_file():
@@ -87,13 +98,7 @@ def evaluate(path,base,k,workers,out,ask=None,snapshot=None):
             scores.append(result)
             print(result["id"], result.get("error","graded"),flush=True)
             out.with_suffix(".partial.json").write_text(json.dumps(scores,indent=2),encoding="utf8")
-    summary = dict(cases=len(rows),errors=sum("error" in r for r in scores),top_k=k)
-    for key in ("latency","context_precision","recall","faithfulness","relevancy","correctness","cost_usd"):
-        values = [r[key] for r in scores if key in r and "error" not in r]
-        summary[key] = statistics.mean(values) if values else None
-    for category in ("unanswerable","irrelevant"):
-        group = [r for r in scores if r["category"]==category]
-        summary[category+"_abstention"] = sum(r.get("correct_abstention",0) for r in group)/len(group) if group else None
+    summary = summarize(scores,k)
     out = Path(out)
     out.parent.mkdir(parents=True,exist_ok=True)
     settings = dict(generator=os.getenv("LLM_MODEL"),judge=os.getenv("JUDGE_MODEL") or os.getenv("LLM_MODEL"),

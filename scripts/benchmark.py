@@ -41,18 +41,21 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--mode",choices=["real","simulated"],required=True)
     p.add_argument("--seconds",type=int,default=60)
+    p.add_argument("--scale-service",choices=ROLES,help="Scale one service while holding the other stages at one replica")
     a=p.parse_args()
     if a.seconds<15:
         p.error("Use at least 15 seconds to cover multiple Prometheus scrapes")
     compose=["docker","compose","-f","compose.yaml"]
     if a.mode=="simulated":
         compose+=["-f","compose.simulated.yaml"]
-    out=ROOT/"results"/("load-"+a.mode)
+    suffix="-"+a.scale_service if a.scale_service else ""
+    out=ROOT/"results"/("load-"+a.mode+suffix)
     out.mkdir(parents=True,exist_ok=True)
     rows=[]
     for count in (1,2,4):
-        scale=[v for role in ROLES for v in ("--scale",f"{role}={count}")]
-        subprocess.run(compose+["up","-d","--wait",*scale],check=True)
+        scale=[v for role in ROLES for v in ("--scale",f"{role}={count if not a.scale_service or a.scale_service==role else 1}")]
+        services=ROLES+(["mock-llm"] if a.mode=="simulated" else [])
+        subprocess.run(compose+["up","-d","--wait","--wait-timeout","240",*scale,*services],check=True)
         if not json.load(urlopen("http://localhost:8000/documents",timeout=5)):
             raise RuntimeError("Publish the snapshot before benchmarking")
         time.sleep(5)
@@ -66,7 +69,7 @@ def main():
             online='job=~"gateway|embedding|retrieval|generation"'
             cpu=prom(f'sum(rate(process_cpu_seconds_total{{{online}}}[{a.seconds}s]))')
             mem=prom(f'sum(avg_over_time(process_resident_memory_bytes{{{online}}}[{a.seconds}s]))')
-            rows.append(dict(replicas=count,users=users,mode=a.mode,throughput=metrics["http_reqs"]["rate"],
+            rows.append(dict(replicas=count,users=users,mode=a.mode,scaled_service=a.scale_service or "all online services",throughput=metrics["http_reqs"]["rate"],
                              successful_rps=metrics["http_reqs"]["rate"]*metrics["checks"]["value"],
                              avg_ms=metrics["http_req_duration"]["avg"],p95_ms=metrics["http_req_duration"]["p(95)"],
                              error_rate=metrics["http_req_failed"]["value"],cpu_cores=cpu,memory_mib=mem/2**20 if mem else None))
