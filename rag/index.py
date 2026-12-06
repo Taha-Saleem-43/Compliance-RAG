@@ -38,6 +38,7 @@ def index(path):
         row = conn.execute("SELECT revision FROM docs WHERE name=?", (name,)).fetchone()
         if row == (revision,):
             return
+        log("document_started",document_id=revision)
         count = 0
         # A second filename containing identical bytes reuses the published points.
         previous = conn.execute("SELECT chunks FROM docs WHERE revision=?",(revision,)).fetchone()

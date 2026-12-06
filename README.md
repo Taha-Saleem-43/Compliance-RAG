@@ -2,6 +2,8 @@
 
 [Published evaluation dashboard](https://taha-saleem-43.github.io/Compliance-RAG/) · [GitHub repository](https://github.com/Taha-Saleem-43/Compliance-RAG)
 
+The published page links to the externally shared Grafana dashboard. GitHub Pages serves the measurements independently of the development computer. The live panels require Grafana, its data sources and the Cloudflare tunnel to remain running. A new Quick Tunnel receives a new address.
+
 This project implements the two RAG pipelines in the MLOps assignment. The bundled development corpus contains five UBL policy wordings, including three image-only PDFs. The offline worker applies English OCR to scanned pages. Document references use **one-based PDF page numbers**.
 
 ## Deploy
@@ -86,5 +88,9 @@ To run the evaluator inside its own container, use `docker compose --profile too
 
 The online retriever expands the candidate pool for explicitly named products, then combines vector similarity with a BM25 term score and selects evidence from each matched product for comparisons. Evaluation prompts and reference answers are separate from indexing and serving.
 
+For Python-only OCR on a fresh machine, install Tesseract's English language data and point `TESSDATA_PREFIX` at the directory containing `eng.traineddata`. The Docker image already includes this prerequisite. The exact-cosine parameter study runs with `python -m eval.retrieval_study`; pass `--model-path` to use an existing FastEmbed-compatible model directory.
+
 [Technical report and measured results](REPORT.md) · [Candidate source index](https://ublinsurers.com/media/policy-wordings)
+
+For live demonstrations on the candidate snapshot, run `python -m scripts.faults` to exercise replica failover and `python -m scripts.ingestion_demo` to test OCR, duplicate handling, malformed input and concurrent query availability. Both scripts restore their temporary changes. Run `python -m eval.live_retrieval` to audit retrieval against every answerable case without LLM calls.
 

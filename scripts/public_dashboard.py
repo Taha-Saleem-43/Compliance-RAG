@@ -26,7 +26,10 @@ def serve(token,port):
             pass
 
         def forward(self):
-            path=urlsplit(self.path).path
+            target=urlsplit(self.path)
+            if target.scheme or target.netloc or target.fragment:
+                return self.send_error(404)
+            path=target.path
             if self.command=="GET" and path=="/":
                 self.send_response(302)
                 self.send_header("Location",dashboard)
@@ -42,7 +45,8 @@ def serve(token,port):
                 size=int(self.headers.get("Content-Length","0"))
                 if not 0<=size<=65536:
                     return self.send_error(413)
-                res=upstream.request(self.command,self.path,content=self.rfile.read(size) if size else None,
+                route=path+("?"+target.query if target.query else "")
+                res=upstream.request(self.command,route,content=self.rfile.read(size) if size else None,
                                      headers={"Content-Type":"application/json"})
                 self.send_response(res.status_code)
                 self.send_header("Content-Type",res.headers.get("Content-Type","application/octet-stream"))

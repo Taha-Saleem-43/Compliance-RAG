@@ -31,6 +31,8 @@ def graph(rows,directory):
         for i,u in enumerate((1,10,25,50,100)):
             parts.append(f'<text x="{65+135*i}" y="273">{u}</text>')
         for n,group,color in zip((1,2,4),series,colors):
+            if not group:
+                continue
             points=" ".join(f'{65+135*(1,10,25,50,100).index(r["users"]):.1f},{250-192*r[field]/maximum:.1f}' for r in group)
             parts.append(f'<polyline fill="none" stroke="{color}" stroke-width="3" points="{points}"/>')
             parts.append(f'<text x="{65+135*(1,2,4).index(n)}" y="303" fill="{color}">{n} replicas</text>')
