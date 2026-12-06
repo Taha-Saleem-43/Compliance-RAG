@@ -1,5 +1,21 @@
 # Engineering and evaluation report
 
+## Final deployed gateway
+
+All 50 candidate questions were submitted to the final HTTP gateway with top-k 3, 512-token chunks and 10% overlap. **48 requests completed and were graded.** The two failures, Q16 and Q36, also failed on a separate recheck. During diagnosis Groq returned HTTP 429 and identified the configured generation model's daily token allowance as exhausted. The application surfaced an upstream error. A provider error counts as a failure, separate from an abstention. [Full gateway run](results/quality-paced.json) · [Separate rechecks](results/quality-gateway-retries.json)
+
+| Metric | Measured value | Denominator |
+|---|---:|---|
+| Answer correctness | 0.630 | 38 graded answerable questions |
+| Answer relevancy | 0.641 | 38 graded answerable questions |
+| Faithfulness | 0.658 | 38 graded answerable questions |
+| Context precision | 0.866 | 38 graded answerable questions |
+| Context recall | 0.947 | 38 graded answerable questions |
+| Application latency | 0.99 s | 48 completed requests |
+| Correct abstention | 5/5 unanswerable, 5/5 irrelevant | All 10 negative cases |
+
+The main quality limitation was excessive abstention. The gateway abstained on **13 of the 38 graded answerable questions**. The judge scored all 25 substantive responses as faithful to their excerpts. Estimated generation cost for the 48 completed requests was approximately $0.011 at the configured rates, excluding judging and failed attempts. These figures describe the public candidate snapshot. Instructor approval and human reference sign-off are pending.
+
 ## Corpus and publication
 
 The assignment's candidate UBL snapshot has 62 PDF pages across five files. Motor, home and personal accident require OCR. Ingestion records page, source, document hash, section label and chunk ID. Most clauses are page-local. Tables, OCR errors, Urdu text and clauses that span pages can weaken retrieval. A heading inferred from OCR can be noisy, so the primary citation locator is the PDF page.
