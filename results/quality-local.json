@@ -1,0 +1,2676 @@
+{
+  "summary": {
+    "cases": 50,
+    "errors": 0,
+    "top_k": 5,
+    "latency": 1.0385200000003283,
+    "context_precision": 0.6789583333333333,
+    "recall": 0.7825,
+    "faithfulness": 0.7875,
+    "relevancy": 0.81325,
+    "correctness": 0.743,
+    "cost_usd": 0.00021295949999999999,
+    "unanswerable_abstention": 0.8,
+    "irrelevant_abstention": 1.0
+  },
+  "configuration": {
+    "generator": "openai/gpt-oss-20b",
+    "judge": "openai/gpt-oss-120b",
+    "topology": "local Qdrant in-process",
+    "workers": 1,
+    "interval_seconds": [
+      16,
+      15
+    ],
+    "snapshot": [
+      {
+        "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+        "sha256": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+        "chunks": 41,
+        "chunk_size": 256,
+        "overlap": 0.1
+      },
+      {
+        "source": "Home-Insurance-Policy-Wording.pdf",
+        "sha256": "8d2a051fcdd9761e7e63652d6b16740b026e6217d477a2b9cc94dfac2b6375f3",
+        "chunks": 38,
+        "chunk_size": 256,
+        "overlap": 0.1
+      },
+      {
+        "source": "Motor-Insurance-Policy-Wording.pdf",
+        "sha256": "3b9719692ad6295ce6b69f67fcb2b63057975bb354e5508c28015323e751f660",
+        "chunks": 17,
+        "chunk_size": 256,
+        "overlap": 0.1
+      },
+      {
+        "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+        "sha256": "3f9e8ee930dad928b48894b258f801da8a1fd67f9fdee281f2749f1b0d77d54d",
+        "chunks": 10,
+        "chunk_size": 256,
+        "overlap": 0.1
+      },
+      {
+        "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+        "sha256": "cdc020b0c31acdd9fee680f6cd986eac1fb958dc4a6dcedf0549f0f70a7a0880",
+        "chunks": 57,
+        "chunk_size": 256,
+        "overlap": 0.1
+      }
+    ],
+    "runs": "Cases Q01-Q39 and Q40-Q50 ran in two sessions with the same models, corpus and retrieval parameters."
+  },
+  "rows": [
+    {
+      "id": "Q01",
+      "category": "simple",
+      "latency": 1.5,
+      "answer": "The policy covers loss or damage to the motor car caused by accident, burglary, house\u2011breaking, theft, malicious act, riot, strike, flood, hail, wind, hurricane, cyclone, tornado, typhoon, earthquake, volcanic eruption, convulsion of nature, and while in transit by air, road, rail, inland waterway, lift or elevator. [1]",
+      "abstained": false,
+      "cost_usd": 0.00035894999999999997,
+      "tokens": {
+        "queue_time": 0.337557417,
+        "prompt_tokens": 1782,
+        "prompt_time": 0.108328306,
+        "completion_tokens": 751,
+        "completion_time": 0.757415033,
+        "total_tokens": 2533,
+        "total_time": 0.865743339,
+        "completion_tokens_details": {
+          "reasoning_tokens": 657
+        }
+      },
+      "request_id": "8d6e4af3-1697-4e36-b28b-c320ca62b121",
+      "retrieved": [
+        {
+          "id": 80,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 89,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 85,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 92,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 3
+        },
+        {
+          "id": 134,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 12
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 0.7,
+      "faithfulness": 1.0,
+      "recall": 0.7
+    },
+    {
+      "id": "Q02",
+      "category": "simple",
+      "latency": 0.6880000000019209,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.00017317499999999997,
+      "tokens": {
+        "queue_time": 0.191319051,
+        "prompt_tokens": 1417,
+        "prompt_time": 0.072960907,
+        "completion_tokens": 223,
+        "completion_time": 0.228136214,
+        "total_tokens": 1640,
+        "total_time": 0.301097121,
+        "completion_tokens_details": {
+          "reasoning_tokens": 210
+        }
+      },
+      "request_id": "457781e5-0871-4c59-8f46-012b158a2842",
+      "retrieved": [
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 119,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        },
+        {
+          "id": 123,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 7
+        },
+        {
+          "id": 109,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 2
+        },
+        {
+          "id": 151,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 19
+        }
+      ],
+      "context_precision": 0.7,
+      "relevancy": 0,
+      "correctness": 0,
+      "faithfulness": 0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q03",
+      "category": "simple",
+      "latency": 0.75,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.0001626,
+      "tokens": {
+        "queue_time": 0.243585903,
+        "prompt_tokens": 1428,
+        "prompt_time": 0.104299571,
+        "completion_tokens": 185,
+        "completion_time": 0.19314297,
+        "total_tokens": 1613,
+        "total_time": 0.297442541,
+        "completion_tokens_details": {
+          "reasoning_tokens": 172
+        }
+      },
+      "request_id": "1b8093da-4103-4052-b18e-db167f2e47ae",
+      "retrieved": [
+        {
+          "id": 119,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        },
+        {
+          "id": 19,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 10
+        },
+        {
+          "id": 118,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        },
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 120,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        }
+      ],
+      "context_precision": 0.0,
+      "relevancy": 0,
+      "correctness": 0,
+      "faithfulness": 0,
+      "recall": 0.0
+    },
+    {
+      "id": "Q04",
+      "category": "simple",
+      "latency": 1.485000000000582,
+      "answer": "Domestic air travel insurance covers trips undertaken by the insured outside his usual city of residence, i.e., within the insured\u2019s country of residence. [2]",
+      "abstained": false,
+      "cost_usd": 0.00038895,
+      "tokens": {
+        "queue_time": 0.246787089,
+        "prompt_tokens": 1654,
+        "prompt_time": 0.131897814,
+        "completion_tokens": 883,
+        "completion_time": 0.898957437,
+        "total_tokens": 2537,
+        "total_time": 1.030855251,
+        "completion_tokens_details": {
+          "reasoning_tokens": 834
+        }
+      },
+      "request_id": "69c595fc-90d7-4056-b0c4-1050b32c3439",
+      "retrieved": [
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 0,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 112,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        },
+        {
+          "id": 12,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 7
+        },
+        {
+          "id": 3,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 3
+        }
+      ],
+      "context_precision": 0.5,
+      "relevancy": 1.0,
+      "correctness": 0.8,
+      "faithfulness": 0.5,
+      "recall": 0.5
+    },
+    {
+      "id": "Q05",
+      "category": "simple",
+      "latency": 0.875,
+      "answer": "The policy states that the maximum insured age is 85 years. [5]",
+      "abstained": false,
+      "cost_usd": 0.000177525,
+      "tokens": {
+        "queue_time": 0.336516756,
+        "prompt_tokens": 1279,
+        "prompt_time": 0.06763756,
+        "completion_tokens": 272,
+        "completion_time": 0.278757287,
+        "total_tokens": 1551,
+        "total_time": 0.346394847,
+        "completion_tokens_details": {
+          "reasoning_tokens": 238
+        }
+      },
+      "request_id": "3c75be7b-f2b0-4bc2-b45d-cc7be3af8b06",
+      "retrieved": [
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 120,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        },
+        {
+          "id": 119,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        },
+        {
+          "id": 116,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        },
+        {
+          "id": 106,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 1
+        }
+      ],
+      "context_precision": 0.2,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q06",
+      "category": "simple",
+      "latency": 0.7660000000032596,
+      "answer": "Immediate family members under the international travel cover are defined as the insured\u2019s spouse, parents, children, grandparents, grandchildren, siblings, mother\u2011in\u2011law, father\u2011in\u2011law, brothers\u2011and\u2011sisters\u2011in\u2011law. [3]",
+      "abstained": false,
+      "cost_usd": 0.00019942499999999998,
+      "tokens": {
+        "queue_time": 0.244814507,
+        "prompt_tokens": 1539,
+        "prompt_time": 0.080812908,
+        "completion_tokens": 280,
+        "completion_time": 0.285002525,
+        "total_tokens": 1819,
+        "total_time": 0.365815433,
+        "completion_tokens_details": {
+          "reasoning_tokens": 210
+        }
+      },
+      "request_id": "c2faa353-52e7-4e35-80ad-c3149eb17f5f",
+      "retrieved": [
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 122,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        },
+        {
+          "id": 120,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        },
+        {
+          "id": 121,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        },
+        {
+          "id": 123,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 7
+        }
+      ],
+      "context_precision": 0.3333333333333333,
+      "relevancy": 0.9,
+      "correctness": 0.35,
+      "faithfulness": 1.0,
+      "recall": 0.67
+    },
+    {
+      "id": "Q07",
+      "category": "simple",
+      "latency": 0.6720000000022992,
+      "answer": "The maximum international emergency advance after credit card loss is USD 1,000. [2]",
+      "abstained": false,
+      "cost_usd": 0.000161925,
+      "tokens": {
+        "queue_time": 0.243658915,
+        "prompt_tokens": 1531,
+        "prompt_time": 0.080632483,
+        "completion_tokens": 157,
+        "completion_time": 0.159228985,
+        "total_tokens": 1688,
+        "total_time": 0.239861468,
+        "completion_tokens_details": {
+          "reasoning_tokens": 120
+        }
+      },
+      "request_id": "7b317ac5-a04f-4539-8b60-d9df318abaf2",
+      "retrieved": [
+        {
+          "id": 120,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        },
+        {
+          "id": 111,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        },
+        {
+          "id": 116,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        },
+        {
+          "id": 112,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        },
+        {
+          "id": 28,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 15
+        }
+      ],
+      "context_precision": 0.5,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q08",
+      "category": "simple",
+      "latency": 0.6100000000005821,
+      "answer": "The Insured must repay any sum advanced within 45 days. [1]",
+      "abstained": false,
+      "cost_usd": 0.00014625,
+      "tokens": {
+        "queue_time": 0.243720792,
+        "prompt_tokens": 1446,
+        "prompt_time": 0.082620782,
+        "completion_tokens": 126,
+        "completion_time": 0.129454706,
+        "total_tokens": 1572,
+        "total_time": 0.212075488,
+        "completion_tokens_details": {
+          "reasoning_tokens": 92
+        }
+      },
+      "request_id": "4c2c5503-74ba-4bc9-9d8b-181c7255c046",
+      "retrieved": [
+        {
+          "id": 111,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        },
+        {
+          "id": 116,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        },
+        {
+          "id": 151,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 19
+        },
+        {
+          "id": 112,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        },
+        {
+          "id": 162,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 23
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q09",
+      "category": "simple",
+      "latency": 1.2820000000028813,
+      "answer": "Motor insurance covers damage caused by flooding. [1]",
+      "abstained": false,
+      "cost_usd": 0.00028815,
+      "tokens": {
+        "queue_time": 0.420947093,
+        "prompt_tokens": 1722,
+        "prompt_time": 0.111450051,
+        "completion_tokens": 530,
+        "completion_time": 0.568765704,
+        "total_tokens": 2252,
+        "total_time": 0.680215755,
+        "completion_tokens_details": {
+          "reasoning_tokens": 501
+        }
+      },
+      "request_id": "c0c0c95a-5b16-4250-a1ee-9fad10f36374",
+      "retrieved": [
+        {
+          "id": 80,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 85,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 89,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 81,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 77,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 14
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q10",
+      "category": "simple",
+      "latency": 1.375,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.00025079999999999997,
+      "tokens": {
+        "queue_time": 0.243711069,
+        "prompt_tokens": 1744,
+        "prompt_time": 0.095775575,
+        "completion_tokens": 400,
+        "completion_time": 0.416797406,
+        "total_tokens": 2144,
+        "total_time": 0.512572981,
+        "completion_tokens_details": {
+          "reasoning_tokens": 387
+        }
+      },
+      "request_id": "5b6795ad-5c05-4cd8-b3ee-b91d2e655201",
+      "retrieved": [
+        {
+          "id": 76,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 14
+        },
+        {
+          "id": 74,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 13
+        },
+        {
+          "id": 80,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 77,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 14
+        },
+        {
+          "id": 64,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 10
+        }
+      ],
+      "context_precision": 0.0,
+      "relevancy": 0,
+      "correctness": 0,
+      "faithfulness": 0,
+      "recall": 0.0
+    },
+    {
+      "id": "Q11",
+      "category": "simple",
+      "latency": 0.7190000000009604,
+      "answer": "All domestic travel claims must be accompanied by an original ticket or boarding pass and a duly filled claim form. [1]",
+      "abstained": false,
+      "cost_usd": 0.000166725,
+      "tokens": {
+        "queue_time": 0.244585678,
+        "prompt_tokens": 1695,
+        "prompt_time": 0.091467679,
+        "completion_tokens": 132,
+        "completion_time": 0.140601379,
+        "total_tokens": 1827,
+        "total_time": 0.232069058,
+        "completion_tokens_details": {
+          "reasoning_tokens": 90
+        }
+      },
+      "request_id": "bc839aaf-0001-4905-b9d7-1eaebb56c188",
+      "retrieved": [
+        {
+          "id": 27,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 14
+        },
+        {
+          "id": 28,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 15
+        },
+        {
+          "id": 15,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        },
+        {
+          "id": 120,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        },
+        {
+          "id": 121,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q12",
+      "category": "simple",
+      "latency": 0.7820000000028813,
+      "answer": "Total disablement is defined as disablement that entirely prevents the insured from attending to his business or occupation, or if he has no business or occupation, from attending to his usual duties. [2]",
+      "abstained": false,
+      "cost_usd": 0.000182325,
+      "tokens": {
+        "queue_time": 0.245642688,
+        "prompt_tokens": 1551,
+        "prompt_time": 0.081849793,
+        "completion_tokens": 220,
+        "completion_time": 0.230352968,
+        "total_tokens": 1771,
+        "total_time": 0.312202761,
+        "completion_tokens_details": {
+          "reasoning_tokens": 162
+        }
+      },
+      "request_id": "9e1b03fe-82a3-45fb-ba2f-1f1405fc3dff",
+      "retrieved": [
+        {
+          "id": 137,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 13
+        },
+        {
+          "id": 98,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 139,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 13
+        },
+        {
+          "id": 97,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 7,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 5
+        }
+      ],
+      "context_precision": 0.5,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q13",
+      "category": "simple",
+      "latency": 1.0,
+      "answer": "The free voyage cover for parents starts when the aeroplane takes off. [1]",
+      "abstained": false,
+      "cost_usd": 0.00016785,
+      "tokens": {
+        "queue_time": 0.304957002,
+        "prompt_tokens": 1226,
+        "prompt_time": 0.064983742,
+        "completion_tokens": 253,
+        "completion_time": 0.261267251,
+        "total_tokens": 1479,
+        "total_time": 0.326250993,
+        "completion_tokens_details": {
+          "reasoning_tokens": 217
+        }
+      },
+      "request_id": "6d741dc3-b124-43ff-9a8d-119dd1d9002d",
+      "retrieved": [
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 1,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 118,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        },
+        {
+          "id": 123,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 7
+        },
+        {
+          "id": 149,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 18
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q14",
+      "category": "simple",
+      "latency": 0.7970000000022992,
+      "answer": "The primary coverage for lost checked baggage on domestic flights is provided by the common carrier (the airline). [1]",
+      "abstained": false,
+      "cost_usd": 0.000167025,
+      "tokens": {
+        "queue_time": 0.305178031,
+        "prompt_tokens": 1479,
+        "prompt_time": 0.10557409,
+        "completion_tokens": 187,
+        "completion_time": 0.202246332,
+        "total_tokens": 1666,
+        "total_time": 0.307820422,
+        "completion_tokens_details": {
+          "reasoning_tokens": 145
+        }
+      },
+      "request_id": "d178574f-d27b-460e-997b-9fce91aa18e2",
+      "retrieved": [
+        {
+          "id": 14,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        },
+        {
+          "id": 114,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        },
+        {
+          "id": 15,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        },
+        {
+          "id": 113,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        },
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q15",
+      "category": "simple",
+      "latency": 0.7040000000015425,
+      "answer": "The policy limits motor removal and redelivery costs to a maximum of Rs.\u202f500 per accident. [1]",
+      "abstained": false,
+      "cost_usd": 0.00016409999999999998,
+      "tokens": {
+        "queue_time": 0.244051235,
+        "prompt_tokens": 1532,
+        "prompt_time": 0.087169763,
+        "completion_tokens": 164,
+        "completion_time": 0.176911255,
+        "total_tokens": 1696,
+        "total_time": 0.264081018,
+        "completion_tokens_details": {
+          "reasoning_tokens": 123
+        }
+      },
+      "request_id": "3a4eb703-25de-4b1c-a1d5-3c144cd8e100",
+      "retrieved": [
+        {
+          "id": 80,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 89,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 136,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 12
+        },
+        {
+          "id": 120,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        },
+        {
+          "id": 94,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 3
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q16",
+      "category": "conditional",
+      "latency": 0.8910000000032596,
+      "answer": "Yes, the home insurance policy covers theft under the Burglary and House Breaking Endorsement. The coverage applies when the property is lost by theft that results from actual forcible and violent entry or from a person other than employees, and the insurer will pay the loss up to the market value at the time of loss (not including profit) or the net cost of repair, whichever is lower, subject to the sum insured for each item and a maximum of five percent of the total sum insured for damage to the premises. [1]",
+      "abstained": false,
+      "cost_usd": 0.000210075,
+      "tokens": {
+        "queue_time": 0.337617131,
+        "prompt_tokens": 1645,
+        "prompt_time": 0.087300543,
+        "completion_tokens": 289,
+        "completion_time": 0.292051356,
+        "total_tokens": 1934,
+        "total_time": 0.379351899,
+        "completion_tokens_details": {
+          "reasoning_tokens": 163
+        }
+      },
+      "request_id": "c0706400-d7bd-41a5-ba3a-dea2ff4720c7",
+      "retrieved": [
+        {
+          "id": 71,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 12
+        },
+        {
+          "id": 16,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 9
+        },
+        {
+          "id": 17,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 9
+        },
+        {
+          "id": 80,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 18,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 10
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 0.8,
+      "faithfulness": 1.0,
+      "recall": 0.75
+    },
+    {
+      "id": "Q17",
+      "category": "conditional",
+      "latency": 0.9220000000022992,
+      "answer": "The policy covers emergency medical hospitalization and evacuation for medical emergencies abroad. [1] [3]",
+      "abstained": false,
+      "cost_usd": 0.000212175,
+      "tokens": {
+        "queue_time": 0.371005803,
+        "prompt_tokens": 1617,
+        "prompt_time": 0.08664493,
+        "completion_tokens": 303,
+        "completion_time": 0.307363155,
+        "total_tokens": 1920,
+        "total_time": 0.394008085,
+        "completion_tokens_details": {
+          "reasoning_tokens": 267
+        }
+      },
+      "request_id": "772811cb-cf38-4305-a45f-266fbac93486",
+      "retrieved": [
+        {
+          "id": 8,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 5
+        },
+        {
+          "id": 121,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        },
+        {
+          "id": 135,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 12
+        },
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 118,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        }
+      ],
+      "context_precision": 0.8333333333333333,
+      "relevancy": 0.9,
+      "correctness": 0.7,
+      "faithfulness": 1.0,
+      "recall": 0.2
+    },
+    {
+      "id": "Q18",
+      "category": "conditional",
+      "latency": 0.7970000000022992,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.0002127,
+      "tokens": {
+        "queue_time": 0.243549044,
+        "prompt_tokens": 1528,
+        "prompt_time": 0.08041715,
+        "completion_tokens": 327,
+        "completion_time": 0.330343718,
+        "total_tokens": 1855,
+        "total_time": 0.410760868,
+        "completion_tokens_details": {
+          "reasoning_tokens": 314
+        }
+      },
+      "request_id": "d342b528-1be7-4cab-9327-d7a8a04c26c4",
+      "retrieved": [
+        {
+          "id": 27,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 14
+        },
+        {
+          "id": 88,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 26,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 13
+        },
+        {
+          "id": 81,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 28,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 15
+        }
+      ],
+      "context_precision": 0.5,
+      "relevancy": 0,
+      "correctness": 0,
+      "faithfulness": 0,
+      "recall": 0.4
+    },
+    {
+      "id": "Q19",
+      "category": "conditional",
+      "latency": 0.9689999999973224,
+      "answer": "If tyres are damaged in an insured motor accident, the company\u2019s liability is limited to 50\u202f% of the cost of replacement. [2]",
+      "abstained": false,
+      "cost_usd": 0.000246075,
+      "tokens": {
+        "queue_time": 0.243600175,
+        "prompt_tokens": 1765,
+        "prompt_time": 0.0950649,
+        "completion_tokens": 379,
+        "completion_time": 0.402203962,
+        "total_tokens": 2144,
+        "total_time": 0.497268862,
+        "completion_tokens_details": {
+          "reasoning_tokens": 331
+        }
+      },
+      "request_id": "f6509af3-1eed-42cb-91e5-f42962d91006",
+      "retrieved": [
+        {
+          "id": 81,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 80,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 89,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 137,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 13
+        },
+        {
+          "id": 5,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 4
+        }
+      ],
+      "context_precision": 0.5,
+      "relevancy": 1.0,
+      "correctness": 0.7,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q20",
+      "category": "conditional",
+      "latency": 0.9059999999990396,
+      "answer": "You may authorize your own motor repair under Section\u202fI if the estimated cost does not exceed Rs.\u202f500, you furnish the company with a detailed estimate, and you give the company every assistance to ensure the repair is necessary and the charge reasonable. [1]",
+      "abstained": false,
+      "cost_usd": 0.00024989999999999995,
+      "tokens": {
+        "queue_time": 0.194432369,
+        "prompt_tokens": 1716,
+        "prompt_time": 0.104541024,
+        "completion_tokens": 404,
+        "completion_time": 0.438157674,
+        "total_tokens": 2120,
+        "total_time": 0.542698698,
+        "completion_tokens_details": {
+          "reasoning_tokens": 333
+        }
+      },
+      "request_id": "a81f787d-557f-4204-b7e2-73dc1cc725f5",
+      "retrieved": [
+        {
+          "id": 81,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 89,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 88,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 101,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 83,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q21",
+      "category": "conditional",
+      "latency": 0.875,
+      "answer": "The policy does not cover rain entering an undamaged roof; coverage for rain requires the building to be damaged by a preceding peril such as hail, snow, wind, etc., as stated in the Atmospheric Disturbance Clause. [1]",
+      "abstained": false,
+      "cost_usd": 0.00021464999999999999,
+      "tokens": {
+        "queue_time": 0.243524228,
+        "prompt_tokens": 1698,
+        "prompt_time": 0.090563552,
+        "completion_tokens": 291,
+        "completion_time": 0.295228041,
+        "total_tokens": 1989,
+        "total_time": 0.385791593,
+        "completion_tokens_details": {
+          "reasoning_tokens": 225
+        }
+      },
+      "request_id": "eb11478f-15e9-49d6-a2f2-d93b370fcc3a",
+      "retrieved": [
+        {
+          "id": 76,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 14
+        },
+        {
+          "id": 77,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 14
+        },
+        {
+          "id": 80,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 118,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        },
+        {
+          "id": 75,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 13
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q22",
+      "category": "conditional",
+      "latency": 0.7969999999986612,
+      "answer": "If a scheduled premium installment is not paid by the due date, the coverage is suspended. [5]",
+      "abstained": false,
+      "cost_usd": 0.00017692499999999998,
+      "tokens": {
+        "queue_time": 0.190930139,
+        "prompt_tokens": 1591,
+        "prompt_time": 0.134974777,
+        "completion_tokens": 192,
+        "completion_time": 0.214603035,
+        "total_tokens": 1783,
+        "total_time": 0.349577812,
+        "completion_tokens_details": {
+          "reasoning_tokens": 153
+        }
+      },
+      "request_id": "ddff759e-1f1e-4c7c-970e-ef3e10882e5d",
+      "retrieved": [
+        {
+          "id": 90,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 12,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 7
+        },
+        {
+          "id": 149,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 18
+        },
+        {
+          "id": 151,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 19
+        },
+        {
+          "id": 41,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "context_precision": 0.2,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q23",
+      "category": "conditional",
+      "latency": 0.9379999999982829,
+      "answer": "A domestic baggage claimant cannot skip the airline's filing deadline; failure to file on time will result in denial by both carrier and insurer. [3]",
+      "abstained": false,
+      "cost_usd": 0.00020167499999999998,
+      "tokens": {
+        "queue_time": 0.337135627,
+        "prompt_tokens": 1581,
+        "prompt_time": 0.083936669,
+        "completion_tokens": 277,
+        "completion_time": 0.302314422,
+        "total_tokens": 1858,
+        "total_time": 0.386251091,
+        "completion_tokens_details": {
+          "reasoning_tokens": 229
+        }
+      },
+      "request_id": "ad58cc12-fca3-4179-8168-d462c2da6ebc",
+      "retrieved": [
+        {
+          "id": 113,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        },
+        {
+          "id": 12,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 7
+        },
+        {
+          "id": 14,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        },
+        {
+          "id": 151,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 19
+        },
+        {
+          "id": 28,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 15
+        }
+      ],
+      "context_precision": 0.3333333333333333,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q24",
+      "category": "conditional",
+      "latency": 0.9529999999977008,
+      "answer": "A parent aged 59 qualifies for personal accident free voyage cover because the policy states parents travelling abroad are covered for accidental death and permanent disability provided they are within the maximum age of 60. [1]",
+      "abstained": false,
+      "cost_usd": 0.000236775,
+      "tokens": {
+        "queue_time": 0.244008934,
+        "prompt_tokens": 1621,
+        "prompt_time": 0.133748203,
+        "completion_tokens": 384,
+        "completion_time": 0.411849661,
+        "total_tokens": 2005,
+        "total_time": 0.545597864,
+        "completion_tokens_details": {
+          "reasoning_tokens": 325
+        }
+      },
+      "request_id": "cba73534-da8e-4a29-b703-9fb8e42e3e48",
+      "retrieved": [
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 148,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 18
+        },
+        {
+          "id": 7,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 5
+        },
+        {
+          "id": 118,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        },
+        {
+          "id": 123,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 7
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 0.95,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q25",
+      "category": "conditional",
+      "latency": 0.6559999999990396,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.0001689,
+      "tokens": {
+        "queue_time": 0.243428701,
+        "prompt_tokens": 1728,
+        "prompt_time": 0.108769124,
+        "completion_tokens": 131,
+        "completion_time": 0.136051606,
+        "total_tokens": 1859,
+        "total_time": 0.24482073,
+        "completion_tokens_details": {
+          "reasoning_tokens": 118
+        }
+      },
+      "request_id": "03433a16-cd23-4b2e-9146-3f55e6b81438",
+      "retrieved": [
+        {
+          "id": 71,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 12
+        },
+        {
+          "id": 58,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 9
+        },
+        {
+          "id": 80,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 51,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 7
+        },
+        {
+          "id": 117,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        }
+      ],
+      "context_precision": 0.0,
+      "relevancy": 0,
+      "correctness": 0,
+      "faithfulness": 0,
+      "recall": 0.0
+    },
+    {
+      "id": "Q26",
+      "category": "cross",
+      "latency": 0.875,
+      "answer": "Domestic travel insurance covers the insured while traveling within Pakistan, excluding the insured\u2019s city of residence, whereas international travel insurance covers the insured while traveling outside Pakistan. [1] [3]",
+      "abstained": false,
+      "cost_usd": 0.00017392499999999999,
+      "tokens": {
+        "queue_time": 0.37347175,
+        "prompt_tokens": 1695,
+        "prompt_time": 0.18110289,
+        "completion_tokens": 156,
+        "completion_time": 0.16702043,
+        "total_tokens": 1851,
+        "total_time": 0.34812332,
+        "completion_tokens_details": {
+          "reasoning_tokens": 102
+        }
+      },
+      "request_id": "91b4263b-4274-4d22-ac96-591658e01ddb",
+      "retrieved": [
+        {
+          "id": 106,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 1
+        },
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 2,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 0,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 12,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 7
+        }
+      ],
+      "context_precision": 0.8333333333333333,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q27",
+      "category": "cross",
+      "latency": 0.5,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.00016822499999999998,
+      "tokens": {
+        "queue_time": 0.004544735,
+        "prompt_tokens": 1299,
+        "prompt_time": 0.06877642,
+        "completion_tokens": 236,
+        "completion_time": 0.244849059,
+        "total_tokens": 1535,
+        "total_time": 0.313625479,
+        "completion_tokens_details": {
+          "reasoning_tokens": 223
+        }
+      },
+      "request_id": "b5629177-e515-493e-94c6-de2c9cf49835",
+      "retrieved": [
+        {
+          "id": 119,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        },
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 115,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        },
+        {
+          "id": 112,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        },
+        {
+          "id": 113,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        }
+      ],
+      "context_precision": 0.0,
+      "relevancy": 0,
+      "correctness": 0,
+      "faithfulness": 0,
+      "recall": 0.0
+    },
+    {
+      "id": "Q28",
+      "category": "cross",
+      "latency": 1.1880000000019209,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.0001524,
+      "tokens": {
+        "queue_time": 0.243407017,
+        "prompt_tokens": 1244,
+        "prompt_time": 0.070567659,
+        "completion_tokens": 197,
+        "completion_time": 0.203497205,
+        "total_tokens": 1441,
+        "total_time": 0.274064864,
+        "completion_tokens_details": {
+          "reasoning_tokens": 184
+        }
+      },
+      "request_id": "9c1522b3-cbb8-441a-b6c5-8f02561a60c1",
+      "retrieved": [
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 120,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        },
+        {
+          "id": 119,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        },
+        {
+          "id": 123,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 7
+        },
+        {
+          "id": 116,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        }
+      ],
+      "context_precision": 0.0,
+      "relevancy": 0,
+      "correctness": 0,
+      "faithfulness": 0,
+      "recall": 0.0
+    },
+    {
+      "id": "Q29",
+      "category": "cross",
+      "latency": 2.125,
+      "answer": "Domestic travel policy covers accidental medical hospitalization and medical expenses for emergency treatment during the trip, excluding pre\u2011existing conditions and elective procedures. [5] International travel policy covers medical expenses and hospitalization abroad for sudden illness, including COVID\u201119, subject to a per\u2011insured per\u2011year limit and deductible. [4] Compared to domestic coverage, international coverage explicitly includes overseas hospitalization and COVID\u201119 treatment, while domestic coverage focuses on accidental medical hospitalization within the insured\u2019s travel period and excludes elective procedures. [5] [4]",
+      "abstained": false,
+      "cost_usd": 0.00044204999999999993,
+      "tokens": {
+        "queue_time": 0.399388166,
+        "prompt_tokens": 1782,
+        "prompt_time": 0.148993765,
+        "completion_tokens": 1028,
+        "completion_time": 1.070238046,
+        "total_tokens": 2810,
+        "total_time": 1.219231811,
+        "completion_tokens_details": {
+          "reasoning_tokens": 896
+        }
+      },
+      "request_id": "9dccbf10-aadf-4a04-846c-6fca6369e7c4",
+      "retrieved": [
+        {
+          "id": 120,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        },
+        {
+          "id": 121,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        },
+        {
+          "id": 108,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 2
+        },
+        {
+          "id": 109,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 2
+        },
+        {
+          "id": 8,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 5
+        }
+      ],
+      "context_precision": 0.325,
+      "relevancy": 0.9,
+      "correctness": 0.9,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q30",
+      "category": "cross",
+      "latency": 1.25,
+      "answer": "For domestic travel, the insurer acts as a secondary carrier, paying only after the primary carrier has paid; for international travel, the insurer supplements the carrier\u2019s liability up to a specified limit, effectively adding to the carrier\u2019s payment. [1] [3]",
+      "abstained": false,
+      "cost_usd": 0.000327975,
+      "tokens": {
+        "queue_time": 0.24403199,
+        "prompt_tokens": 1785,
+        "prompt_time": 0.094436984,
+        "completion_tokens": 647,
+        "completion_time": 0.663872932,
+        "total_tokens": 2432,
+        "total_time": 0.758309916,
+        "completion_tokens_details": {
+          "reasoning_tokens": 578
+        }
+      },
+      "request_id": "ef657dbb-21b8-4eb6-ba19-e4e992d353fe",
+      "retrieved": [
+        {
+          "id": 14,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        },
+        {
+          "id": 15,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        },
+        {
+          "id": 112,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        },
+        {
+          "id": 114,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        },
+        {
+          "id": 124,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 7
+        }
+      ],
+      "context_precision": 0.8333333333333333,
+      "relevancy": 0.98,
+      "correctness": 0.99,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q31",
+      "category": "cross",
+      "latency": 1.9380000000019209,
+      "answer": "Both the domestic and international baggage benefits exclude jewellery and cash from coverage. [1] [3] [2] [5]",
+      "abstained": false,
+      "cost_usd": 0.000244725,
+      "tokens": {
+        "queue_time": 0.211876253,
+        "prompt_tokens": 1647,
+        "prompt_time": 0.084720348,
+        "completion_tokens": 404,
+        "completion_time": 0.513008184,
+        "total_tokens": 2051,
+        "total_time": 0.597728532,
+        "completion_tokens_details": {
+          "reasoning_tokens": 363
+        }
+      },
+      "request_id": "41a91cde-32dd-4f8a-bae2-c007599d6db4",
+      "retrieved": [
+        {
+          "id": 14,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        },
+        {
+          "id": 114,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        },
+        {
+          "id": 15,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        },
+        {
+          "id": 112,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        },
+        {
+          "id": 113,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        }
+      ],
+      "context_precision": 0.95,
+      "relevancy": 0.95,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q32",
+      "category": "cross",
+      "latency": 1.0630000000019209,
+      "answer": "Domestic travel delay coverage applies when a Common Carrier delay exceeds 2 hours, whereas international travel delay coverage applies when a delay exceeds 8 hours. [1] [2]",
+      "abstained": false,
+      "cost_usd": 0.0002295,
+      "tokens": {
+        "queue_time": 0.198591536,
+        "prompt_tokens": 1676,
+        "prompt_time": 0.083963952,
+        "completion_tokens": 346,
+        "completion_time": 0.360793856,
+        "total_tokens": 2022,
+        "total_time": 0.444757808,
+        "completion_tokens_details": {
+          "reasoning_tokens": 294
+        }
+      },
+      "request_id": "8f1a8b7f-5fd6-4593-8b16-ea34f6303b25",
+      "retrieved": [
+        {
+          "id": 115,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        },
+        {
+          "id": 12,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 7
+        },
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 118,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        },
+        {
+          "id": 0,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q33",
+      "category": "cross",
+      "latency": 1.7820000000028813,
+      "answer": "Domestic departure delay claim evidence is found in excerpts 2 and 5. [2] [5] International departure delay claim evidence is found in excerpts 1 and 4. [1] [4]",
+      "abstained": false,
+      "cost_usd": 0.00036135,
+      "tokens": {
+        "queue_time": 0.305860614,
+        "prompt_tokens": 1566,
+        "prompt_time": 0.089591087,
+        "completion_tokens": 813,
+        "completion_time": 0.841124824,
+        "total_tokens": 2379,
+        "total_time": 0.930715911,
+        "completion_tokens_details": {
+          "reasoning_tokens": 750
+        }
+      },
+      "request_id": "1f5c6e4c-3e58-4b5b-baba-3aca25e863df",
+      "retrieved": [
+        {
+          "id": 115,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        },
+        {
+          "id": 12,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 7
+        },
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 118,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        },
+        {
+          "id": 28,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 15
+        }
+      ],
+      "context_precision": 0.8666666666666667,
+      "relevancy": 0.9,
+      "correctness": 0.6,
+      "faithfulness": 0.5,
+      "recall": 1.0
+    },
+    {
+      "id": "Q34",
+      "category": "cross",
+      "latency": 1.0,
+      "answer": "In the Home policy, flood is included as a covered peril under the Atmospheric Disturbance Clause, defined as overflow or deviation of water courses or accumulation of water on the ground, excluding water from supply mains. [1] In the Motor policy, flood is listed among covered perils in the policy\u2019s list of perils, along with hail, wind, hurricane, cyclone, tornado, or typhoon. [2]",
+      "abstained": false,
+      "cost_usd": 0.00026835,
+      "tokens": {
+        "queue_time": 0.20115902,
+        "prompt_tokens": 1730,
+        "prompt_time": 0.129470124,
+        "completion_tokens": 462,
+        "completion_time": 0.475819682,
+        "total_tokens": 2192,
+        "total_time": 0.605289806,
+        "completion_tokens_details": {
+          "reasoning_tokens": 354
+        }
+      },
+      "request_id": "2fe624d7-4879-425e-96d8-11ec82d5710e",
+      "retrieved": [
+        {
+          "id": 76,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 14
+        },
+        {
+          "id": 80,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 85,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 77,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 14
+        },
+        {
+          "id": 89,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 0.9,
+      "faithfulness": 1.0,
+      "recall": 0.75
+    },
+    {
+      "id": "Q35",
+      "category": "cross",
+      "latency": 1.0,
+      "answer": "Both theft by a known driver under motor cover and theft by a domestic servant under home burglary cover are excluded from coverage. [1] [2]",
+      "abstained": false,
+      "cost_usd": 0.00023309999999999997,
+      "tokens": {
+        "queue_time": 0.24487621,
+        "prompt_tokens": 1608,
+        "prompt_time": 0.085978642,
+        "completion_tokens": 375,
+        "completion_time": 0.388915214,
+        "total_tokens": 1983,
+        "total_time": 0.474893856,
+        "completion_tokens_details": {
+          "reasoning_tokens": 328
+        }
+      },
+      "request_id": "7351d880-a06b-4aa4-ae62-dcf8dbf23054",
+      "retrieved": [
+        {
+          "id": 80,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 71,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 12
+        },
+        {
+          "id": 17,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 9
+        },
+        {
+          "id": 88,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 117,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q36",
+      "category": "exclusions",
+      "latency": 1.2339999999967404,
+      "answer": "The Home policy excludes any loss, damage or expense of whatsoever nature directly or indirectly caused by terrorism. [1] The Home policy does not exclude burglary; instead, it provides coverage for loss or damage resulting from theft by forcible and violent entry, as described in the Burglary and House Breaking endorsement. [4]",
+      "abstained": false,
+      "cost_usd": 0.0003183,
+      "tokens": {
+        "queue_time": 0.243718548,
+        "prompt_tokens": 1500,
+        "prompt_time": 0.091177223,
+        "completion_tokens": 686,
+        "completion_time": 0.700659078,
+        "total_tokens": 2186,
+        "total_time": 0.791836301,
+        "completion_tokens_details": {
+          "reasoning_tokens": 598
+        }
+      },
+      "request_id": "1011ab83-5e86-4ff3-bd90-0acea727e85b",
+      "retrieved": [
+        {
+          "id": 45,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 4
+        },
+        {
+          "id": 15,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        },
+        {
+          "id": 24,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 12
+        },
+        {
+          "id": 71,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 12
+        },
+        {
+          "id": 17,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 9
+        }
+      ],
+      "context_precision": 0.75,
+      "relevancy": 1.0,
+      "correctness": 0.33,
+      "faithfulness": 0.5,
+      "recall": 0.33
+    },
+    {
+      "id": "Q37",
+      "category": "exclusions",
+      "latency": 0.8589999999967404,
+      "answer": "Organised speed testing is excluded from coverage under the policy's Limitations as to Use. [1]",
+      "abstained": false,
+      "cost_usd": 0.00019365,
+      "tokens": {
+        "queue_time": 0.308781737,
+        "prompt_tokens": 1770,
+        "prompt_time": 0.114046902,
+        "completion_tokens": 203,
+        "completion_time": 0.207200808,
+        "total_tokens": 1973,
+        "total_time": 0.32124771,
+        "completion_tokens_details": {
+          "reasoning_tokens": 164
+        }
+      },
+      "request_id": "b15d835c-32c1-465e-9442-2409481b79dc",
+      "retrieved": [
+        {
+          "id": 92,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 3
+        },
+        {
+          "id": 82,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 85,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 79,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 94,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 3
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q38",
+      "category": "exclusions",
+      "latency": 1.0629999999982829,
+      "answer": "No, the endorsement does not cover loss or damage caused by an aircraft to which the insured has extended permission to land. [1]",
+      "abstained": false,
+      "cost_usd": 0.000173025,
+      "tokens": {
+        "queue_time": 0.305061566,
+        "prompt_tokens": 1571,
+        "prompt_time": 0.086690495,
+        "completion_tokens": 184,
+        "completion_time": 0.193254806,
+        "total_tokens": 1755,
+        "total_time": 0.279945301,
+        "completion_tokens_details": {
+          "reasoning_tokens": 139
+        }
+      },
+      "request_id": "e70d6db5-c3fa-422e-b63a-465e1d829f5e",
+      "retrieved": [
+        {
+          "id": 44,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 3
+        },
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 148,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 18
+        },
+        {
+          "id": 12,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 7
+        },
+        {
+          "id": 154,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 20
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q39",
+      "category": "exclusions",
+      "latency": 1.0309999999990396,
+      "answer": "Routine outpatient treatment is excluded from the domestic accidental medical benefit. [2]",
+      "abstained": false,
+      "cost_usd": 0.000189225,
+      "tokens": {
+        "queue_time": 0.370805521,
+        "prompt_tokens": 1831,
+        "prompt_time": 0.118669514,
+        "completion_tokens": 173,
+        "completion_time": 0.186630104,
+        "total_tokens": 2004,
+        "total_time": 0.305299618,
+        "completion_tokens_details": {
+          "reasoning_tokens": 140
+        }
+      },
+      "request_id": "5262f091-6cc4-4b7b-9948-5a609d081c4d",
+      "retrieved": [
+        {
+          "id": 8,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 5
+        },
+        {
+          "id": 10,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 6
+        },
+        {
+          "id": 5,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 4
+        },
+        {
+          "id": 154,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 20
+        },
+        {
+          "id": 159,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 22
+        }
+      ],
+      "context_precision": 0.5,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q40",
+      "category": "exclusions",
+      "latency": 4.7029999999999745,
+      "answer": "Wear and tear is excluded from coverage under the private car policy. [1]",
+      "abstained": false,
+      "cost_usd": 0.00020414999999999997,
+      "tokens": {
+        "queue_time": 0.190239078,
+        "prompt_tokens": 1714,
+        "prompt_time": 0.117591442,
+        "completion_tokens": 252,
+        "completion_time": 0.269411297,
+        "total_tokens": 1966,
+        "total_time": 0.387002739,
+        "completion_tokens_details": {
+          "reasoning_tokens": 218
+        }
+      },
+      "request_id": "1b35c6d7-9cd0-4bf3-9d80-b2a176dc2b9a",
+      "retrieved": [
+        {
+          "id": 80,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 54,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 8
+        },
+        {
+          "id": 62,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 10
+        },
+        {
+          "id": 88,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 79,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q41",
+      "category": "unanswerable",
+      "latency": 1.0,
+      "answer": "The provided travel\u2011insurance excerpts do not contain any provision that covers damage to a spacecraft. [1] [2] [5]",
+      "abstained": false,
+      "cost_usd": 0.00023055,
+      "tokens": {
+        "queue_time": 0.242639041,
+        "prompt_tokens": 1534,
+        "prompt_time": 0.083044554,
+        "completion_tokens": 385,
+        "completion_time": 0.398856986,
+        "total_tokens": 1919,
+        "total_time": 0.48190154,
+        "completion_tokens_details": {
+          "reasoning_tokens": 342
+        }
+      },
+      "request_id": "969c909d-83f4-4f8c-aa35-b8ed58be58b0",
+      "retrieved": [
+        {
+          "id": 99,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 154,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 20
+        },
+        {
+          "id": 44,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 3
+        },
+        {
+          "id": 80,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 118,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 5
+        }
+      ],
+      "correct_abstention": 0
+    },
+    {
+      "id": "Q42",
+      "category": "unanswerable",
+      "latency": 0.8590000000000373,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.000148575,
+      "tokens": {
+        "queue_time": 0.242983279,
+        "prompt_tokens": 1477,
+        "prompt_time": 0.078143524,
+        "completion_tokens": 126,
+        "completion_time": 0.128715341,
+        "total_tokens": 1603,
+        "total_time": 0.206858865,
+        "completion_tokens_details": {
+          "reasoning_tokens": 113
+        }
+      },
+      "request_id": "152554d0-0d05-4f80-99c2-bb3e8bd10354",
+      "retrieved": [
+        {
+          "id": 90,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 41,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 136,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 12
+        },
+        {
+          "id": 79,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 94,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 3
+        }
+      ],
+      "correct_abstention": 1
+    },
+    {
+      "id": "Q43",
+      "category": "unanswerable",
+      "latency": 0.7809999999999491,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.00015209999999999998,
+      "tokens": {
+        "queue_time": 0.379165396,
+        "prompt_tokens": 1504,
+        "prompt_time": 0.091886655,
+        "completion_tokens": 131,
+        "completion_time": 0.134875851,
+        "total_tokens": 1635,
+        "total_time": 0.226762506,
+        "completion_tokens_details": {
+          "reasoning_tokens": 118
+        }
+      },
+      "request_id": "87045d71-2752-464a-8995-8a1e6bcec16c",
+      "retrieved": [
+        {
+          "id": 79,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 28,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 15
+        },
+        {
+          "id": 88,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 115,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        },
+        {
+          "id": 125,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 7
+        }
+      ],
+      "correct_abstention": 1
+    },
+    {
+      "id": "Q44",
+      "category": "unanswerable",
+      "latency": 0.6090000000000373,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.0001692,
+      "tokens": {
+        "queue_time": 0.197327655,
+        "prompt_tokens": 1716,
+        "prompt_time": 0.099884909,
+        "completion_tokens": 135,
+        "completion_time": 0.142625468,
+        "total_tokens": 1851,
+        "total_time": 0.242510377,
+        "completion_tokens_details": {
+          "reasoning_tokens": 122
+        }
+      },
+      "request_id": "41b3227f-0458-458a-bbbe-545035b0a2ee",
+      "retrieved": [
+        {
+          "id": 89,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 81,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 88,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 79,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 94,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 3
+        }
+      ],
+      "correct_abstention": 1
+    },
+    {
+      "id": "Q45",
+      "category": "unanswerable",
+      "latency": 0.8120000000000118,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.000197175,
+      "tokens": {
+        "queue_time": 0.242757081,
+        "prompt_tokens": 1425,
+        "prompt_time": 0.076365777,
+        "completion_tokens": 301,
+        "completion_time": 0.31161379,
+        "total_tokens": 1726,
+        "total_time": 0.387979567,
+        "completion_tokens_details": {
+          "reasoning_tokens": 288
+        }
+      },
+      "request_id": "dc32fdf2-f204-43ce-873f-6fb50d7ff120",
+      "retrieved": [
+        {
+          "id": 104,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 71,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 12
+        },
+        {
+          "id": 79,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": 19,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 10
+        },
+        {
+          "id": 1,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "correct_abstention": 1
+    },
+    {
+      "id": "Q46",
+      "category": "irrelevant",
+      "latency": 0.9059999999999491,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.0001968,
+      "tokens": {
+        "queue_time": 0.379406969,
+        "prompt_tokens": 1732,
+        "prompt_time": 0.091498361,
+        "completion_tokens": 223,
+        "completion_time": 0.230376612,
+        "total_tokens": 1955,
+        "total_time": 0.321874973,
+        "completion_tokens_details": {
+          "reasoning_tokens": 210
+        }
+      },
+      "request_id": "b5766ad8-e820-478c-a1ab-6ba634691fd9",
+      "retrieved": [
+        {
+          "id": 63,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 10
+        },
+        {
+          "id": 111,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        },
+        {
+          "id": 94,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 3
+        },
+        {
+          "id": 68,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 11
+        },
+        {
+          "id": 66,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 11
+        }
+      ],
+      "correct_abstention": 1
+    },
+    {
+      "id": "Q47",
+      "category": "irrelevant",
+      "latency": 0.5929999999999609,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.000137325,
+      "tokens": {
+        "queue_time": 0.243589898,
+        "prompt_tokens": 1499,
+        "prompt_time": 0.086705208,
+        "completion_tokens": 83,
+        "completion_time": 0.091724297,
+        "total_tokens": 1582,
+        "total_time": 0.178429505,
+        "completion_tokens_details": {
+          "reasoning_tokens": 70
+        }
+      },
+      "request_id": "b3f005db-9904-4524-b419-08c5fc0b65f9",
+      "retrieved": [
+        {
+          "id": 33,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 18
+        },
+        {
+          "id": 34,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 18
+        },
+        {
+          "id": 35,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 18
+        },
+        {
+          "id": 38,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 19
+        },
+        {
+          "id": 39,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 19
+        }
+      ],
+      "correct_abstention": 1
+    },
+    {
+      "id": "Q48",
+      "category": "irrelevant",
+      "latency": 0.7029999999999745,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.00018382499999999998,
+      "tokens": {
+        "queue_time": 0.242710949,
+        "prompt_tokens": 1679,
+        "prompt_time": 0.090626603,
+        "completion_tokens": 193,
+        "completion_time": 0.198041322,
+        "total_tokens": 1872,
+        "total_time": 0.288667925,
+        "completion_tokens_details": {
+          "reasoning_tokens": 180
+        }
+      },
+      "request_id": "e1ef6f95-12f4-4a15-a406-cd3ecbc9fa63",
+      "retrieved": [
+        {
+          "id": 69,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 11
+        },
+        {
+          "id": 68,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 11
+        },
+        {
+          "id": 43,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": 23,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 12
+        },
+        {
+          "id": 66,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 11
+        }
+      ],
+      "correct_abstention": 1
+    },
+    {
+      "id": "Q49",
+      "category": "irrelevant",
+      "latency": 0.625,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.00014175,
+      "tokens": {
+        "queue_time": 0.242725386,
+        "prompt_tokens": 1526,
+        "prompt_time": 0.09399981,
+        "completion_tokens": 91,
+        "completion_time": 0.095540478,
+        "total_tokens": 1617,
+        "total_time": 0.189540288,
+        "completion_tokens_details": {
+          "reasoning_tokens": 78
+        }
+      },
+      "request_id": "317345c8-80c4-4e56-bf6d-ba5c24e0f210",
+      "retrieved": [
+        {
+          "id": 68,
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 11
+        },
+        {
+          "id": 125,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 7
+        },
+        {
+          "id": 39,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 19
+        },
+        {
+          "id": 128,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 10
+        },
+        {
+          "id": 112,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        }
+      ],
+      "correct_abstention": 1
+    },
+    {
+      "id": "Q50",
+      "category": "irrelevant",
+      "latency": 0.7179999999999609,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.0001251,
+      "tokens": {
+        "queue_time": 0.304391602,
+        "prompt_tokens": 1328,
+        "prompt_time": 0.070850486,
+        "completion_tokens": 85,
+        "completion_time": 0.087347969,
+        "total_tokens": 1413,
+        "total_time": 0.158198455,
+        "completion_tokens_details": {
+          "reasoning_tokens": 72
+        }
+      },
+      "request_id": "b5159d5a-a359-4034-8abc-09727658c6d7",
+      "retrieved": [
+        {
+          "id": 40,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 19
+        },
+        {
+          "id": 37,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 19
+        },
+        {
+          "id": 6,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 4
+        },
+        {
+          "id": 28,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 15
+        },
+        {
+          "id": 35,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 18
+        }
+      ],
+      "correct_abstention": 1
+    }
+  ]
+}

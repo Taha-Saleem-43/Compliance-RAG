@@ -46,7 +46,11 @@ def generate(question, contexts):
     obj, usage, price = completion([{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(
         dict(question=question,excerpts=evidence),ensure_ascii=False)}])
     claims = obj.get("claims")
-    if claims == []:
+    # Providers sometimes put their abstention in the claims array despite the schema.
+    # A statement about missing excerpts is distinct from a policy's explicit exclusion.
+    gap = re.compile(r"\b(?:excerpts?|passages?|context|provided documents?)\b.{0,40}\b(?:do(?:es)? not|don't|doesn't|cannot)\s+(?:contain|mention|provide|specify|establish|address|state|indicate)\b",re.I)
+    if claims == [] or (isinstance(claims,list) and claims and all(
+        isinstance(c,dict) and isinstance(c.get("text"),str) and gap.search(c["text"]) for c in claims)):
         return {**empty,"usage":usage,"estimated_cost_usd":price}
     if not isinstance(claims,list):
         raise HTTPException(502,"Invalid claims format")

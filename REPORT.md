@@ -24,6 +24,12 @@ At fixed top-k and overlap, 256-token chunks recovered more reference pages than
 
 ## Reliability and scale
 
+### Generated answers on all 50 cases
+
+The resource-limited run used local Qdrant, 256-token chunks, 10% overlap, five retrieved passages, Groq GPT-OSS 20B for answers and GPT-OSS 120B for judging. All 50 cases completed. Across the 40 answerable cases, mean correctness was **0.743**, relevancy **0.813**, faithfulness **0.788**, context precision **0.679** and context recall **0.783**. Across all 50 requests, mean query time was **1.04 seconds**, and estimated generation cost was **$0.01065** in total, excluding judge calls. The latency covers local retrieval and the external generation call. The separately deployed gateway also incurs inter-service overhead. [Scores and case-level evidence](results/quality-local.json)
+
+The system abstained on 5/5 irrelevant cases and 4/5 unanswerable cases. For Q41 it described missing evidence about spacecraft damage, but emitted that observation as a cited claim with the abstention flag set to false. The serving code now recognizes this response form. The recorded score preserves the observed failure. Other misses included the domestic age limit, duration and tyre replacement conditions. The online retrieval path adds lexical ranking and product-aware candidate selection. The local quality run used dense retrieval alone, so these scores should not be attributed to that later ranking change.
+
 Nine regression tests passed. They cover token overlap, duplicate upserts, failed replacement publication, malformed PDFs, bounded provider retries, invalid citations, empty-context abstention, gateway validation and reference integrity. In the live cluster both shards had two active copies and all three peers were present. Prometheus scraped every application role and Qdrant peer. Loki listed logs for all six application services. A live question about flood damage returned a citation to the private car wording on page 1. [Saved response](results/live-example.json)
 
 The first unpaced live evaluation attempted all 50 questions at top-k 5. Only one completed both required stages or its abstention check. Forty requests returned an HTTP error, eight failed during provider judging and one judge result failed validation. The provider reported a token limit of 8,000 and returned HTTP 429 under repeated calls. Aggregate semantic scores from this run would be misleading. The raw errors are retained to demonstrate this operational limit. [Unpaced run](results/evaluation.json)

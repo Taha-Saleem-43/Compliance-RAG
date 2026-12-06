@@ -15,6 +15,11 @@ from rag.ranking import order, product_revisions
 
 
 class PipelineTests(unittest.TestCase):
+    def test_provider_evidence_gap_sets_abstention_flag(self):
+        context=[dict(source="policy.pdf",page=1,text="Medical expenses.")]
+        gap={"claims":[{"text":"The provided excerpts do not specify the requested amount.","evidence":[1]}]}
+        with patch.object(answer,"completion",return_value=(gap,{},0)):
+            self.assertTrue(answer.generate("What is my limit?",context)["abstained"])
     def test_policy_comparison_keeps_distinct_evidence(self):
         names={"d":"Domestic-Air-Travel-Policy-Wording.pdf","i":"Policy-Wording-ScheduleEx.-Countries.pdf"}
         question="Compare domestic and international maximum trip duration"
