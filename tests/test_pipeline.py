@@ -15,6 +15,20 @@ from rag.ranking import order, product_revisions
 
 
 class PipelineTests(unittest.TestCase):
+    def test_unmentioned_property_cannot_be_declared_excluded(self):
+        claim={"claims":[{"text":"Survey equipment is not covered.","evidence":[1]}]}
+        context=[dict(source="travel.pdf",page=1,text="Checked baggage is insured during flights.")]
+        with patch.object(answer,"completion",return_value=(claim,{},0)) as llm:
+            self.assertTrue(answer.generate("Does the policy cover survey equipment?",context)["abstained"])
+            self.assertEqual(llm.call_count,1)
+
+    def test_explicit_exclusion_can_be_verified(self):
+        quote="Cash is excluded from baggage cover."
+        context=[dict(source="travel.pdf",page=1,text=quote)]
+        claim={"claims":[{"text":quote,"evidence":[1]}]}
+        proof={"proofs":[{"quote":quote,"evidence":1}]}
+        with patch.object(answer,"completion",side_effect=[(claim,{},0),(proof,{},0)]):
+            self.assertFalse(answer.generate("Is cash covered?",context)["abstained"])
     def test_provider_evidence_gap_sets_abstention_flag(self):
         context=[dict(source="policy.pdf",page=1,text="Medical expenses.")]
         gap={"claims":[{"text":"The provided excerpts do not specify the requested amount.","evidence":[1]}]}

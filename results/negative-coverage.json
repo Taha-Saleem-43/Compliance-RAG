@@ -1,0 +1,56 @@
+[
+  {
+    "question": "Does travel insurance cover damage to a spacecraft?",
+    "expected_abstention": true,
+    "response": {
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "citations": [],
+      "usage": {
+        "queue_time": 0.242588882,
+        "prompt_tokens": 2739,
+        "prompt_time": 0.156782149,
+        "completion_tokens": 405,
+        "completion_time": 0.411354978,
+        "total_tokens": 3144,
+        "total_time": 0.568137127,
+        "completion_tokens_details": {
+          "reasoning_tokens": 374
+        }
+      },
+      "estimated_cost_usd": 0.000326925,
+      "request_id": "4f1ae190-cd44-4baa-8c4b-7fd13657e96f",
+      "latency_seconds": 1.1493874180000603,
+      "retrieved": 5
+    }
+  },
+  {
+    "question": "Does motor insurance cover wear and tear?",
+    "expected_abstention": false,
+    "response": {
+      "answer": "Motor insurance does not cover wear and tear. [1]",
+      "abstained": false,
+      "citations": [
+        {
+          "number": 1,
+          "revision": "bf625c599beb4d7bb45e47168ea33c4c65cbce27296586c2a3a2613c46b6b65c",
+          "document_id": "3b9719692ad6295ce6b69f67fcb2b63057975bb354e5508c28015323e751f660",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1,
+          "section": "Now this Policy Witnesseth",
+          "id": "b43dbd78-88a9-59da-922e-f9d447be5ca7",
+          "score": 0.7692606
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3949,
+        "completion_tokens": 508,
+        "total_tokens": 4457
+      },
+      "estimated_cost_usd": 0.000448575,
+      "request_id": "9f93a6a3-aee5-47c7-97bd-994e3b95abb8",
+      "latency_seconds": 1.9873906779998833,
+      "retrieved": 5
+    }
+  }
+]
