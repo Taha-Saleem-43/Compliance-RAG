@@ -1,4 +1,4 @@
-name: RAG checks and dashboard release
+name: RAG checks
 
 on:
   push:
@@ -38,42 +38,3 @@ jobs:
             -v "$PWD/data/candidate:/app/data/candidate:ro" \
             -v "$PWD/results:/app/results:ro" -v "$PWD/.github/checks:/app/checks:ro" \
             policy-rag:ci sh -ec 'python -m unittest discover -s tests -v && python -m checks.rag_regression'
-  build:
-    name: Package public results
-    needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - name: Assemble dashboard and public evidence
-        run: |
-          cp -r results site/results
-          cp eval/questions.jsonl site/questions.jsonl
-          cp README.md REPORT.md site/
-          cp "output/pdf/technical report.pdf" site/technical-report.pdf
-          mkdir -p site/sources
-          cp data/candidate/*.pdf site/sources/
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-  publish:
-    name: Deploy verified dashboard
-    needs: build
-    runs-on: ubuntu-latest
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5

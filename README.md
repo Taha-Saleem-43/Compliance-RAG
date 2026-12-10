@@ -1,6 +1,6 @@
 # Policy Atlas · Insurance policy RAG
 
-Ask questions about an indexed policy collection and inspect the PDF page and source text behind each answer. The public dashboard lets reviewers compare saved runs, filter by outcome, inspect individual answers and citations, and explore the scaling measurements. It also links to live Grafana panels while the deployment and its sharing tunnel are online. [Open the evaluation dashboard](../../deployments/github-pages) · [Engineering report](REPORT.md)
+Ask questions about an indexed policy collection and inspect the PDF page and source text behind each answer. Grafana provides live monitoring while the deployment is running. [Engineering report](REPORT.md)
 
 ## Run the system
 
@@ -86,15 +86,25 @@ Use `summary.strict_accuracy` for full-credit answers and correct abstentions di
 
 **To evaluate without a paid-provider quota**, open the repository’s Actions tab, select **Hosted open-model quality evaluation**, select **Run workflow**, and choose the branch containing the workflow. It starts the real HTTP gateway and runs the public candidate and diagnostic sets against quantized Qwen2.5 3B for generation and verification and Llama 3.2 3B for judging, using one hosted CPU runner and top-k 3. Download the `hosted-open-model-evaluation` artifact for case rows, model digests, corpus hashes and run metadata. Zero external token charges exclude runner compute. The alternative model pair defines a separate experiment. [Hosted quality workflow](.github/workflows/hosted-quality.yml)
 
+## Recorded evaluation results
+
+| Experiment | Recorded result | Evidence |
+|---|---|---|
+| Assignment questions, Groq | 3 of 50 attempts earned full credit (6%). There were 46 errors and four graded cases. | [Case results](results/quality-generalized.json) |
+| Separate ten-question diagnostic, Groq | 9 of 10 earned full credit (90%), with zero errors. These AI-authored cases used the same corpus. | [Diagnostic results](results/quality-holdout.json) |
+| Retrieval configuration study | Seven configurations were tested. With 512-token chunks, 10% overlap and top-k 5, mean reference-page recall was 90.42%, precision was 30%, and mean search time was 24.10 ms across 40 labeled cases. | [Retrieval measurements](results/generalized-parameter-retrieval.json) |
+| End-to-end configuration study, Groq | The first request failed and 20 of the 21 planned question/configuration pairs were unattempted. This run yielded no graded answers for comparing configurations. | [Study coverage](results/generalized-parameter-study.json) |
+| Concurrency and scaling | The hosted run measured 15 combinations using simulated generation and real embedding and retrieval. At two replicas per online service and 100 concurrent users, it recorded 53.08 successful requests/s, 2.38 s P95 latency and zero request errors. | [All load measurements](results/load-simulated-max4/summary.csv) |
+
 ## Monitor and benchmark
 
-Open Grafana using `admin` and the configured password. Use the time picker to include a test run. Inspect P95 and per-stage latency, request rates, error rates, CPU, memory, provider tokens and costs. In Explore select Loki and query `{service="gateway"} | json`, then filter by the API request ID. Prometheus exposes target health and the high-latency, high-error-rate and unavailable-service alert rules. The public Pages site retains saved results independently of the separate live Grafana share. [Local Grafana](http://localhost:3000/d/policy-rag) · [Prometheus targets](http://localhost:9090/targets) · [Alert rules](http://localhost:9090/alerts)
+Open the provisioned Insurance Policy QA dashboard in local Grafana on port 3000 using `admin` and the configured password. Use the time picker to include a test run. Inspect P95 and per-stage latency, request rates, error rates, CPU, memory, provider tokens and costs. In Explore select Loki and query `{service="gateway"} | json`, then filter by the API request ID. Prometheus exposes target health and the high-latency, high-error-rate and unavailable-service alert rules. [Prometheus targets](http://localhost:9090/targets) · [Alert rules](http://localhost:9090/alerts)
 
 Use the candidate collection for these demonstrations. Each load test changes the running deployment. Keep the local host at one or two replicas per role. Offline embedding and ingestion can be scaled separately with `docker compose up -d --scale ingestion=2 --scale offline_embedding=2 ingestion offline_embedding`.
 
 | Measurement | Command from the project root |
 |---|---|
-| Deployment, external Grafana panels, cluster placement, logs and load balancing | `python -m scripts.verify_deployment --out .local/deployment-check.json` |
+| Deployment, external Grafana panels, cluster placement, logs and load balancing | `python -m scripts.verify_deployment --public-url "$env:GRAFANA_PUBLIC_URL" --out .local/deployment-check.json` |
 | Embedding and Qdrant replica interruption | `python -m scripts.faults` |
 | Ingestion during queries, duplicate and malformed files | `python -m scripts.ingestion_demo` |
 | Retrieval on the 40 answerable development cases | `python -m eval.live_retrieval` |
@@ -104,7 +114,7 @@ Use the candidate collection for these demonstrations. Each load test changes th
 | k6 with simulated inference, 1 and 2 replicas, 1/10/25/50/100 users | `python -m scripts.benchmark --mode simulated --max-replicas 2 --seconds 60` |
 | k6 with only the gateway scaled | `python -m scripts.benchmark --mode simulated --scale-service gateway --max-replicas 2 --seconds 60` |
 
-The examples in the table assume an activated virtual environment. For local Python OCR, install English Tesseract data and set `TESSDATA_PREFIX` to the folder containing `eng.traineddata`. The Docker image supplies English OCR. Use `--resume` on the isolated parameter study to retry unsuccessful rows with the same configuration. Its first case per requested category is selected by file order. The gateway experiment indexes the chosen corpus and consumes provider quota for each configuration. Load tests produce raw k6 output, CSV files and charts. Select `--mode real` only for an explicitly budgeted live-provider load study.
+The examples in the table assume an activated virtual environment. For the external Grafana check, set GRAFANA_PUBLIC_URL to the current public dashboard address. For local Python OCR, install English Tesseract data and set `TESSDATA_PREFIX` to the folder containing `eng.traineddata`. The Docker image supplies English OCR. Use `--resume` on the isolated parameter study to retry unsuccessful rows with the same configuration. Its first case per requested category is selected by file order. The gateway experiment indexes the chosen corpus and consumes provider quota for each configuration. Load tests produce raw k6 output, CSV files and charts. Select `--mode real` only for an explicitly budgeted live-provider load study.
 
 After a simulated benchmark, restore normal provider configuration and the local replica cap.
 
@@ -114,4 +124,4 @@ docker compose up -d --wait --scale gateway=2 --scale embedding=2 --scale retrie
 
 ## Branches and releases
 
-Use `feature/generalized-rag`, `feature/dashboard`, `feature/ci-cd`, `feature/evaluation` and `feature/release` for their respective changes. Promote tested features through `dev` and `staging` to `main`. The verification workflow validates both Compose configurations, builds the runtime image and runs offline regression checks. A successful main release packages the static dashboard and public evidence and deploys them to GitHub Pages. The separate hosted benchmark runs the full 1/2/4-replica matrix without imposing that load on the local machine. [Release workflow](.github/workflows/pages.yml) · [Hosted benchmark workflow](.github/workflows/scale.yml) · [Measured hosted matrix](results/load-simulated-max4/summary.csv)
+Use `feature/generalized-rag`, `feature/dashboard`, `feature/ci-cd`, `feature/evaluation` and `feature/release` for their respective changes. Promote tested features through `dev` and `staging` to `main`. The verification workflow validates both Compose configurations, builds the runtime image and runs offline regression checks. The separate hosted benchmark runs the full 1/2/4-replica matrix without imposing that load on the local machine. [Verification workflow](.github/workflows/verify.yml) · [Hosted benchmark workflow](.github/workflows/scale.yml) · [Measured hosted matrix](results/load-simulated-max4/summary.csv)

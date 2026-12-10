@@ -64,11 +64,12 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, default=Path("data/candidate/manifest.json"),
                         help="Expected published files, in the same format as the candidate manifest.")
+    parser.add_argument("--public-url", required=True, help="Current Grafana public dashboard URL.")
     args = parser.parse_args()
     expected = {item["file"] for item in json.loads(args.manifest.read_text(encoding="utf8"))}
     gateway = "http://127.0.0.1:8000"
     prometheus = "http://127.0.0.1:9090/api/v1/"
-    public = json.loads(Path("site/live.json").read_text(encoding="utf8"))["dashboard"]
+    public = args.public_url
     with httpx.Client(timeout=25) as client:
         docs = client.get(gateway + "/documents").raise_for_status().json()
         distribution = verify_routing(client, gateway)
