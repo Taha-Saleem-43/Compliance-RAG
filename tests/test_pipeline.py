@@ -19,36 +19,34 @@ class PipelineTests(unittest.TestCase):
         clause="Give immediate notice and thereafter the insured shall supply the requested information."
         ctx=[dict(source="Motor.pdf",page=2,text=clause+" Forward all legal papers.")]
         response={"claims":[{"text":"Give notice.","evidence":[1]}]}
-        with patch.object(answer,"completion",return_value=(response,{},0)):
+        proof={"proofs":[{"evidence":1,"quote":clause}]}
+        with patch.object(answer,"completion",side_effect=[(response,{},0),(proof,{},0)]):
             result=answer.generate("What documents are required for a motor claim?",ctx)
-        self.assertIn(clause,result["answer"])
+        self.assertEqual(result["citations"][0]["quotes"],[clause])
         self.assertEqual(result["citations"][0]["page"],2)
 
-    def test_claim_documents_are_isolated_by_policy(self):
-        ctx=[dict(source="Domestic-Air-Travel.pdf",page=7,text="Submit expense receipts."),
-             dict(source="Policy-Wording-ScheduleEx.-Countries.pdf",page=4,text="Submit original invoices.")]
-        def extract(messages):
-            request=json.loads(messages[1]["content"])
-            self.assertEqual(len(request["excerpts"]),1)
-            passage=request["excerpts"][0]
-            return {"claims":[{"text":passage["text"],"evidence":[passage["number"]]}]}, {}, 0
-        with patch.object(answer,"completion",side_effect=extract):
-            result=answer.generate("What evidence supports domestic and international delay claims?",ctx)
-        self.assertFalse(result["abstained"])
-        self.assertEqual([c["page"] for c in result["citations"]],[7,4])
+    def test_two_source_answer_keeps_each_proof_with_its_source(self):
+        ctx=[dict(source="A.pdf",page=7,text="Submit expense receipts."),
+             dict(source="B.pdf",page=4,text="Submit original invoices.")]
+        claims={"claims":[{"text":c["text"],"evidence":[i]} for i,c in enumerate(ctx,1)]}
+        proofs={"proofs":[{"quote":c["text"],"evidence":i} for i,c in enumerate(ctx,1)]}
+        with patch.object(answer,"completion",side_effect=[(claims,{},0),(proofs,{},0)]):
+            result=answer.generate("Compare the evidence requirements.",ctx)
+        self.assertEqual([c["quotes"] for c in result["citations"]],[[c["text"]] for c in ctx])
 
-    def test_definition_outranks_incidental_mention(self):
-        hits=[dict(id="a",revision="r",score=.83,text="Visit by an immediate family member."),
-              dict(id="b",revision="r",score=.67,text="Immediate family member shall mean spouse or dependent child.")]
-        self.assertEqual(order("Who are immediate family members?",hits,["r"],1)[0]["id"],"b")
+    def test_opaque_filenames_do_not_imply_product_identity(self):
+        self.assertEqual(product_revisions("international travel",{"a":"ScheduleEx.pdf"}),[])
+        hits=[dict(id="a",revision="r",score=.83,text="Local maintenance procedures."),
+              dict(id="b",revision="r",score=.82,text="Ferrite inspection interval.")]
+        self.assertEqual(order("ferrite inspection interval",hits,[],1)[0]["id"],"b")
 
     def test_personal_value_needs_more_than_schedule_reference(self):
         q="What is my vehicle's agreed value?"
         ctx=[dict(source="Motor.pdf",page=1,text="The agreed value is listed in the schedule.")]
         claim={"claims":[{"text":ctx[0]["text"],"evidence":[1]}]}
-        with patch.object(answer,"completion",return_value=(claim,{},0)):
+        with patch.object(answer,"completion",side_effect=[(claim,{},0),({"proofs":[]},{},0)]):
             result=answer.generate(q,ctx)
-        self.assertEqual(result["abstention_reason"],"schedule_amount_missing")
+        self.assertEqual(result["abstention_reason"],"verifier_no_support")
 
     def test_related_membership_list_requires_definition_proof(self):
         context=[dict(source="Policy.pdf",page=4,text="A close relative includes nieces and nephews.")]
@@ -56,7 +54,7 @@ class PipelineTests(unittest.TestCase):
         with patch.object(answer,"completion",side_effect=[(claim,{},0),({"proofs":[]},{},0)]) as llm:
             result=answer.generate("Who counts as immediate family?",context)
         self.assertEqual(result["abstention_reason"],"verifier_no_support")
-        self.assertIn("different label",llm.call_args.args[0][0]["content"])
+        self.assertTrue(llm.call_args.kwargs["verify"])
 
     def test_paraphrased_duration_still_requires_matching_proof(self):
         clause="The duration of a covered trip must not exceed 7 days."
@@ -69,7 +67,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(result.get("abstention_reason"),expected)
             self.assertEqual(result["abstained"],expected is not None)
 
-    def test_provider_json_recovery_preserves_claim_and_proof_schemas(self):
+    def test_provider_receives_claim_and_proof_schemas(self):
         settings={"LLM_BASE_URL":"https://api.groq.com/openai/v1",
                   "LLM_MODEL":"openai/gpt-oss-20b","LLM_API_KEY":"test"}
         for verify, field in [(False,"claims"),(True,"proofs")]:
@@ -77,22 +75,20 @@ class PipelineTests(unittest.TestCase):
             formats=[]
             def provider(method,url,body,**kwargs):
                 formats.append(body["response_format"])
-                if len(formats)==1:
-                    raise common.InvalidProviderJSON()
                 return response
             with patch.dict(answer.os.environ,settings), patch.object(answer,"call",side_effect=provider):
                 obj,_,_=answer.completion([],verify=verify)
             self.assertEqual(obj,{field:[]})
-            self.assertEqual(formats[0],{"type":"json_object"})
-            self.assertTrue(formats[1]["json_schema"]["strict"])
-            self.assertEqual(formats[1]["json_schema"]["schema"]["required"],[field])
+            self.assertEqual(len(formats),1)
+            self.assertTrue(formats[0]["json_schema"]["strict"])
+            self.assertEqual(formats[0]["json_schema"]["schema"]["required"],[field])
 
     def test_unmentioned_property_cannot_be_declared_excluded(self):
         claim={"claims":[{"text":"Survey equipment is not covered.","evidence":[1]}]}
         context=[dict(source="travel.pdf",page=1,text="Checked baggage is insured during flights.")]
-        with patch.object(answer,"completion",return_value=(claim,{},0)) as llm:
+        with patch.object(answer,"completion",side_effect=[(claim,{},0),({"proofs":[]},{},0)]) as llm:
             self.assertTrue(answer.generate("Does the policy cover survey equipment?",context)["abstained"])
-            self.assertEqual(llm.call_count,1)
+            self.assertEqual(llm.call_count,2)
 
     def test_explicit_exclusion_can_be_verified(self):
         quote="Cash is excluded from baggage cover."
@@ -104,10 +100,10 @@ class PipelineTests(unittest.TestCase):
     def test_provider_evidence_gap_sets_abstention_flag(self):
         context=[dict(source="policy.pdf",page=1,text="Medical expenses.")]
         gap={"claims":[{"text":"The provided excerpts do not specify the requested amount.","evidence":[1]}]}
-        with patch.object(answer,"completion",return_value=(gap,{},0)):
+        with patch.object(answer,"completion",side_effect=[(gap,{},0),({"proofs":[]},{},0)]):
             self.assertTrue(answer.generate("What is my limit?",context)["abstained"])
     def test_policy_comparison_keeps_distinct_evidence(self):
-        names={"d":"Domestic-Air-Travel-Policy-Wording.pdf","i":"Policy-Wording-ScheduleEx.-Countries.pdf"}
+        names={"d":"Domestic-Air-Travel-Policy-Wording.pdf","i":"International-Travel-Policy-Wording.pdf"}
         question="Compare domestic and international maximum trip duration"
         groups=product_revisions(question,names)
         self.assertCountEqual(groups,["d","i"])

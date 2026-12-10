@@ -1,5 +1,7 @@
 # Engineering and evaluation report
 
+The historical candidate results below were used for development and tuning. They do not measure this branch on unseen questions. Freeze the code, corpus revision and scoring criteria before opening a separately authored holdout. Keep every evaluated set as development data if its errors inform further changes.
+
 ## Claim documents and territorial coverage, 10 December 2026
 
 The live gateway earned **33/50 full-credit cases (66%)**, compared with **31/50 (62%)** on the same five-policy candidate snapshot. Mean judge correctness on all 40 answerable questions rose from **0.617 to 0.7935**. Of those 40, 23 earned full credit, 10 partial credit and seven abstained. The gateway correctly abstained on all five unanswerable and all five irrelevant questions. All 50 cases received final grades. These results measure the candidate set used for development. [Final answers, citations and scores](results/quality-claims.json)

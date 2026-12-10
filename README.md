@@ -92,7 +92,7 @@ To run the evaluator inside its own container, use `docker compose --profile too
 
 The online retriever expands the candidate pool for explicitly named products, then combines vector similarity with a BM25 term score and selects evidence from each matched product for comparisons. Evaluation prompts and reference answers are separate from indexing and serving.
 
-Definition and territory questions also give weight to matching clause headings. When a claim-document question names multiple policies, the generator reads each policy separately and preserves its citation numbers. For linked procedural obligations within a single policy, it can select complete source sentences to preserve qualifications and follow-on duties. Abstaining responses include an `abstention_reason` identifying the generator or evidence check that stopped the answer.
+This branch uses a single generation and evidence-verification path for every question. Retrieval combines dense and lexical scores and can anchor on distinctive words in document titles. Opaque filenames receive no inferred product identity. Each accepted claim requires supporting text from a cited passage. The published scores describe an earlier implementation tuned on the 50 development questions. A held-out score for this branch is pending.
 
 For Python-only OCR on a fresh machine, install Tesseract's English language data and point `TESSDATA_PREFIX` at the directory containing `eng.traineddata`. The Docker image already includes this prerequisite. The exact-cosine parameter study runs with `python -m eval.retrieval_study`; pass `--model-path` to use an existing FastEmbed-compatible model directory.
 
