@@ -1,0 +1,17 @@
+services:
+  grafana-cloud-forwarder:
+    image: grafana/alloy:v1.9.1
+    restart: unless-stopped
+    command: ["run", "--storage.path=/var/lib/alloy", "/etc/alloy/cloud.alloy"]
+    environment:
+      GC_PROM_URL: ${GC_PROM_URL:?Set the Cloud Prometheus remote-write URL}
+      GC_PROM_USER: ${GC_PROM_USER:?Set the Cloud Prometheus instance ID}
+      GC_LOKI_URL: ${GC_LOKI_URL:?Set the Cloud Loki push URL}
+      GC_LOKI_USER: ${GC_LOKI_USER:?Set the Cloud Loki instance ID}
+      GC_TOKEN: ${GC_TOKEN:?Set a Cloud metrics and logs write token}
+    volumes:
+      - ./ops/cloud.alloy:/etc/alloy/cloud.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - cloud-forwarder:/var/lib/alloy
+volumes:
+  cloud-forwarder: {}

@@ -1,0 +1,74 @@
+prometheus.scrape "dashboard" {
+  targets = [{"__address__" = "prometheus:9090"}]
+  metrics_path = "/federate"
+  params = {"match[]" = [
+    "{__name__=~\"rag_request_seconds_count|rag_request_seconds_bucket|rag_stage_seconds_bucket|rag_llm_tokens_total|rag_llm_cost_usd_total|rag_indexed_documents_total|rag_indexed_chunks_total|collections_vector_total|rag_qdrant_storage_bytes\"}",
+    "{__name__=~\"process_cpu_seconds_total|process_resident_memory_bytes\",job=~\"gateway|retrieval|generation|embedding|offline_embedding|ingestion\"}",
+  ]}
+  honor_labels = true
+  scrape_interval = "15s"
+  forward_to = [prometheus.remote_write.cloud.receiver]
+}
+
+prometheus.remote_write "cloud" {
+  endpoint {
+    url = sys.env("GC_PROM_URL")
+    basic_auth {
+      username = sys.env("GC_PROM_USER")
+      password = sys.env("GC_TOKEN")
+    }
+  }
+}
+
+discovery.docker "project" {
+  host = "unix:///var/run/docker.sock"
+  filter {
+    name = "label"
+    values = ["com.docker.compose.project=policy-rag"]
+  }
+}
+
+discovery.relabel "applications" {
+  targets = discovery.docker.project.targets
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    regex = "gateway|retrieval|generation|embedding|offline_embedding|ingestion"
+    action = "keep"
+  }
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label = "service"
+  }
+}
+
+loki.source.docker "applications" {
+  host = "unix:///var/run/docker.sock"
+  targets = discovery.relabel.applications.output
+  forward_to = [loki.process.public_events.receiver]
+}
+
+// Publish operational fields only. Raw messages may contain user input.
+loki.process "public_events" {
+  stage.json {
+    expressions = {event = "event", status = "status", seconds = "seconds"}
+    drop_malformed = true
+  }
+  stage.template {
+    source = "summary"
+    template = `{"event":{{ printf "%q" (printf "%v" .event) }},"status":{{ printf "%q" (printf "%v" .status) }},"seconds":{{ printf "%q" (printf "%v" .seconds) }}}`
+  }
+  stage.output {
+    source = "summary"
+  }
+  forward_to = [loki.write.cloud.receiver]
+}
+
+loki.write "cloud" {
+  endpoint {
+    url = sys.env("GC_LOKI_URL")
+    basic_auth {
+      username = sys.env("GC_LOKI_USER")
+      password = sys.env("GC_TOKEN")
+    }
+  }
+}

@@ -1,0 +1,10 @@
+services:
+  chatbot:
+    image: policy-rag:local
+    pull_policy: never
+    restart: unless-stopped
+    command: ["uvicorn", "scripts.chat_frontend:app", "--host", "0.0.0.0", "--port", "8080", "--limit-concurrency", "16", "--no-access-log"]
+    ports: ["127.0.0.1:8083:8080"]
+    volumes:
+      - ./frontend:/app/frontend:ro
+      - ./scripts/chat_frontend.py:/app/scripts/chat_frontend.py:ro

@@ -21,6 +21,8 @@ Wait for every expected source to appear in the published catalog. On the defaul
 
 ## Ask a question
 
+To use the browser chatbot with the running stack, run `docker compose -f compose.yaml -f compose.chat.yaml up -d chatbot` and open [Policy Assistant](http://localhost:8083). Select a sample question or enter your own. Open a numbered citation to see its source and page. Upload a PDF to ask about it in the current tab.
+
 Open the local API, expand `POST /query`, select **Try it out**, enter a question, and select **Execute**. Set `top_k` from 1 to 20 (default 5), and request `include_context` to inspect the passages considered. [Interactive API](http://localhost:8000/docs)
 
 ```json
