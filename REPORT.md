@@ -1,5 +1,19 @@
 # Engineering and evaluation report
 
+## Candidate answer-check changes
+
+This branch adds a reason code to abstaining API responses, evaluation rows and service logs. Separate codes identify empty retrieval, generator abstention, missing subject overlap, missing schedule values, and verifier failures involving support, proof count, citation or quotation. Limits and definitions can pass verification with direct supporting text. The evaluator still penalizes abstentions on answerable cases.
+
+The first [fixed-context replay](results/abstention-replay.json) used the exact three chunks from each of the deployed baseline's 14 answerable abstentions and 10 negative controls. The seven full-credit recoveries were Q03, Q12, Q21, Q22, Q31, Q38 and Q39. Two answers received partial credit, two remained abstentions, and three answerable cases failed upstream. Five negative controls abstained correctly, one returned an unsupported response and four failed upstream. These are selected regression cases. The published 50-case score remains 31/50.
+
+Manual review found two problems in that first pass. Q06 used a close-relative list to answer an immediate-family definition. Q44 repeated that an individual value appeared in a schedule without providing the requested value. The branch now requires verification of definition and membership claims and rejects a schedule reference alone as an answer to a personal amount question. With the captured claims, Q06 was rejected for an invalid verifier citation and Q44 for a missing schedule amount. Those checks reused prior generator output. Daily provider quota blocked a complete live rerun of the follow-up changes.
+
+To repeat the comparison with the current code and the original Qdrant snapshot, run the following from the repository root. It reads the source chunks by their recorded IDs and makes real generation and judging calls. Use a new output file to retain earlier measurements.
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.replay_abstentions --out results/abstention-replay-next.json
+```
+
 ## Revised deployed gateway, 10 December 2026
 
 The revised system received full credit on **31/50 (62%)** candidate questions, up from **30/50 (60%)**. All 50 received final grades. Across the 40 answerable cases, 21 received full credit, five received partial credit and 14 triggered an abstention. All five unanswerable and five irrelevant questions triggered appropriate abstentions. Mean answer correctness was **0.617** across all 40 answerable questions. The earlier 0.630 mean covered 38 graded answerable cases. Teacher-dataset accuracy remains unmeasured. [Latest results and citations](results/quality-revised.json)

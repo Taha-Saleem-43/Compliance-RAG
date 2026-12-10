@@ -24,6 +24,8 @@ def score(row, base, k, ask=None):
         output.update(latency=data["latency_seconds"],answer=data["answer"],abstained=data["abstained"],
                       cost_usd=data["estimated_cost_usd"],tokens=data["usage"],request_id=data["request_id"])
         output["citations"] = data.get("citations", [])
+        if "abstention_reason" in data:
+            output["abstention_reason"] = data["abstention_reason"]
         ctx = data["contexts"]
         output["retrieved"] = [{s:c[s] for s in ("id","source","page")} for c in ctx]
         if row["category"] in ("unanswerable","irrelevant"):

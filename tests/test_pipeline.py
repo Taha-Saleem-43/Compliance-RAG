@@ -15,6 +15,33 @@ from rag.ranking import order, product_revisions
 
 
 class PipelineTests(unittest.TestCase):
+    def test_personal_value_needs_more_than_schedule_reference(self):
+        q="What is my vehicle's agreed value?"
+        ctx=[dict(source="Motor.pdf",page=1,text="The agreed value is listed in the schedule.")]
+        claim={"claims":[{"text":ctx[0]["text"],"evidence":[1]}]}
+        with patch.object(answer,"completion",return_value=(claim,{},0)):
+            result=answer.generate(q,ctx)
+        self.assertEqual(result["abstention_reason"],"schedule_amount_missing")
+
+    def test_related_membership_list_requires_definition_proof(self):
+        context=[dict(source="Policy.pdf",page=4,text="A close relative includes nieces and nephews.")]
+        claim={"claims":[{"text":"Immediate family includes nieces and nephews.","evidence":[1]}]}
+        with patch.object(answer,"completion",side_effect=[(claim,{},0),({"proofs":[]},{},0)]) as llm:
+            result=answer.generate("Who counts as immediate family?",context)
+        self.assertEqual(result["abstention_reason"],"verifier_no_support")
+        self.assertIn("different label",llm.call_args.args[0][0]["content"])
+
+    def test_paraphrased_duration_still_requires_matching_proof(self):
+        clause="The duration of a covered trip must not exceed 7 days."
+        ctx=[dict(source="Domestic Travel.pdf",page=1,text=clause)]
+        claim={"claims":[{"text":"A domestic journey cannot last longer than 7 days.","evidence":[1]}]}
+        for quote,expected in [(clause,None),("must not exceed 30 days","verifier_quote_mismatch")]:
+            proof={"proofs":[{"evidence":1,"quote":quote}]}
+            with patch.object(answer,"completion",side_effect=[(claim,{},0),(proof,{},0)]):
+                result=answer.generate("How long can a domestic journey last?",ctx)
+            self.assertEqual(result.get("abstention_reason"),expected)
+            self.assertEqual(result["abstained"],expected is not None)
+
     def test_provider_json_recovery_preserves_claim_and_proof_schemas(self):
         settings={"LLM_BASE_URL":"https://api.groq.com/openai/v1",
                   "LLM_MODEL":"openai/gpt-oss-20b","LLM_API_KEY":"test"}
