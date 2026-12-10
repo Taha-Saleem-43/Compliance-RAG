@@ -3,6 +3,7 @@ services:
     environment:
       LLM_BASE_URL: http://mock-llm:8000/v1
       LLM_API_KEY: infrastructure-simulator
+      VERIFIER_API_KEY: infrastructure-simulator
       LLM_MODEL: synthetic
   mock-llm:
     image: policy-rag:local

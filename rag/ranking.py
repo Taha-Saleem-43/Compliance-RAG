@@ -12,6 +12,9 @@ def terms(text):
 
 def product_revisions(question,names):
     words=set(terms(question))
+    # "Domestic servant" describes a person in a home or motor clause.
+    if not re.search(r"\bdomestic\b(?!\s+(?:servants?|workers?|employees?|staff|help)\b)", question, re.I):
+        words.discard("domestic")
     if "car" in words:
         words.add("motor")
     if "household" in words:
@@ -44,8 +47,20 @@ def order(question,candidates,groups,k):
             score+=idf*counts[t]*2.2/(counts[t]+1.2*(.25+.75*counts.total()/avg_length))
         scores.append(score)
     peak=max(scores) or 1
+    locality=[0.0]*len(passages)
+    if len(groups)>1:
+        # Policy names identify the comparison sides. Within each side prefer
+        # a clause where the requested attributes occur together.
+        labels={w for p in passages if p["revision"] in groups for w in terms(p.get("source",""))}
+        def singular(w):
+            return w[:-1] if len(w)>3 and w.endswith("s") and not w.endswith(("ss","us","is")) else w
+        focus={singular(w) for w in query-labels-{"compare","between","international","difference"}}
+        if focus:
+            for i,p in enumerate(passages):
+                words=[singular(w) for w in terms(p["text"])]
+                locality[i]=max((len(focus.intersection(words[j:j+16])) for j in range(0,len(words),8)),default=0)/len(focus)
     ranked=sorted(range(len(passages)),key=lambda i:passages[i]["score"]+.20*scores[i]/peak+
-                  (.10 if passages[i]["revision"] in groups else 0),reverse=True)
+                  (.10 if passages[i]["revision"] in groups else 0)+.35*locality[i],reverse=True)
     result=[passages[i] for i in ranked]
     if len(groups)>1:
         anchors=[next((p for p in result if p["revision"]==rev),None) for rev in groups]

@@ -23,6 +23,7 @@ def score(row, base, k, ask=None):
             data = ask(row["question"],k)
         output.update(latency=data["latency_seconds"],answer=data["answer"],abstained=data["abstained"],
                       cost_usd=data["estimated_cost_usd"],tokens=data["usage"],request_id=data["request_id"])
+        output["citations"] = data.get("citations", [])
         ctx = data["contexts"]
         output["retrieved"] = [{s:c[s] for s in ("id","source","page")} for c in ctx]
         if row["category"] in ("unanswerable","irrelevant"):
@@ -58,6 +59,11 @@ def score(row, base, k, ask=None):
 
 def summarize(scores,k):
     summary = dict(cases=len(scores),errors=sum("error" in r for r in scores),top_k=k)
+    summary["full_credit_cases"] = sum(
+        1 for row in scores if "error" not in row and
+        (row.get("correct_abstention") == 1 or row.get("correctness") == 1)
+    )
+    summary["strict_accuracy"] = summary["full_credit_cases"]/len(scores) if scores else None
     for key in ("latency","context_precision","recall","faithfulness","relevancy","correctness","cost_usd"):
         values = [r[key] for r in scores if key in r and "error" not in r]
         summary[key] = statistics.mean(values) if values else None

@@ -1,0 +1,1541 @@
+{
+  "scope": "Replay on deployed retrieval candidates, 40 candidate answerable questions, top_k=3. Measures reference pages, excludes generation and judging.",
+  "runs": {
+    "baseline": {
+      "summary": {
+        "recall": 0.8958333333333334,
+        "precision": 0.44999999999999996
+      },
+      "rows": [
+        {
+          "id": "Q01",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              3
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q02",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              3
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              10
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q03",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              6
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              11
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q04",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              7
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q05",
+          "pages": [
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              6
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q06",
+          "pages": [
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              6
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              5
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              22
+            ]
+          ],
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        {
+          "id": "Q07",
+          "pages": [
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              23
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              4
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q08",
+          "pages": [
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              23
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              4
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q09",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q10",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              14
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              13
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              7
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q11",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              14
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              10
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              15
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q12",
+          "pages": [
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q13",
+          "pages": [
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              22
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              6
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q14",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              8
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              14
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q15",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q16",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              12
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              5
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              8
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q17",
+          "pages": [
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              6
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              12
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q18",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              14
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q19",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q20",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q21",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              14
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              10
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q22",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              10
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              18
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q23",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              8
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              7
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q24",
+          "pages": [
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              7
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q25",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              12
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              12
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              14
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q26",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              11
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              13
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        {
+          "id": "Q27",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              2
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ]
+          ],
+          "recall": 0.5,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q28",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              6
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              5
+            ]
+          ],
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        {
+          "id": "Q29",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              2
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              6
+            ]
+          ],
+          "recall": 0.3333333333333333,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q30",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              8
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        {
+          "id": "Q31",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              8
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        {
+          "id": "Q32",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              7
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              4
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q33",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              7
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              4
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q34",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              14
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q35",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              12
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q36",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              4
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              5
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              12
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q37",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              3
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q38",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              3
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              7
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              12
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q39",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              6
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              5
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q40",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        }
+      ]
+    },
+    "revised": {
+      "summary": {
+        "recall": 0.9208333333333333,
+        "precision": 0.4666666666666666
+      },
+      "rows": [
+        {
+          "id": "Q01",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              3
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q02",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              3
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              10
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q03",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              6
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              11
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q04",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              7
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q05",
+          "pages": [
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              6
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q06",
+          "pages": [
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              6
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              5
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              22
+            ]
+          ],
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        {
+          "id": "Q07",
+          "pages": [
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              23
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              4
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q08",
+          "pages": [
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              23
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              4
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q09",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q10",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              14
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              13
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              7
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q11",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              14
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              10
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              15
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q12",
+          "pages": [
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q13",
+          "pages": [
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              22
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              6
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q14",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              8
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              14
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q15",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q16",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              12
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              5
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              8
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q17",
+          "pages": [
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              6
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              12
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q18",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              14
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q19",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q20",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q21",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              14
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              10
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q22",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              10
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              18
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q23",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              8
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              7
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q24",
+          "pages": [
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Personal-Accident-Insurance-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              7
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q25",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              12
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              12
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              14
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q26",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              20
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              21
+            ]
+          ],
+          "recall": 0.5,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q27",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              2
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ]
+          ],
+          "recall": 0.5,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q28",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              1
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              3
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q29",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              2
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              12
+            ]
+          ],
+          "recall": 0.3333333333333333,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q30",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              14
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ]
+          ],
+          "recall": 0.5,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q31",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              8
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              3
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        {
+          "id": "Q32",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              7
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              4
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q33",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              7
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              4
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q34",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              14
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q35",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              12
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              3
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q36",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              4
+            ],
+            [
+              "Policy-Wording-ScheduleEx.-Countries.pdf",
+              5
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              12
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        {
+          "id": "Q37",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              3
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q38",
+          "pages": [
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              3
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              7
+            ],
+            [
+              "Home-Insurance-Policy-Wording.pdf",
+              12
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q39",
+          "pages": [
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              6
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              5
+            ],
+            [
+              "Domestic-Air-Travel-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.3333333333333333
+        },
+        {
+          "id": "Q40",
+          "pages": [
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              2
+            ],
+            [
+              "Motor-Insurance-Policy-Wording.pdf",
+              1
+            ]
+          ],
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        }
+      ]
+    }
+  }
+}

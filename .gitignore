@@ -1,4 +1,5 @@
 .env
+/[Aa][Pp][Ii].[Tt][Xx][Tt]
 .venv/
 __pycache__/
 *.pyc
@@ -8,3 +9,5 @@ results/*.partial.json
 data/candidate/.ingestion-demo-*/
 MLOps_RAGOps_Assignment-03.pdf
 
+
+[Kk][Ee][Yy][Ss].[Tt][Xx][Tt]

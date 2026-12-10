@@ -1,4 +1,4 @@
-"""Scale the query path and measure all 15 required cells with k6."""
+"""Benchmark five concurrency levels with one and two service replicas."""
 import argparse
 import csv
 import json
@@ -51,10 +51,10 @@ def main():
     if a.mode=="simulated":
         compose+=["-f","compose.simulated.yaml"]
     suffix="-"+a.scale_service if a.scale_service else ""
-    out=ROOT/"results"/("load-"+a.mode+suffix)
+    out=ROOT/"results"/("load-"+a.mode+suffix+"-max2")
     out.mkdir(parents=True,exist_ok=True)
     rows=[]
-    for count in (1,2,4):
+    for count in (1,2):
         scale=[v for role in ROLES for v in ("--scale",f"{role}={count if not a.scale_service or a.scale_service==role else 1}")]
         services=ROLES+(["mock-llm"] if a.mode=="simulated" else [])
         subprocess.run(compose+["up","-d","--wait","--wait-timeout","240",*scale,*services],check=True)

@@ -70,7 +70,7 @@ Use Python 3.12. Create a virtual environment and install dependencies with `pyt
 
 ```sh
 python -m unittest discover -s tests
-python -m eval.run --workers 1 --out results/evaluation.json
+python -m eval.run --questions eval/questions.jsonl --top-k 3 --workers 1 --out results/my-evaluation.json
 python -m scripts.experiments --workers 1
 python -m scripts.benchmark --mode simulated --seconds 60
 python -m scripts.benchmark --mode simulated --scale-service gateway --seconds 15
@@ -78,7 +78,11 @@ python -m scripts.benchmark --mode simulated --scale-service gateway --seconds 1
 
 The [50-case reference set](eval/questions.jsonl) contains 15 factual, 10 conditional, 10 cross-document, 5 exclusion, 5 unanswerable and 5 irrelevant questions. Each answerable case identifies the document and page. A human reviewer should sign off on these references against the instructor's edition. For another snapshot, provide matching references with `--questions` and pass the same corpus directory to `scripts.experiments --data`.
 
-The evaluator stores per-question answers, citations' retrieval identifiers, application latency, error count, semantic quality metrics and two separate abstention rates. The parameter runner changes the ingestion configuration and waits for exact revision hashes before querying. It compares seven configurations varying token size, overlap and top-k. The load runner compares 1, 2 and 4 replicas of each online service under 1, 10, 25, 50 and 100 users, saving raw k6 summaries, CSV and SVG charts in separate mode directories. The simulated endpoint emits representative response structure with fixed delay and zero token usage. To run paid-provider load tests, select `--mode real`. Account rate limits apply. To restore ordinary service after simulated testing:
+For a teacher run, set `DATA_DIR` in your local `.env` to the teacher's corpus, run `docker compose up -d ingestion`, and wait for `GET /documents` to list the expected files and revisions. Keep the teacher's question and reference file outside the ingestion folder. Use the same JSONL fields as the candidate file: a unique `id`, `category`, `question`, `reference_answer`, and `sources` with filenames and one-based PDF pages. The evaluator recognizes `unanswerable` and `irrelevant` as the two negative categories. Use a new output filename for each run.
+
+On Windows, run the evaluator with `.venv\Scripts\python.exe` from the repository root. Read `summary.strict_accuracy` for full-credit answers and correct abstentions divided by **all** questions. Errors and partial answers earn zero on that measure. Read `summary.correctness` for the mean judge score on successfully graded answerable questions. Review `rows` for individual answers, citations, retrieved pages, abstentions and errors. A nonzero exit code means at least one case failed; the result file retains the other cases.
+
+The evaluator stores per-question answers, citations' retrieval identifiers, application latency, error count, semantic quality metrics and two separate abstention rates. The parameter runner changes the ingestion configuration and waits for exact revision hashes before querying. It compares seven configurations varying token size, overlap and top-k. The load runner compares 1 and 2 replicas of each online service under 1, 10, 25, 50 and 100 users, saving raw k6 summaries, CSV and SVG charts in separate mode directories. The simulated endpoint emits representative response structure with fixed delay and zero token usage. To run paid-provider load tests, select `--mode real`. Account rate limits apply. To restore ordinary service after simulated testing:
 
 ```sh
 docker compose up -d --scale gateway=1 --scale embedding=1 --scale retrieval=1 --scale generation=1 generation gateway embedding retrieval

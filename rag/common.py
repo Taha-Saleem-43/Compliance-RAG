@@ -58,6 +58,10 @@ def call(method, url, body=None, *, attempts=2, **kwargs):
             if response.is_success:
                 return response.json()
             status = response.status_code
+            if status == 429 and "Authorization" in headers:
+                # Leave a throttled provider call for a later request instead of
+                # consuming another attempt within the same quota window.
+                break
             if status not in (429,502,503,504,500):
                 break
         except httpx.TransportError:

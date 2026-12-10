@@ -2,8 +2,11 @@
 .venv
 .local
 .env
+[Aa][Pp][Ii].[Tt][Xx][Tt]
 data
 results
 *.pdf
 __pycache__
 
+
+[Kk][Ee][Yy][Ss].[Tt][Xx][Tt]
