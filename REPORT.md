@@ -10,26 +10,28 @@ The development set contains 40 answerable cases, five unanswerable cases and fi
 
 Section names in new citations are inferred from line formatting. After removing legacy wording exceptions, a replay on all five PDFs and five distinct index configurations produced the same 522 ordered excerpts. A display label changed once in each index. The ranker, generator, verifier and judge use the passage text and source identities.
 
-### Diagnostic first pass
+### Completed frozen-code diagnostic
 
-The initial live diagnostic earned full credit on **7 of 10 attempted cases (70%)**, with eight completed cases and two service errors. Six of seven graded answerable cases earned full credit. On the cross-document comparison of domestic arbitration and international disability appraisal, retrieval supplied domestic page 11 and two unrelated policies. International page 11 was missing. The judge scored context recall at 0.50, and the generator abstained before verification. The unanswerable control correctly triggered an abstention. The irrelevant control and one answerable question failed upstream. A service error on a negative case earns zero for that category. Each diagnostic case represents ten percentage points of strict accuracy. [Case-level diagnostic and service errors](results/quality-holdout.json)
+The Groq gateway earned full credit on **9 of 10 diagnostic questions (90%)**, with zero service errors after two retries. Seven of eight answerable cases earned full credit, and the system correctly abstained on both negative controls. The first pass had earned 7/10 with eight completed cases and two upstream errors. Only those two errors, H07 and H10, were retried using a separately authorized test credential with the same serving rules, models and corpus snapshot. H07 received full credit and H10 correctly abstained. The result file preserves the first-pass summary and retry history. [Diagnostic grades, citations and retry history](results/quality-holdout.json)
 
-| First-pass measure | Value | Denominator |
-|---|---:|---|
-| Strict accuracy | 70.0% | 10 attempted |
-| Correctness, relevancy, faithfulness | 85.7% each | 7 graded answerable |
-| Context precision | 81.0% | 7 graded answerable |
-| Context recall | 92.9% | 7 graded answerable |
-| Correct abstention, unanswerable | 1/1 | All unanswerable |
-| Correct abstention, irrelevant | 0/1 | All irrelevant |
-| Mean application latency | 3.67 s | 8 completed |
-| Estimated generation and verification cost per completed query | $0.000386 | 8 completed |
+| Measure | First pass | After retry |
+|---|---:|---:|
+| Strict accuracy, all 10 attempted | 7/10 (70%) | 9/10 (90%) |
+| Correctness, relevancy, faithfulness | 85.71% each | 87.50% each |
+| Context precision | 80.95% | 83.33% |
+| Context recall | 92.86% | 93.75% |
+| Correct abstention, unanswerable | 1/1 | 1/1 |
+| Correct abstention, irrelevant | 0/1 | 1/1 |
+| Mean application latency | 3.67 s | 3.43 s |
+| Estimated generation and verification cost per completed query | $0.000386 | $0.000366 |
+
+Semantic means cover seven graded answerable cases on the first pass and all eight after retry. Latency and cost cover eight completed queries on the first pass and all ten after retry. On H08, the remaining miss, retrieval supplied the domestic arbitration clause on page 11 and excerpts from two unrelated policies. The required international disability appraisal clause on page 11 was missing. The generator abstained before verification, and the judge scored context recall at 0.50. Each diagnostic case represents ten percentage points of strict accuracy.
 
 The recorded gateway configuration used 512-token chunks, 10% overlap, top-k 3, one evaluation worker, GPT-OSS 20B for answering and verifying, and GPT-OSS 120B for grading. Upstream errors during provider-limited runs prevent some questions from reaching the judge. A retry with different models, endpoint or topology belongs in a separate result. The hosted alternative uses quantized Qwen2.5 3B and Llama 3.2 3B on a CPU runner at top-k 3, with separate result files. Rate limiting, retrieval, the generator, the verifier and the judge affect different fields. Check the individual row and request logs before assigning a cause. A 94–96% target remains unverified. [Hosted evaluation workflow](.github/workflows/hosted-quality.yml)
 
-### Provider-limited development run
+### Provider-limited development first pass
 
-The same gateway attempted all 50 public development cases at top-k 3. One unanswerable case correctly abstained. The other 49 requests returned service errors. The operational full-credit count was 1/50 (2%). All 40 answerable questions lacked grades, so this run yields no mean correctness, faithfulness, relevancy, context precision or context recall. Logs recorded HTTP 429 at generation, and the separate parameter experiment captured a daily token limit. [Full gateway results](results/quality-generalized.json) · [Provider limit observation](results/generalized-parameter-study.json)
+The same gateway attempted all 50 public development cases at top-k 3 on its first pass. One unanswerable case correctly abstained. The other 49 requests returned service errors. The operational full-credit count was 1/50 (2%). All 40 answerable questions lacked grades, so the first pass yielded no mean correctness, faithfulness, relevancy, context precision or context recall. Logs recorded HTTP 429 at generation, and the separate parameter experiment captured a daily token limit. [Gateway results and retry history](results/quality-generalized.json) · [Provider limit observation](results/generalized-parameter-study.json)
 
 ### Reading the metrics
 

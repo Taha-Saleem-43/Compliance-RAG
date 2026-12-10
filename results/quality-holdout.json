@@ -1,19 +1,19 @@
 {
   "summary": {
     "cases": 10,
-    "errors": 2,
+    "errors": 0,
     "top_k": 3,
-    "full_credit_cases": 7,
-    "strict_accuracy": 0.7,
-    "latency": 3.67210040212467,
-    "context_precision": 0.8095238095238095,
-    "recall": 0.9285714285714286,
-    "faithfulness": 0.8571428571428571,
-    "relevancy": 0.8571428571428571,
-    "correctness": 0.8571428571428571,
-    "cost_usd": 0.000385903125,
+    "full_credit_cases": 9,
+    "strict_accuracy": 0.9,
+    "latency": 3.4284343500998147,
+    "context_precision": 0.8333333333333333,
+    "recall": 0.9375,
+    "faithfulness": 0.875,
+    "relevancy": 0.875,
+    "correctness": 0.875,
+    "cost_usd": 0.0003661575,
     "unanswerable_abstention": 1.0,
-    "irrelevant_abstention": 0.0
+    "irrelevant_abstention": 1.0
   },
   "configuration": {
     "generator": "openai/gpt-oss-20b",
@@ -425,7 +425,53 @@
     {
       "id": "H07",
       "category": "simple",
-      "error": "HTTPStatusError",
+      "latency": 3.186869942001067,
+      "answer": "Legal heirship certificate from the competent court establishes the student\u2019s beneficiary status for compensation after a guardian dies. [1]",
+      "abstained": false,
+      "cost_usd": 0.00038894999999999994,
+      "tokens": {
+        "prompt_tokens": 2934,
+        "completion_tokens": 563,
+        "total_tokens": 3497
+      },
+      "request_id": "382a31da-9ddd-4118-97dc-88f2c26ca7fc",
+      "citations": [
+        {
+          "revision": "b652d3abb3998692e842dbf57b30587a8b8fe7d6dea1e844a342c1d182c7c671",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 19,
+          "document_id": "cdc020b0c31acdd9fee680f6cd986eac1fb958dc4a6dcedf0549f0f70a7a0880",
+          "section": "LIABILITY CONDITIONS",
+          "id": "1fdc52ee-9314-5223-8af1-232649ee4c06",
+          "score": 0.7138759,
+          "number": 1,
+          "quotes": [
+            "d)  Legal heirship certificate from the competent court which should decree the Insured a\n                   legal beneficiary of the compensation claimed in case of the death of the Guardian."
+          ]
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "1fdc52ee-9314-5223-8af1-232649ee4c06",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 19
+        },
+        {
+          "id": "f9e3e69c-6cd0-52e1-8da5-3c8880981fcf",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 18
+        },
+        {
+          "id": "f0a8b0d5-6bb0-5af5-be80-81adb2019ff6",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 13
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0,
       "question": "What certificate establishes the student\u2019s beneficiary status for compensation after a guardian dies in the international wording?",
       "reference_answer": "A legal heirship certificate from the competent court decreeing the insured a legal beneficiary.",
       "sources": [
@@ -539,7 +585,43 @@
     {
       "id": "H10",
       "category": "irrelevant",
-      "error": "HTTPStatusError",
+      "latency": 1.7206703419997211,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.0001854,
+      "tokens": {
+        "queue_time": 0.280722576,
+        "prompt_tokens": 2012,
+        "prompt_time": 0.141555605,
+        "completion_tokens": 115,
+        "completion_time": 0.124638313,
+        "total_tokens": 2127,
+        "total_time": 0.266193918,
+        "completion_tokens_details": {
+          "reasoning_tokens": 99
+        }
+      },
+      "request_id": "75c7ad08-7b40-4d70-9222-f1ec674ffb44",
+      "citations": [],
+      "abstention_reason": "generator_no_claims",
+      "retrieved": [
+        {
+          "id": "12332a11-4a0e-5513-9ea4-e0b4d89b7991",
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 11
+        },
+        {
+          "id": "148a8fb4-556b-5376-9890-9a2b3eb25e84",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 16
+        },
+        {
+          "id": "dff112d5-47b5-5627-8d9b-f794c0148a19",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 10
+        }
+      ],
+      "correct_abstention": 1,
       "question": "How do I transpose a melody from F major to G major?",
       "reference_answer": "Outside the insurance document scope.",
       "sources": []
@@ -574,6 +656,38 @@
           "id": "H10",
           "previous_error": "HTTPStatusError",
           "outcome": "HTTPStatusError"
+        }
+      ]
+    },
+    {
+      "trial": "separate-credential-live-gateway",
+      "utc": "2026-12-10T17:23:37.936608+00:00",
+      "previous_summary": {
+        "cases": 10,
+        "errors": 2,
+        "top_k": 3,
+        "full_credit_cases": 7,
+        "strict_accuracy": 0.7,
+        "latency": 3.67210040212467,
+        "context_precision": 0.8095238095238095,
+        "recall": 0.9285714285714286,
+        "faithfulness": 0.8571428571428571,
+        "relevancy": 0.8571428571428571,
+        "correctness": 0.8571428571428571,
+        "cost_usd": 0.000385903125,
+        "unanswerable_abstention": 1.0,
+        "irrelevant_abstention": 0.0
+      },
+      "attempts": [
+        {
+          "id": "H07",
+          "previous_error": "HTTPStatusError",
+          "outcome": "graded"
+        },
+        {
+          "id": "H10",
+          "previous_error": "HTTPStatusError",
+          "outcome": "graded"
         }
       ]
     }
