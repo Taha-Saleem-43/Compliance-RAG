@@ -50,6 +50,11 @@ def db():
 client = httpx.Client(timeout=httpx.Timeout(45, connect=3), trust_env=False)
 
 
+class InvalidProviderJSON(HTTPException):
+    def __init__(self):
+        super().__init__(503, "Provider could not produce valid JSON")
+
+
 def call(method, url, body=None, *, attempts=2, **kwargs):
     for attempt in range(attempts):
         try:
@@ -58,6 +63,13 @@ def call(method, url, body=None, *, attempts=2, **kwargs):
             if response.is_success:
                 return response.json()
             status = response.status_code
+            if status == 400 and "Authorization" in headers:
+                try:
+                    error = response.json().get("error")
+                except (AttributeError, ValueError):
+                    error = None
+                if isinstance(error,dict) and error.get("code") == "json_validate_failed":
+                    raise InvalidProviderJSON()
             if status == 429 and "Authorization" in headers:
                 # Leave a throttled provider call for a later request instead of
                 # consuming another attempt within the same quota window.

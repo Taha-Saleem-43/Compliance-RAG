@@ -1,0 +1,151 @@
+{
+  "summary": {
+    "cases": 3,
+    "errors": 1,
+    "top_k": 3,
+    "full_credit_cases": 0,
+    "strict_accuracy": 0.0,
+    "latency": 2.780305132999956,
+    "context_precision": 1.0,
+    "recall": 0.75,
+    "faithfulness": 0.5,
+    "relevancy": 0.25,
+    "correctness": 0.25,
+    "cost_usd": 0.000582975,
+    "unanswerable_abstention": null,
+    "irrelevant_abstention": null
+  },
+  "configuration": {
+    "generator": "openai/gpt-oss-20b",
+    "judge": "openai/gpt-oss-120b",
+    "topology": "live HTTP gateway",
+    "workers": 1,
+    "interval_seconds": 30.0,
+    "snapshot": [
+      {
+        "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+        "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+        "chunks": 23
+      },
+      {
+        "source": "Home-Insurance-Policy-Wording.pdf",
+        "revision": "d47863198f5bbdacd1e325c6ad1c8456a37e6ddfca2f1a4a3d0f82bf3fd98f5a",
+        "chunks": 21
+      },
+      {
+        "source": "Motor-Insurance-Policy-Wording.pdf",
+        "revision": "bf625c599beb4d7bb45e47168ea33c4c65cbce27296586c2a3a2613c46b6b65c",
+        "chunks": 9
+      },
+      {
+        "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+        "revision": "3cebb3706c07fa9a67b4fdb13ae1b7c27047647214a1a50740ccb0819e57814d",
+        "chunks": 6
+      },
+      {
+        "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+        "revision": "b652d3abb3998692e842dbf57b30587a8b8fe7d6dea1e844a342c1d182c7c671",
+        "chunks": 39
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "Q16",
+      "category": "conditional",
+      "latency": 3.729145792999816,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.0008175,
+      "tokens": {
+        "prompt_tokens": 2512,
+        "completion_tokens": 2097,
+        "total_tokens": 4609
+      },
+      "request_id": "7d966ad2-99f9-4089-b869-5071433ddbc5",
+      "citations": [],
+      "retrieved": [
+        {
+          "id": "9c642c8b-142b-5d28-8a44-05f59263a1d2",
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 12
+        },
+        {
+          "id": "463ef0c2-b6bb-5e47-b745-6c88d151e21b",
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 5
+        },
+        {
+          "id": "bdf38544-cf49-54cd-906a-7a63f8264d51",
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 8
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 0,
+      "correctness": 0,
+      "faithfulness": 0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q26",
+      "category": "cross",
+      "latency": 1.8314644730000964,
+      "answer": "Geographical coverage: Pakistan except the city of residence [1] Period of cover: As per purchased insurance programme up to a maximum of 7 consecutive days within the Pakistan territory [1]",
+      "abstained": false,
+      "cost_usd": 0.00034845,
+      "tokens": {
+        "queue_time": 0.210025318,
+        "prompt_tokens": 1786,
+        "prompt_time": 0.097614508,
+        "completion_tokens": 715,
+        "completion_time": 0.764249697,
+        "total_tokens": 2501,
+        "total_time": 0.861864205,
+        "completion_tokens_details": {
+          "reasoning_tokens": 652
+        }
+      },
+      "request_id": "c46d276c-785a-4fe4-8c6f-7fbee1cf8e5c",
+      "citations": [
+        {
+          "number": 1,
+          "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+          "document_id": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 2,
+          "section": "Inclement Weather",
+          "id": "75b37741-f388-5bf0-ace8-bf3a154cb476",
+          "score": 0.7100587
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "75b37741-f388-5bf0-ace8-bf3a154cb476",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": "9bf169cc-8b0a-5089-b1a4-95dccf8750cd",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 20
+        },
+        {
+          "id": "106f4f3c-3888-53b1-8c65-63423a0b4179",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 21
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 0.5,
+      "correctness": 0.5,
+      "faithfulness": 1.0,
+      "recall": 0.5
+    },
+    {
+      "id": "Q36",
+      "category": "exclusions",
+      "error": "HTTPStatusError"
+    }
+  ]
+}

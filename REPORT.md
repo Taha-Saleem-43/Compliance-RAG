@@ -1,6 +1,22 @@
 # Engineering and evaluation report
 
-## Final deployed gateway
+## Revised deployed gateway, 10 December 2026
+
+The revised system received full credit on **31/50 (62%)** candidate questions, up from **30/50 (60%)**. All 50 received final grades. Across the 40 answerable cases, 21 received full credit, five received partial credit and 14 triggered an abstention. All five unanswerable and five irrelevant questions triggered appropriate abstentions. Mean answer correctness was **0.617** across all 40 answerable questions. The earlier 0.630 mean covered 38 graded answerable cases. Teacher-dataset accuracy remains unmeasured. [Latest results and citations](results/quality-revised.json)
+
+| Judge or service measurement | Latest mean |
+|---|---:|
+| Relevancy on 40 answerable questions | 0.626 |
+| Faithfulness on 40 answerable questions | 0.650 |
+| Context precision on 40 answerable questions | 0.879 |
+| Context recall on 40 answerable questions | 0.952 |
+| Application latency on 50 final responses | 3.53 s |
+
+The serial run used top-k 3, the five-policy snapshot, GPT-OSS 20B for generation and GPT-OSS 120B for grading. The first pass graded 47 cases. We retained those grades and rechecked only the three service failures on the same corpus. Generation now makes one strict-schema attempt when Groq rejects its JSON output. Q16 and Q36 ultimately returned abstentions and earned zero. Q26 earned half credit. Q28 improved from abstention to a fully correct comparison with both age limits cited. [First pass](results/quality-revised-first-pass.json) · [Three rechecks](results/quality-revised-rechecks.json) · [Final Q36 recheck](results/quality-revised-final-recheck.json)
+
+In a separate replay on all 40 answerable cases, mean top-three reference-page recall rose from 89.6% to 92.1% and precision from 45.0% to 46.7%. Fourteen regression tests passed after the provider fix. [Retrieval replay](results/comparison-ranking-replay.json)
+
+## Earlier deployed gateway baseline
 
 All 50 candidate questions were submitted to the final HTTP gateway with top-k 3, 512-token chunks and 10% overlap. **48 requests completed and were graded.** The two failures, Q16 and Q36, also failed on a separate recheck. During diagnosis Groq returned HTTP 429 and identified the configured generation model's daily token allowance as exhausted. The application surfaced an upstream error. A provider error counts as a failure, separate from an abstention. [Full gateway run](results/quality-paced.json) · [Separate rechecks](results/quality-gateway-retries.json)
 

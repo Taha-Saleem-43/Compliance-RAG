@@ -15,6 +15,24 @@ from rag.ranking import order, product_revisions
 
 
 class PipelineTests(unittest.TestCase):
+    def test_provider_json_recovery_preserves_claim_and_proof_schemas(self):
+        settings={"LLM_BASE_URL":"https://api.groq.com/openai/v1",
+                  "LLM_MODEL":"openai/gpt-oss-20b","LLM_API_KEY":"test"}
+        for verify, field in [(False,"claims"),(True,"proofs")]:
+            response={"choices":[{"message":{"content":json.dumps({field:[]})}}]}
+            formats=[]
+            def provider(method,url,body,**kwargs):
+                formats.append(body["response_format"])
+                if len(formats)==1:
+                    raise common.InvalidProviderJSON()
+                return response
+            with patch.dict(answer.os.environ,settings), patch.object(answer,"call",side_effect=provider):
+                obj,_,_=answer.completion([],verify=verify)
+            self.assertEqual(obj,{field:[]})
+            self.assertEqual(formats[0],{"type":"json_object"})
+            self.assertTrue(formats[1]["json_schema"]["strict"])
+            self.assertEqual(formats[1]["json_schema"]["schema"]["required"],[field])
+
     def test_unmentioned_property_cannot_be_declared_excluded(self):
         claim={"claims":[{"text":"Survey equipment is not covered.","evidence":[1]}]}
         context=[dict(source="travel.pdf",page=1,text="Checked baggage is insured during flights.")]
