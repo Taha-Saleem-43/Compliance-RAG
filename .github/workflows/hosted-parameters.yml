@@ -1,0 +1,65 @@
+name: Hosted parameter study
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/parameter-study']
+permissions:
+  contents: read
+concurrency:
+  group: hosted-parameters-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      COMPOSE_FILE: compose.yaml:.github/checks/quality.compose.yml
+      GRAFANA_PASSWORD: ephemeral-runner-only
+      LLM_BASE_URL: http://ollama:11434/v1
+      JUDGE_BASE_URL: http://ollama:11434/v1
+      LLM_API_KEY: runner-local
+      JUDGE_API_KEY: runner-local
+      LLM_MODEL: qwen2.5:3b-instruct-q4_K_M
+      JUDGE_MODEL: llama3.2:3b-instruct-q4_K_M
+      PRICE_INPUT_PER_M: "0"
+      PRICE_OUTPUT_PER_M: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: policy-rag:local
+          cache-from: type=gha,scope=rag-runtime
+      - name: Start private CPU inference and embedding services
+        run: |
+          export HOSTED_QUALITY_OUTPUT="$RUNNER_TEMP/parameter-results"
+          mkdir -p "$HOSTED_QUALITY_OUTPUT"
+          echo "HOSTED_QUALITY_OUTPUT=$HOSTED_QUALITY_OUTPUT" >> "$GITHUB_ENV"
+          docker compose --profile tools config --quiet
+          docker compose up -d --no-build --wait --wait-timeout 600 ollama embedding
+          docker compose up -d --no-build --wait --wait-timeout 300 offline_embedding
+          docker compose exec -T ollama ollama pull "$LLM_MODEL"
+          docker compose exec -T ollama ollama pull "$JUDGE_MODEL"
+      - name: Measure all seven configurations on the same three cases
+        run: |
+          docker compose run --rm --no-deps \
+            -e STUDY_PRIVATE_HTTP=1 -e EMBEDDING_URL=http://embedding:8000 \
+            -e OFFLINE_EMBEDDING_URL=http://offline_embedding:8000 \
+            -e LLM_JSON_SCHEMA=1 -e JUDGE_JSON_SCHEMA=1 \
+            -e PRICE_INPUT_PER_M -e PRICE_OUTPUT_PER_M \
+            -v "$GITHUB_WORKSPACE/scripts:/app/scripts:ro" \
+            -v "$GITHUB_WORKSPACE/results/generalized-parameter-study.json:/app/study-reference.json:ro" \
+            evaluate python -u -m hosted.hosted_parameters
+      - name: Collect service diagnostics
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail 12 ollama embedding offline_embedding
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hosted-parameter-evaluation
+          path: ${{ runner.temp }}/parameter-results/generalized-parameter-hosted.json
+          if-no-files-found: warn

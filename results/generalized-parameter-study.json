@@ -1,0 +1,95 @@
+{
+  "configuration": {
+    "topology": "Isolated exact cosine index plus production reranker, local Docker embedding REST pools, real external generator, verifier and judge.",
+    "selection": "First row in each specified category by original file order; no score selection.",
+    "questions": [
+      "Q01",
+      "Q26",
+      "Q46"
+    ],
+    "categories": [
+      "simple",
+      "cross",
+      "irrelevant"
+    ],
+    "questions_sha256": "f8cb680216fa690705d5e2e7235070147d09a9be5575402ceb8f67b461d0b9ca",
+    "corpus_sha256": {
+      "Domestic-Air-Travel-Policy-Wording.pdf": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+      "Home-Insurance-Policy-Wording.pdf": "8d2a051fcdd9761e7e63652d6b16740b026e6217d477a2b9cc94dfac2b6375f3",
+      "Motor-Insurance-Policy-Wording.pdf": "3b9719692ad6295ce6b69f67fcb2b63057975bb354e5508c28015323e751f660",
+      "Personal-Accident-Insurance-Policy-Wording.pdf": "3f9e8ee930dad928b48894b258f801da8a1fd67f9fdee281f2749f1b0d77d54d",
+      "Policy-Wording-ScheduleEx.-Countries.pdf": "cdc020b0c31acdd9fee680f6cd986eac1fb958dc4a6dcedf0549f0f70a7a0880"
+    },
+    "generator": "openai/gpt-oss-20b",
+    "judge": "openai/gpt-oss-120b",
+    "embedding": "BAAI/bge-small-en-v1.5",
+    "latency": "Per-case local embedding service time + retrieval and generation. Excludes Docker CLI launch, network to a public gateway, and judging.",
+    "cost": "Application's configured estimate for generation and verification. Excludes judging.",
+    "cache": "Content-hashed OCR and matrix cache; query embeddings timed once per case then reused. No provider result caching across configurations."
+  },
+  "runs": [
+    {
+      "parameters": {
+        "chunk_size": 512,
+        "overlap": 0.1,
+        "top_k": 5
+      },
+      "chunks": 98,
+      "vector_bytes": 150528,
+      "build_seconds": 177.73500000000058,
+      "rows": [
+        {
+          "id": "Q01",
+          "category": "simple",
+          "error": "HTTPException"
+        }
+      ],
+      "summary": {
+        "cases": 1,
+        "errors": 1,
+        "top_k": 5,
+        "full_credit_cases": 0,
+        "strict_accuracy": 0.0,
+        "latency": null,
+        "context_precision": null,
+        "recall": null,
+        "faithfulness": null,
+        "relevancy": null,
+        "correctness": null,
+        "cost_usd": null,
+        "unanswerable_abstention": null,
+        "irrelevant_abstention": null,
+        "strict_accuracy_graded_only": null
+      }
+    }
+  ],
+  "last_provider_limits": {
+    "x-ratelimit-limit-requests": "1000",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "907",
+    "x-ratelimit-remaining-tokens": "8000",
+    "x-ratelimit-reset-requests": "2h13m55.2s",
+    "x-ratelimit-reset-tokens": "1ms",
+    "period": "day",
+    "retry_after": "16m49.151999999s."
+  },
+  "last_limits_by_model": {
+    "openai/gpt-oss-20b": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-requests": "907",
+      "x-ratelimit-remaining-tokens": "8000",
+      "x-ratelimit-reset-requests": "2h13m55.2s",
+      "x-ratelimit-reset-tokens": "1ms",
+      "period": "day",
+      "retry_after": "16m49.151999999s."
+    }
+  },
+  "coverage": {
+    "planned": 21,
+    "attempted": 1,
+    "graded": 0,
+    "errors": 1,
+    "unattempted": 20
+  }
+}
