@@ -1,0 +1,347 @@
+{
+  "summary": {
+    "cases": 50,
+    "errors": 49,
+    "top_k": 3,
+    "full_credit_cases": 1,
+    "strict_accuracy": 0.02,
+    "latency": 6.123243513000489,
+    "context_precision": null,
+    "recall": null,
+    "faithfulness": null,
+    "relevancy": null,
+    "correctness": null,
+    "cost_usd": 0.00015524999999999998,
+    "unanswerable_abstention": 0.2,
+    "irrelevant_abstention": 0.0
+  },
+  "configuration": {
+    "generator": "openai/gpt-oss-20b",
+    "judge": "openai/gpt-oss-120b",
+    "topology": "live HTTP gateway",
+    "workers": 1,
+    "interval_seconds": 23.0,
+    "snapshot": [
+      {
+        "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+        "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+        "chunks": 23
+      },
+      {
+        "source": "Home-Insurance-Policy-Wording.pdf",
+        "revision": "d47863198f5bbdacd1e325c6ad1c8456a37e6ddfca2f1a4a3d0f82bf3fd98f5a",
+        "chunks": 21
+      },
+      {
+        "source": "Motor-Insurance-Policy-Wording.pdf",
+        "revision": "bf625c599beb4d7bb45e47168ea33c4c65cbce27296586c2a3a2613c46b6b65c",
+        "chunks": 9
+      },
+      {
+        "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+        "revision": "3cebb3706c07fa9a67b4fdb13ae1b7c27047647214a1a50740ccb0819e57814d",
+        "chunks": 6
+      },
+      {
+        "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+        "revision": "b652d3abb3998692e842dbf57b30587a8b8fe7d6dea1e844a342c1d182c7c671",
+        "chunks": 39
+      }
+    ],
+    "serving_rules_commit": "d505caf",
+    "dataset": "eval/questions.jsonl",
+    "dataset_sha256_lf": "f8cb680216fa690705d5e2e7235070147d09a9be5575402ceb8f67b461d0b9ca",
+    "dataset_role": "Public candidate development questions; measured during a generation-provider daily token limit."
+  },
+  "rows": [
+    {
+      "id": "Q01",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q02",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q03",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q04",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q05",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q06",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q07",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q08",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q09",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q10",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q11",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q12",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q13",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q14",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q15",
+      "category": "simple",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q16",
+      "category": "conditional",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q17",
+      "category": "conditional",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q18",
+      "category": "conditional",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q19",
+      "category": "conditional",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q20",
+      "category": "conditional",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q21",
+      "category": "conditional",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q22",
+      "category": "conditional",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q23",
+      "category": "conditional",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q24",
+      "category": "conditional",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q25",
+      "category": "conditional",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q26",
+      "category": "cross",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q27",
+      "category": "cross",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q28",
+      "category": "cross",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q29",
+      "category": "cross",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q30",
+      "category": "cross",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q31",
+      "category": "cross",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q32",
+      "category": "cross",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q33",
+      "category": "cross",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q34",
+      "category": "cross",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q35",
+      "category": "cross",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q36",
+      "category": "exclusions",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q37",
+      "category": "exclusions",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q38",
+      "category": "exclusions",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q39",
+      "category": "exclusions",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q40",
+      "category": "exclusions",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q41",
+      "category": "unanswerable",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q42",
+      "category": "unanswerable",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q43",
+      "category": "unanswerable",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q44",
+      "category": "unanswerable",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q45",
+      "category": "unanswerable",
+      "latency": 6.123243513000489,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.00015524999999999998,
+      "tokens": {
+        "queue_time": 0.211698435,
+        "prompt_tokens": 1382,
+        "prompt_time": 0.12977458,
+        "completion_tokens": 172,
+        "completion_time": 0.179482702,
+        "total_tokens": 1554,
+        "total_time": 0.309257282,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 156
+        }
+      },
+      "request_id": "71338efa-f448-4381-99e6-2eec2febff27",
+      "citations": [],
+      "abstention_reason": "generator_no_claims",
+      "retrieved": [
+        {
+          "id": "ddcec779-9c55-5325-a12c-a6d638774a0f",
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": "fdc65398-2252-521a-ac51-596c801157c1",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 10
+        },
+        {
+          "id": "f0c4aaf0-551b-5c5a-814c-fb1c517cc521",
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "correct_abstention": 1
+    },
+    {
+      "id": "Q46",
+      "category": "irrelevant",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q47",
+      "category": "irrelevant",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q48",
+      "category": "irrelevant",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q49",
+      "category": "irrelevant",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "Q50",
+      "category": "irrelevant",
+      "error": "HTTPStatusError"
+    }
+  ]
+}

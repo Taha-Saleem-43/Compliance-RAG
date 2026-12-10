@@ -1,121 +1,111 @@
 # Engineering and evaluation report
 
-The historical candidate results below were used for development and tuning. They do not measure this branch on unseen questions. Freeze the code, corpus revision and scoring criteria before opening a separately authored holdout. Keep every evaluated set as development data if its errors inform further changes.
+Deployment checks establish whether the services operate together, k6 measures throughput and latency under load, and the quality runs evaluate answers against a specific corpus. The five published policy wordings have development references and a separately authored frozen-code diagnostic. Accuracy on an instructor dataset remains unmeasured. [Operating and evaluation guide](README.md)
 
-## Claim documents and territorial coverage, 10 December 2026
+## Generalized serving path and evaluation design
 
-The live gateway earned **33/50 full-credit cases (66%)**, compared with **31/50 (62%)** on the same five-policy candidate snapshot. Mean judge correctness on all 40 answerable questions rose from **0.617 to 0.7935**. Of those 40, 23 earned full credit, 10 partial credit and seven abstained. The gateway correctly abstained on all five unanswerable and all five irrelevant questions. All 50 cases received final grades. These results measure the candidate set used for development. [Final answers, citations and scores](results/quality-claims.json)
+Every query uses the same retrieval, generation and evidence checks. Retrieval searches embeddings from the active document revisions, supplements candidates for explicitly named sources and reranks by dense similarity and corpus-local lexical evidence. When names are opaque, retrieval relies on the passages and their scores. The generator proposes cited claims. A second call checks every claim against numbered spans cut from the cited passages. The service verifies span identifiers and attaches the original source text. A failed evidence check produces an abstention with a reason. Model verification can still accept an incomplete interpretation or reject a valid answer. [Serving implementation](rag/service.py) · [Ranking](rag/ranking.py) · [Evidence checks](rag/answer.py)
 
-| Target | Previous correctness | Updated correctness | Evidence in the updated answer |
-|---|---:|---:|---|
-| Q18, motor claim documents | 0 | 0.95 | Motor p. 2 covers written notice, information and assistance, forwarding legal papers, and police notice for theft or other criminal acts. |
-| Q33, departure-delay evidence | 0.40 | 1 | Domestic p. 7 requires receipts. International p. 4 requires invoices and carrier or agent confirmation of departure time and reason. |
-| Q06, immediate family | 0 | 1 | International p. 1 defines spouse, parents and dependent children up to 18. |
-| Q26, territorial coverage | 0.50 | 0.95 | Domestic p. 2 and international p. 1 distinguish Pakistan outside the city of residence from travel outside Pakistan. |
+The development set contains 40 answerable cases, five unanswerable cases and five irrelevant cases. Its errors informed earlier implementation changes, so improvements on it measure development performance. Ten additional diagnostic questions were separately authored by AI on the same corpus after the serving rules were frozen at `d505caf` and were withheld from implementation. Once their outcomes are used for changes, future generalization tests require fresh questions. Human reference sign-off and an instructor evaluation remain pending. [Development set](eval/questions.jsonl) · [Frozen-code diagnostic](eval/holdout-v1.jsonl)
 
-We used top-k 3, one evaluation worker, GPT-OSS 20B for generation and GPT-OSS 120B for judging. The first pass graded 47 cases. After refining the document extractor to preserve linked duties, we regraded all three questions that use the claim-document path plus the three service failures, replacing every score in that batch. The other 44 successful first-pass scores were retained. No grade was selected by taking the higher of two attempts. Twenty regression tests passed. [First pass](results/quality-claims-first-pass.json) · [Six final gateway rechecks](results/quality-claims-recheck-1.json)
+### Diagnostic first pass
 
-All seven remaining answerable abstentions followed verifier rejection. Four had quote mismatches (Q12, Q16, Q22, Q35), two had invalid verifier citations (Q25, Q38), and one had a proof-count mismatch (Q36). Q25 previously earned 0.98, so the improvement includes a regression on that question.
+The initial live diagnostic earned full credit on **7 of 10 attempted cases (70%)**, with eight completed cases and two service errors. Six of seven graded answerable cases earned full credit. On the cross-document comparison of domestic arbitration and international disability appraisal, retrieval supplied domestic page 11 and two unrelated policies. International page 11 was missing. The judge scored context recall at 0.50, and the generator abstained before verification. The unanswerable control correctly triggered an abstention. The irrelevant control and one answerable question failed upstream. A service error on a negative case earns zero for that category. Each diagnostic case represents ten percentage points of strict accuracy. [Case-level diagnostic and service errors](results/quality-holdout.json)
 
-## Earlier fixed-context answer-check study
-
-The answer-check update added a reason code to abstaining API responses, evaluation rows and service logs. Separate codes identify empty retrieval, generator abstention, missing subject overlap, missing schedule values, and verifier failures involving support, proof count, citation or quotation. Limits and definitions can pass verification with direct supporting text. The evaluator still penalizes abstentions on answerable cases.
-
-The first [fixed-context replay](results/abstention-replay.json) used the exact three chunks from each of the deployed baseline's 14 answerable abstentions and 10 negative controls. The seven full-credit recoveries were Q03, Q12, Q21, Q22, Q31, Q38 and Q39. Two answers received partial credit, two remained abstentions, and three answerable cases failed upstream. Five negative controls abstained correctly, one returned an unsupported response and four failed upstream. These are selected regression cases. The live baseline for that study was 31/50.
-
-Manual review found two problems in that first pass. Q06 used a close-relative list to answer an immediate-family definition. Q44 repeated that an individual value appeared in a schedule without providing the requested value. The branch now requires verification of definition and membership claims and rejects a schedule reference alone as an answer to a personal amount question. With the captured claims, Q06 was rejected for an invalid verifier citation and Q44 for a missing schedule amount. Those checks reused prior generator output. At that stage, daily provider quota blocked a complete live rerun of the follow-up changes.
-
-To repeat the comparison with the current code and the original Qdrant snapshot, run the following from the repository root. It reads the source chunks by their recorded IDs and makes real generation and judging calls. Use a new output file to retain earlier measurements.
-
-```powershell
-.\.venv\Scripts\python.exe -m eval.replay_abstentions --out results/abstention-replay-next.json
-```
-
-## Revised deployed gateway, 10 December 2026
-
-The revised system received full credit on **31/50 (62%)** candidate questions, up from **30/50 (60%)**. All 50 received final grades. Across the 40 answerable cases, 21 received full credit, five received partial credit and 14 triggered an abstention. All five unanswerable and five irrelevant questions triggered appropriate abstentions. Mean answer correctness was **0.617** across all 40 answerable questions. The earlier 0.630 mean covered 38 graded answerable cases. Teacher-dataset accuracy remains unmeasured. [Baseline results and citations](results/quality-revised.json)
-
-| Judge or service measurement | Latest mean |
-|---|---:|
-| Relevancy on 40 answerable questions | 0.626 |
-| Faithfulness on 40 answerable questions | 0.650 |
-| Context precision on 40 answerable questions | 0.879 |
-| Context recall on 40 answerable questions | 0.952 |
-| Application latency on 50 final responses | 3.53 s |
-
-The serial run used top-k 3, the five-policy snapshot, GPT-OSS 20B for generation and GPT-OSS 120B for grading. The first pass graded 47 cases. We retained those grades and rechecked only the three service failures on the same corpus. Generation now makes one strict-schema attempt when Groq rejects its JSON output. Q16 and Q36 ultimately returned abstentions and earned zero. Q26 earned half credit. Q28 improved from abstention to a fully correct comparison with both age limits cited. [First pass](results/quality-revised-first-pass.json) · [Three rechecks](results/quality-revised-rechecks.json) · [Final Q36 recheck](results/quality-revised-final-recheck.json)
-
-In a separate replay on all 40 answerable cases, mean top-three reference-page recall rose from 89.6% to 92.1% and precision from 45.0% to 46.7%. Fourteen regression tests passed after the provider fix. [Retrieval replay](results/comparison-ranking-replay.json)
-
-## Earlier deployed gateway baseline
-
-All 50 candidate questions were submitted to the final HTTP gateway with top-k 3, 512-token chunks and 10% overlap. **48 requests completed and were graded.** The two failures, Q16 and Q36, also failed on a separate recheck. During diagnosis Groq returned HTTP 429 and identified the configured generation model's daily token allowance as exhausted. The application surfaced an upstream error. A provider error counts as a failure, separate from an abstention. [Full gateway run](results/quality-paced.json) · [Separate rechecks](results/quality-gateway-retries.json)
-
-| Metric | Measured value | Denominator |
+| First-pass measure | Value | Denominator |
 |---|---:|---|
-| Answer correctness | 0.630 | 38 graded answerable questions |
-| Answer relevancy | 0.641 | 38 graded answerable questions |
-| Faithfulness | 0.658 | 38 graded answerable questions |
-| Context precision | 0.866 | 38 graded answerable questions |
-| Context recall | 0.947 | 38 graded answerable questions |
-| Application latency | 0.99 s | 48 completed requests |
-| Correct abstention | 5/5 unanswerable, 5/5 irrelevant | All 10 negative cases |
+| Strict accuracy | 70.0% | 10 attempted |
+| Correctness, relevancy, faithfulness | 85.7% each | 7 graded answerable |
+| Context precision | 81.0% | 7 graded answerable |
+| Context recall | 92.9% | 7 graded answerable |
+| Correct abstention, unanswerable | 1/1 | All unanswerable |
+| Correct abstention, irrelevant | 0/1 | All irrelevant |
+| Mean application latency | 3.67 s | 8 completed |
+| Estimated generation and verification cost per completed query | $0.000386 | 8 completed |
 
-The main quality limitation was excessive abstention. The gateway abstained on **13 of the 38 graded answerable questions**. The judge scored all 25 substantive responses as faithful to their excerpts. Estimated generation cost for the 48 completed requests was approximately $0.011 at the configured rates, excluding judging and failed attempts. These figures describe the public candidate snapshot. Instructor approval and human reference sign-off are pending.
+The recorded gateway configuration used 512-token chunks, 10% overlap, top-k 3, one evaluation worker, GPT-OSS 20B for answering and verifying, and GPT-OSS 120B for grading. Upstream errors during provider-limited runs prevent some questions from reaching the judge. A retry with different models, endpoint or topology belongs in a separate result. The hosted alternative uses quantized Qwen2.5 3B and Llama 3.2 3B on a CPU runner at top-k 3, with separate result files. Rate limiting, retrieval, the generator, the verifier and the judge affect different fields. Check the individual row and request logs before assigning a cause. A 94–96% target remains unverified. [Hosted evaluation workflow](.github/workflows/hosted-quality.yml)
 
-## Corpus and publication
+### Provider-limited development run
 
-The assignment's candidate UBL snapshot has 62 PDF pages across five files. Motor, home and personal accident require OCR. Ingestion records page, source, document hash, section label and chunk ID. Most clauses are page-local. Tables, OCR errors, Urdu text and clauses that span pages can weaken retrieval. A heading inferred from OCR can be noisy, so the primary citation locator is the PDF page.
+The same gateway attempted all 50 public development cases at top-k 3. One unanswerable case correctly abstained. The other 49 requests returned service errors. The operational full-credit count was 1/50 (2%). All 40 answerable questions lacked grades, so this run yields no mean correctness, faithfulness, relevancy, context precision or context recall. Logs recorded HTTP 429 at generation, and the separate parameter experiment captured a daily token limit. [Full gateway results](results/quality-generalized.json) · [Provider limit observation](results/generalized-parameter-study.json)
 
-Both embedding services use the same BGE-small English model, 384-dimensional normalized vectors and tokenizer offsets. Longer chunks are encoded in subwindows of 480 tokens and pooled. Separate embedding pools isolate ingestion from interactive queries. Content-derived point IDs make upserts retryable. Atomic catalog publication keeps partial versions out of search. Retired vectors persist until maintenance, so physical point count can exceed the active chunk count.
+### Reading the metrics
 
-## Candidate retrieval experiment
+| Metric | Computation |
+|---|---|
+| Strict accuracy | Count answers with correctness exactly 1 plus correctly abstained negative cases, divided by all attempted cases. Partial credit, errors and answerable abstentions earn zero. |
+| Correctness | Judge score against the reference for facts, values, conditions and omissions. |
+| Relevancy | Judge score for how directly the response answers the question. |
+| Faithfulness | Fraction of answer claims the judge considers supported by the retrieved excerpts. A relevant, supported answer can still omit a condition required by the reference. |
+| Context precision | Average precision of the ranked list using the judge's relevant-excerpt labels. Relevant excerpts near the top get more credit. |
+| Context recall | Fraction of reference propositions supported by the retrieved excerpts. |
+| Negative controls | Correct abstentions divided by every case in the respective unanswerable or irrelevant category. |
+| Latency and cost | Mean recorded application latency and estimated generation plus verification cost for completed rows. Judge calls and unrecorded failed attempts fall outside these cost estimates. |
 
-The controlled experiment measured exact cosine search over real BGE embeddings for all 40 answerable reference questions. A retrieved chunk counted as a page match when its source and page were in the question's references. Recall measures the fraction of distinct expected pages recovered per question. Precision measures the fraction of returned chunks on those pages. The experiment excludes the live service's document-diversity heuristic. These measurements describe page retrieval only. The raw [study output](results/retrieval-study.json) includes build time, vector memory and search timing.
+The five semantic metrics average successfully graded answerable cases. An answerable abstention receives zero correctness, relevancy and faithfulness. A judge failure removes that row from semantic means and earns zero strict credit. When every call fails the semantic means are undefined. Per-question rows retain citations, retrieved page identifiers, abstention reasons and error classes when available. [Scoring implementation](eval/run.py)
 
-| Tokens | Overlap | Top-k | Mean page recall | Mean chunk page precision |
-|---:|---:|---:|---:|---:|
-| 256 | 10% | 5 | .817 | .290 |
-| 512 | 10% | 3 | .608 | .292 |
-| 512 | 10% | 5 | .692 | .220 |
-| 512 | 10% | 10 | .829 | .147 |
-| 1024 | 10% | 5 | .683 | .180 |
-| 512 | 0% | 5 | .679 | .205 |
-| 512 | 20% | 5 | .617 | .220 |
+### Reference quality and privacy
 
-At fixed top-k and overlap, 256-token chunks recovered more reference pages than 512 or 1,024. They produced 163 vectors, compared with 98 and 65 respectively. Raising top-k from 5 to 10 at 512 tokens recovered more evidence but lowered page precision and increased the amount of text available to send to the model. More overlap did not consistently improve recall. Small differences in in-memory search timing are sensitive to warm-up and host load. Network, Qdrant and LLM latency must be measured through the live gateway.
+The public candidate snapshot comprises 62 PDF pages across five files. The audit checked hashes, page bounds and reference support using extracted text and OCR, with selected scans inspected visually. Of the 40 answerable references, 33 were supported as written, five needed a scope or qualification note and two benefited from supplemental citations. Ten rows were negative controls. The audit was AI-assisted. A qualified human still needs to check annotations and confirm the corpus matches the instructor's edition. Private teacher inputs and results can remain in the local ignored folder. [Source manifest](data/candidate/manifest.json) · [Audit by question](results/reference-review.json)
 
-## Reliability and scale
+## Retrieval and parameter experiments
 
-### Generated answers on all 50 cases
+The isolated retrieval experiment uses production BGE embeddings, exact cosine search and the deployed reranker. It selects all 50 public questions in file order. Forty have labeled source/page pairs. Page recall measures the fraction of distinct reference pages recovered per question. Page precision measures the share of retrieved chunks on a reference page. Both differ from the semantic context metrics above. The result file records the selected questions, corpus hashes, token settings, build seconds, vector bytes, retrieval time and per-question outcomes. [Generalized retrieval experiment](results/generalized-parameter-retrieval.json)
 
-The resource-limited run used local Qdrant, 256-token chunks, 10% overlap, five retrieved passages, Groq GPT-OSS 20B for answers and GPT-OSS 120B for judging. All 50 cases completed. Across the 40 answerable cases, mean correctness was **0.743**, relevancy **0.813**, faithfulness **0.788**, context precision **0.679** and context recall **0.783**. Across all 50 requests, mean query time was **1.04 seconds**, and estimated generation cost was **$0.01065** in total, excluding judge calls. The latency covers local retrieval and the external generation call. The separately deployed gateway also incurs inter-service overhead. [Scores and case-level evidence](results/quality-local.json)
+At 10% overlap and top-k 5, the 512-token index recovered 90.4% of reference pages with 30.0% page precision across the 40 labeled questions. Reducing chunk size to 256 tokens recovered 91.7% with 36.5% page precision. The index grew from 98 to 163 vectors. At the 512/10%/5 baseline, mean page recall was 93.3% on 15 factual questions, 90.0% on ten conditional questions, 81.7% on ten cross-document questions and 100% on five exclusions. Finding a reference page does not establish that the returned passage contains the required conditions.
 
-The system abstained on 5/5 irrelevant cases and 4/5 unanswerable cases. For Q41 it described missing evidence about spacecraft damage, but emitted that observation as a cited claim with the abstention flag set to false. The serving code now recognizes this response form. The recorded score preserves the observed failure. Other misses included the domestic age limit, trip duration and motor claim documentation. The online retrieval path adds lexical ranking and product-aware candidate selection. The local quality run used dense retrieval alone, so these scores should not be attributed to that later ranking change.
+The separate real-provider parameter experiment selects the first factual, first cross-document and first irrelevant question in file order. It compares chunk sizes 256/512/1024, overlap 0/10/20% and top-k 3/5/10 by changing one factor from 512/10%/5. The index is isolated from the published catalog. The Docker embedding pools, production reranker and external generation, verification and judge models participate. The initial measurement stopped at a generator daily quota response before producing a graded comparison. Raw rows preserve incomplete provider calls and quota metadata. Interpret a setting only when its compared cases completed. The guide includes a full live-gateway runner for all questions. [Provider parameter experiment](results/generalized-parameter-study.json) · [Reproduction commands](README.md#monitor-and-benchmark)
 
-A subsequent live probe showed that the model could also make a categorical denial from insufficient evidence. The final generator conservatively abstains when a denial repeats a question subject absent from its cited passages. Other negative coverage decisions must pass a second evidence check with a verbatim quote from a cited passage. This can cost an extra model call or abstain on a valid paraphrase. In the targeted live recheck, it abstained on spacecraft damage and cited the explicit motor wear-and-tear exclusion. [Final negative-coverage checks](results/negative-coverage.json)
+An earlier exact-cosine study without the online reranker compared seven settings across 40 answerable questions. At 512 tokens and 10% overlap, raising top-k from 3 to 10 increased mean reference-page recall from 60.8% to 82.9%, while precision fell from 29.2% to 14.7%. The 256/10%/5 setting achieved 81.7% recall and 29.0% precision with 163 vectors. A 1,024-token index required 65 vectors. These measurements isolate retrieval and omit network and provider times. [Historical dense-only study](results/retrieval-study.json)
 
-Six selected questions also ran through the real HTTP gateway with the online ranking path and Groq. All six requests completed, averaging 1.47 seconds. Both negative cases abstained correctly. Among the four answerable cases, the judge gave full correctness to the domestic-age answer, half credit for the home exclusions answer and zero to the two abstentions on motor claim documents and the travel age comparison. Mean correctness was 0.375 on this small diagnostic subset. The selection deliberately includes difficult cases and cannot estimate teacher-dataset accuracy. [Live question results](results/live-six.json)
+## Deployment and operational verification
 
-A live motor-flood query returned a cited answer with one embedding replica paused (1.89 s). It also returned a cited answer with one Qdrant peer paused (1.64 s). Both containers were restored. [Failover observations](results/faults.json)
+The 10 December 2026 deployment check queried the running stack at 16:51 UTC. The active catalog contained all five candidate documents and 98 active chunks. Twelve requests were distributed evenly across two gateway replicas. Three persistent Qdrant peers held two shards with two active copies per shard. All 15 active Prometheus targets reported up. Loki contained logs for the six application roles. Two externally shared Grafana panel queries completed, including a log panel. These observations describe availability at the recorded time. The public Grafana share depends on the deployment and tunnel remaining online. [Deployment verification](results/deployment-verification.json) · [Dashboard panels](ops/dashboards)
 
-During ingestion of a 12-page scanned fixture, a live query returned a cited answer in 0.97 seconds. Two identical input files produced 12 physical points, and the worker logged a separate malformed PDF. Removing the fixtures restored the five-policy catalog. [Concurrent ingestion observations](results/ingestion-demo.json)
+Prometheus tracks request volume, errors, latency histograms, stage times, process CPU and memory, token counts and modeled inference spend. The alert rules watch five-minute gateway P95 above 10 seconds, gateway error fraction above 5%, and loss of all targets for a required role. The first two conditions must persist for two minutes and the availability condition for one. Structured Docker logs are collected by Alloy and sent to Loki. A request ID lets reviewers follow a failing request through services. [Prometheus configuration](ops/prometheus.yml) · [Alert rules](ops/alerts.yml) · [Log configuration](ops/config.alloy)
 
-On all 40 answerable cases the deployed retriever recovered **90.8% of reference pages on average** in its first five results; 29.5% of returned chunks were on a reference page. Mean retrieval-stage time was 83 ms in the sequential audit. These results include BGE, the Qdrant cluster and lexical reranking. Page-level matches can still miss the specific clause or exception a question needs. [Per-question retrieval audit](results/live-retrieval.json)
+### Failure demonstrations
 
-Thirteen regression tests passed, including explicit evidence-gap handling and multi-policy citation selection. They cover token overlap, duplicate upserts, failed replacement publication, malformed PDFs, bounded provider retries, invalid citations, empty-context abstention, gateway validation and reference integrity. In the live cluster both shards had two active copies and all three peers were present. Prometheus scraped every application role and Qdrant peer. Loki listed logs for all six application services. A live question about flood damage returned a citation to the private car wording on page 1. [Saved response](results/live-example.json)
+| Scenario | Recorded observation |
+|---|---|
+| One embedding replica paused | The gateway returned a cited answer in 1.89 s. |
+| One Qdrant peer paused | The gateway returned a cited answer in 1.64 s. |
+| Ingestion under query load | During ingestion of a 12-page scanned fixture a query returned a cited answer in 0.97 s. |
+| Duplicate plus malformed input | Two identical files yielded 12 physical points. The malformed PDF produced a failure log. The fixture files were removed after the demonstration. |
 
-The first unpaced live evaluation attempted all 50 questions at top-k 5. Only one completed both required stages or its abstention check. Forty requests returned an HTTP error, eight failed during provider judging and one judge result failed validation. The provider reported a token limit of 8,000 and returned HTTP 429 under repeated calls. Aggregate semantic scores from this run would be misleading. The raw errors are retained to demonstrate this operational limit. [Unpaced run](results/evaluation.json)
+These earlier service demonstrations establish recovery for the exercised fault and query. The current deployment check separately records replica health, routing and shard placement. [Replica interruption tests](results/faults.json) · [Ingestion tests](results/ingestion-demo.json)
 
-For a live fault demonstration, scale embedding to two, issue repeated queries, pause one embedding instance and observe HAProxy health and request IDs. Resume it before the next scenario. Inspect Qdrant's collection cluster state to verify shard replicas are active before stopping one peer. Query the surviving peers and restore the stopped node. For ingestion failure, add a disposable malformed PDF to the watched directory, check the failure log, then remove the fixture. Add an identical copy of a valid policy and compare active revisions and physical vector counts. Select an unrelated question from the evaluation set for the abstention demonstration.
+The deployment uses separate online and offline embedding pools so an indexing burst can be scaled independently. Tokenizer-aligned chunks retain page and revision metadata. Content-derived point IDs permit retryable upserts. The revision catalog publishes a completed version atomically. Physical old vectors can remain until maintenance. English OCR, large tables, clauses spanning pages and single-host coordination constrain this deployment. [Ingestion](rag/documents.py) · [Index management](rag/index.py) · [Compose topology](compose.yaml)
 
-## Reproducibility and limits
+## Performance benchmarking
 
-### Measured load and bottlenecks
+The hosted k6 study exercised all fifteen combinations of 1, 2 and 4 replicas per online role with 1, 10, 25, 50 and 100 concurrent users. Each cell ran 20 seconds with real embedding and Qdrant and a simulated LLM. Replica counts refer to the gateway, query embedding, retrieval and generation processes on one hosted runner. [Complete hosted matrix](results/load-simulated-max4/summary.csv) · [Hosted benchmark workflow](.github/workflows/scale.yml)
 
-Two k6 studies used a simulated generator with a fixed 150 ms delay, while real embedding and Qdrant remained on the request path. The [whole-path study](results/load-simulated/summary.csv) ran 20-second stages. Scaling all four online services from one to two replicas raised throughput at 25 users from 11.44 to 14.58 requests/s and lowered P95 from 4.37 to 2.75 seconds, with zero observed failures in both cells. Starting four copies of all four services on the 8 GB development machine caused Docker control-plane errors and gateway timeouts. That tier has no valid measurement.
+| At 100 users | Successful requests/s | P95, all requests | Error rate | Online CPU cores | Online RSS |
+|---|---:|---:|---:|---:|---:|
+| 1 replica per role | 36.34 | 1.78 s | 82.10% | 1.83 | 609 MiB |
+| 2 replicas per role | 53.08 | 2.38 s | 0.00% | 2.94 | 1,185 MiB |
+| 4 replicas per role | 54.90 | 2.53 s | 0.09% | 2.84 | 2,244 MiB |
 
-The [independent gateway study](results/load-simulated-gateway/summary.csv) completed all fifteen combinations in 15-second stages. Other services stayed at one replica. At 25 users, successful requests/s rose from 3.96 to 4.93 to 8.24 with 1, 2 and 4 gateways. At 100 users the corresponding rates were 1.47, 5.66 and 7.36. Error rates at peak were 94.3%, 58.0% and 85.6%. Four gateways admitted more work, while sharing the same downstream capacity. Error rate and P95 did not improve consistently across the matrix. Capacity claims require longer repeated stages, successful-response latency distributions and enough memory to sustain all replicas. CPU is the sum of online Python process CPU rates; memory is summed process RSS. Host and collector activity can affect these short samples. [Successful throughput chart](results/load-simulated-gateway/successful_rps.svg) · [P95 chart](results/load-simulated-gateway/p95_ms.svg) · [Error chart](results/load-simulated-gateway/error_rate.svg)
+At 100 users the one-replica run returned many fast failures. Counting all responses would report 203.01 requests/s despite only 36.34 successful requests/s. Two replicas improved successful throughput by 46% and eliminated observed failures in that cell. Moving from two to four added 1.82 successful requests/s, increased P95 by 0.15 s and added about 1 GiB of process memory. At 25 users, a single replica had the highest successful throughput of the three. The short single-run cells cannot establish a durable capacity ceiling. The local deployment stays capped at two replicas per online service. [Hosted measurements and raw k6 artifacts](results/load-simulated-max4)
 
-Prometheus histograms separate end-to-end and stage latency. Provider token prices come from environment configuration, and estimates assume uncached input pricing. Account quotas constrain live experiments. A 429, timeout or unavailable model is a service failure and is counted separately from a correct abstention. The evaluator reports macro averages on successfully graded cases alongside error counts. Compare results only after checking the denominator. For public submission the deployment owner must provide the approved dataset identity, human reference review and a hosted URL accessible to the examiner.
+Earlier local runs also isolated the gateway. At 25 users the successful rates were 3.96, 4.93 and 8.24 requests/s for 1, 2 and 4 gateways, with the other application roles held at one each. In the local whole-path test, increasing each online role from one to two replicas raised successful throughput from 11.44 to 14.58 requests/s and lowered P95 from 4.37 s to 2.75 s. Four local copies of all online roles exceeded development-machine capacity. The published four-replica whole-path figures come from the hosted runner. [Historical gateway-only matrix](results/load-simulated-gateway/summary.csv) · [Historical local whole-path matrix](results/load-simulated/summary.csv)
 
+## Historical development tuning
+
+An earlier policy-specific implementation earned **33/50 strict (66%)** after targeted development-set tuning. All ten negative controls correctly abstained. Of the 40 answerable cases, 23 earned full credit, ten partial credit and seven triggered abstentions. Mean correctness was 79.35%, relevancy 81.53%, faithfulness 82.50%, context precision 91.88% and recall 97.43%. The first pass graded 47 cases. Six cases were subsequently rechecked after an extractor change and the other 44 results were retained. This is historical development evidence from a different serving path. [Historical scores](results/quality-claims.json) · [Initial pass](results/quality-claims-first-pass.json) · [Six rechecks](results/quality-claims-recheck-1.json)
+
+| Historical case | Earlier → updated correctness | What the reference required |
+|---|---:|---|
+| Q18, motor claim | 0 → 0.95 | Notice, supporting information, legal papers and police notice under specified conditions. |
+| Q33, departure delay | 0.40 → 1 | Domestic receipts and international invoices and carrier confirmation. |
+| Q06, immediate family | 0 → 1 | The international definition including the age limit for dependent children. |
+| Q26, territorial coverage | 0.50 → 0.95 | Separate domestic and international territory rules. |
+
+Earlier snapshots earned 31/50 (62%) and 30/50 (60%) on the same development set. A targeted fixed-context replay exposed verifier citation issues, a nearby but different family definition and an answer that cited a schedule without supplying the requested amount. Those investigations informed development. The rerun on independently administered questions is the relevant test of generalization. [62% gateway run](results/quality-revised.json) · [60% gateway run](results/quality-paced.json) · [Selected replay](results/abstention-replay.json)
+
+## Release and remaining evidence
+
+The CI workflow builds the container image, validates the Compose configurations, tests the runtime offline and verifies available public evaluation summaries and citation IDs against their case rows. Changes progress from named feature branches to `dev`, `staging` and `main`. A successful main release publishes the evidence dashboard. Branch test results demonstrate reproducibility of these checks. Quality on teacher questions requires the actual teacher run. [CI and Pages workflow](.github/workflows/pages.yml) · [Evaluation guide](README.md#evaluate-a-corpus)
+
+For instructor verification, record the approved corpus and evaluation revisions, obtain human review of the references, then run the evaluator on the private questions before inspecting their outcomes. Report numerator, denominator, service errors, category-specific abstention and semantic means together. The provider-dependent studies require available generation, verification and judge capacity. The saved operational tests and simulated-inference benchmark remain inspectable independently of that capacity.

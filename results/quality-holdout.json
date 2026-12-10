@@ -544,5 +544,38 @@
       "reference_answer": "Outside the insurance document scope.",
       "sources": []
     }
+  ],
+  "retry_history": [
+    {
+      "utc": "2026-12-10T17:12:38.565293+00:00",
+      "previous_summary": {
+        "cases": 10,
+        "errors": 2,
+        "top_k": 3,
+        "full_credit_cases": 7,
+        "strict_accuracy": 0.7,
+        "latency": 3.67210040212467,
+        "context_precision": 0.8095238095238095,
+        "recall": 0.9285714285714286,
+        "faithfulness": 0.8571428571428571,
+        "relevancy": 0.8571428571428571,
+        "correctness": 0.8571428571428571,
+        "cost_usd": 0.000385903125,
+        "unanswerable_abstention": 1.0,
+        "irrelevant_abstention": 0.0
+      },
+      "attempts": [
+        {
+          "id": "H07",
+          "previous_error": "HTTPStatusError",
+          "outcome": "HTTPStatusError"
+        },
+        {
+          "id": "H10",
+          "previous_error": "HTTPStatusError",
+          "outcome": "HTTPStatusError"
+        }
+      ]
+    }
   ]
 }

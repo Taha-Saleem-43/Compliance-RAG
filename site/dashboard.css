@@ -557,6 +557,13 @@ select,input {
   overflow-wrap:anywhere;
 }
 
+.case-body blockquote {
+  margin:7px 0 12px;
+  padding:7px 12px;
+  border-left:3px solid var(--sage);
+  background:#f4f7f1;
+}
+
 .scores {
   display:flex;
   flex-wrap:wrap;
@@ -632,6 +639,11 @@ select,input {
 .scroll {
   overflow:auto;
   margin-top:12px;
+}
+
+.scroll:focus-visible {
+  outline:3px solid #728d35;
+  outline-offset:3px;
 }
 
 table {

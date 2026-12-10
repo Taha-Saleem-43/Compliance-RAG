@@ -1,102 +1,117 @@
-# Insurance policy question answering
+# Policy Atlas · Insurance policy RAG
 
-[Published evaluation dashboard](https://taha-saleem-43.github.io/Compliance-RAG/) · [GitHub repository](https://github.com/Taha-Saleem-43/Compliance-RAG)
+Ask questions about an indexed policy collection and inspect the PDF page and source text behind each answer. The public dashboard lets reviewers compare saved runs, filter by outcome, inspect individual answers and citations, and explore the scaling measurements. It also links to live Grafana panels while the deployment and its sharing tunnel are online. [Open the evaluation dashboard](../../deployments/github-pages) · [Engineering report](REPORT.md)
 
-The published page links to the externally shared Grafana dashboard. GitHub Pages serves the measurements independently of the development computer. The live panels require Grafana, its data sources and the Cloudflare tunnel to remain running. A new Quick Tunnel receives a new address.
+## Run the system
 
-This project implements the two RAG pipelines in the MLOps assignment. The bundled development corpus contains five UBL policy wordings, including three image-only PDFs. The offline worker applies English OCR to scanned pages. Document references use **one-based PDF page numbers**.
+Use Docker Desktop with Linux containers or Docker Engine with Compose. Allow internet access for the first image and BGE model downloads and for provider calls. Ports 8000, 3000 and 9090 must be available on the host.
 
-## Deploy
-
-Install Docker Desktop with Linux containers or Docker Engine and the Compose plugin. Initial deployment requires internet access to pull images, download the embedding model and reach the LLM provider. The host needs free ports 8000, 3000 and 9090. Run the following from the repository root.
-
-1. Copy `.env.example` to `.env` for a fresh checkout. Fill in `GRAFANA_PASSWORD`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` and the provider's token prices. The generation endpoint must support OpenAI-compatible chat completions and JSON object mode. For Groq use `https://api.groq.com/openai/v1` and a chat model available to your account. Keep the private configuration local.
-2. Set `DATA_DIR` to the instructor-approved folder of PDFs or UTF-8 text files. The default is `./data/candidate`. The hashes and source URLs for that public snapshot are in [the manifest](data/candidate/manifest.json). Match the hashes before treating a teacher snapshot as equivalent. The public evaluation references apply to these exact documents.
-3. Start the stack and follow publication progress.
+1. On a fresh checkout, copy `.env.example` to `.env`. Set `GRAFANA_PASSWORD`, `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY`. The endpoint must support OpenAI-compatible chat completions with JSON output. Set `PRICE_INPUT_PER_M` and `PRICE_OUTPUT_PER_M` to the generator's USD rates per million tokens. Generation and verification use the same model. Verification can use a separate credential through `VERIFIER_API_KEY`.
+2. For grading, set `JUDGE_MODEL`, `JUDGE_API_KEY` and optionally `JUDGE_BASE_URL`. Unset values fall back to the corresponding generator settings. The reported Groq diagnostic used GPT-OSS 20B for generation and verification and GPT-OSS 120B for grading. Keep credentials in the local environment.
+3. Set `DATA_DIR` to the PDF or UTF-8 text collection. The default contains five public UBL policy wordings, three of which require OCR. The manifest identifies the exact candidate edition. References use one-based PDF pages. [Corpus manifest](data/candidate/manifest.json)
+4. From the repository root, run the following commands. The example starts two replicas of each online application role on one machine.
 
 ```sh
-docker compose up --build -d
+docker compose up --build -d --wait --scale gateway=2 --scale retrieval=2 --scale generation=2 --scale embedding=2
 docker compose ps
-docker compose logs -f ingestion
+docker compose logs --tail 50 ingestion
 ```
 
-The gateway becomes available before ingestion finishes. Check [indexed documents](http://localhost:8000/documents) for all expected files before evaluating. To ingest an additional file, copy it into the mounted directory using a temporary extension and rename it once copying is complete. Workers automatically scan subdirectories. Replacing a file publishes its new revision once all chunks have been acknowledged. Removing a file withdraws it from search on the next scan.
+Wait for every expected source to appear in the published catalog. On the default 512-token, 10%-overlap candidate configuration, five documents have 98 active chunks. The gateway's health endpoint indicates process availability. The catalog shows which revisions are searchable. [Published documents](http://localhost:8000/documents) · [Health endpoint](http://localhost:8000/health)
 
-## API and dashboard
+## Ask a question
 
-Open the [interactive API](http://localhost:8000/docs) to submit a `POST /query`. Use a nonblank `question`, optional `top_k` from 1 to 20 (default 5), and optional `include_context` for evaluation.
+Open the local API, expand `POST /query`, select **Try it out**, enter a question, and select **Execute**. Set `top_k` from 1 to 20 (default 5), and request `include_context` to inspect the passages considered. [Interactive API](http://localhost:8000/docs)
 
 ```json
-{"question":"Does the motor policy cover flood damage?","top_k":5,"include_context":false}
+{
+  "question": "Does the motor wording cover flood damage?",
+  "top_k": 3,
+  "include_context": true
+}
 ```
 
-The response includes the answer, abstention flag, numbered citations with source, PDF page, section and chunk ID, retrieved count, request ID, generation token usage, estimated USD cost and application latency. A successful abstention returns HTTP 200. Input validation returns 422. An unavailable upstream returns 503. A request ID also travels in the `X-Request-ID` response header. `GET /health` checks gateway process availability. `GET /documents` lists published revisions and chunk counts.
+Match each numbered claim to the citation's source, PDF page, section, chunk ID and supporting quote. An HTTP 200 with `abstained: true` means the system withheld an answer because retrieval, generation or verification found insufficient support. Inspect `abstention_reason` and the retrieved passages. Provider and validation failures carry error responses. The `request_id` connects a request to its service logs. Responses also include application latency, token usage and estimated inference cost.
 
-Open [Grafana](http://localhost:3000/d/policy-rag) with user `admin` and the configured password. The provisioned dashboard includes service metrics and centrally collected Docker logs. In Explore select Loki and run `{service="gateway"} | json` or filter by `request_id`. [Prometheus targets](http://localhost:9090/targets) shows scrape health and [alerts](http://localhost:9090/alerts) shows the three alert rules. These are local deployment URLs.
-
-## Architecture
+## Inside the two pipelines
 
 ```mermaid
 flowchart LR
-  PDF[Policy snapshot] --> I[Ingestion workers and OCR]
+  PDF[Policy documents] --> I[Ingestion and OCR]
   I --> OE[Offline embedding replicas]
   OE --> I
   I --> V[(Qdrant cluster)]
-  I --> C[(Published revision catalog)]
+  I --> C[(Published revisions)]
   U[Client] --> LB[HAProxy]
-  LB --> G[FastAPI gateway replicas]
+  LB --> G[Gateway replicas]
   G --> R[Retrieval replicas]
-  R --> QE[Query embedding replicas]
+  R --> QE[Online embedding replicas]
   R --> V
   R --> C
-  G --> A[Generation replicas]
-  A --> L[LLM API]
-  P[Prometheus] --> S[Service and container metrics]
-  D[Grafana] --> P
+  G --> A[Generation and evidence verification]
+  A --> L[LLM provider]
+  D[Grafana] --> P[Prometheus]
   D --> K[Loki]
-  T[Alloy Docker logs] --> K
+  T[Alloy collects Docker logs] --> K
 ```
 
-The Compose services share one application image with distinct roles. HAProxy resolves replica IPs through Docker DNS and round-robins healthy backends. Qdrant has three persistent peers, two shards and a requested replication factor of two. Use the collection cluster endpoint to verify actual placement. The gateway and retrieval use the shared SQLite catalog to exclude unpublished, superseded or removed revisions. This catalog and the ingestion lock directory reside on one Docker volume. Single-host Compose is the supported topology. For multi-host deployment these coordination mechanisms need a shared transactional store.
+The ingestion workers scan subdirectories, OCR scanned pages, split text using tokenizer offsets and write versioned BGE vectors to Qdrant. Copy new files with a temporary extension and rename them when complete. Workers publish a replacement revision after all of its chunks are acknowledged. Removal withdraws the file on the next scan. Named volumes hold the shared revision catalog, model cache and each of the three Qdrant peers. The single-host catalog and worker locks would need a shared transactional equivalent for multi-host deployment.
+
+HAProxy balances healthy replicas. Retrieval combines dense similarity with a BM25 term score and uses distinctive words from document filenames to prioritize explicitly named sources. The same claim-generation and span-verification instructions apply to every question. The online request accepts a question and retrieval settings. The evaluator separately holds question IDs, reference answers and expected source pages. [Ranking](rag/ranking.py) · [Claim generation and verification](rag/answer.py) · [Evaluator](eval/run.py)
+
+## Evaluate a corpus
+
+Use Python 3.12. The examples below use PowerShell. On Unix, substitute `python3` and `.venv/bin/python`. The local evaluator sends answers, questions and policy excerpts to the configured judge.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m eval.run --questions eval/questions.jsonl --workers 1 --top-k 3 --out .local/candidate-run.json
+```
+
+The 50 public development questions cover 15 factual, 10 conditional, 10 cross-document, five exclusion, five unanswerable and five irrelevant cases. Ten further questions were authored separately by AI on the same corpus after the serving code was frozen and were withheld from implementation. They provide a small diagnostic. Instructor evaluation and independent human reference sign-off remain open. [Development references](eval/questions.jsonl) · [Frozen-code diagnostic references](eval/holdout-v1.jsonl) · [Reference audit](results/reference-review.json)
+
+**To evaluate an instructor dataset**
+
+1. Freeze the code revision, corpus hashes, model IDs, token settings and scoring criteria before opening the questions. Set `DATA_DIR` to the approved document folder. Run `docker compose up -d ingestion` and verify that the catalog contains exactly the expected sources and revisions.
+2. Keep the instructor's reference file outside the ingestion folder. Supply one JSON object per line with a unique `id`, `category`, `question`, `reference_answer` and `sources`. Each source has `source` and a one-based `page`. Use `unanswerable` or `irrelevant` for the respective negative controls.
+3. Run the command below with the actual private path and a fresh output filename. One worker and `EVAL_INTERVAL` pacing reduce rate-limit pressure. A nonzero exit code identifies a run containing errors. Preserve the initial output and label any subsequent retry.
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.run --questions D:\exam\questions.jsonl --workers 1 --top-k 3 --out .local/teacher-run.json
+```
+
+Use `summary.strict_accuracy` for full-credit answers and correct abstentions divided by **all attempted cases**. A partial answer or provider error earns zero. Semantic means use only successfully graded answerable cases. An abstention on an answerable case earns zero correctness, relevancy and faithfulness. Negative cases have separate abstention rates. Inspect `rows` for each case, then verify cited pages and qualifications against the documents. The report explains the metrics and denominators. [Metric definitions and results](REPORT.md)
+
+**To evaluate without a paid-provider quota**, open the repository’s Actions tab, select **Hosted open-model quality evaluation**, select **Run workflow**, and choose the branch containing the workflow. It starts the real HTTP gateway and runs the public candidate and diagnostic sets against quantized Qwen2.5 3B for generation and verification and Llama 3.2 3B for judging, using one hosted CPU runner and top-k 3. Download the `hosted-open-model-evaluation` artifact for case rows, model digests, corpus hashes and run metadata. Zero external token charges exclude runner compute. The alternative model pair defines a separate experiment. [Hosted quality workflow](.github/workflows/hosted-quality.yml)
+
+## Monitor and benchmark
+
+Open Grafana using `admin` and the configured password. Use the time picker to include a test run. Inspect P95 and per-stage latency, request rates, error rates, CPU, memory, provider tokens and costs. In Explore select Loki and query `{service="gateway"} | json`, then filter by the API request ID. Prometheus exposes target health and the high-latency, high-error-rate and unavailable-service alert rules. The public Pages site retains saved results independently of the separate live Grafana share. [Local Grafana](http://localhost:3000/d/policy-rag) · [Prometheus targets](http://localhost:9090/targets) · [Alert rules](http://localhost:9090/alerts)
+
+Use the candidate collection for these demonstrations. Each load test changes the running deployment. Keep the local host at one or two replicas per role. Offline embedding and ingestion can be scaled separately with `docker compose up -d --scale ingestion=2 --scale offline_embedding=2 ingestion offline_embedding`.
+
+| Measurement | Command from the project root |
+|---|---|
+| Deployment, external Grafana panels, cluster placement, logs and load balancing | `python -m scripts.verify_deployment --out .local/deployment-check.json` |
+| Embedding and Qdrant replica interruption | `python -m scripts.faults` |
+| Ingestion during queries, duplicate and malformed files | `python -m scripts.ingestion_demo` |
+| Retrieval on the 40 answerable development cases | `python -m eval.live_retrieval` |
+| Seven retrieval configurations, all candidate questions and reference-page coverage | `python -m scripts.parameter_study --retrieval-only --data data/candidate --questions eval/questions.jsonl --out .local/retrieval-study.json` |
+| Isolated exact cosine, production reranker, generator, verifier and judge across seven settings | `python -m scripts.parameter_study --data data/candidate --questions eval/questions.jsonl --categories simple cross irrelevant --interval 30 --out .local/parameter-run.json` |
+| Seven end-to-end configurations through the gateway, with live reindexing | `python -m scripts.experiments --data data/candidate --questions eval/questions.jsonl --workers 1` |
+| k6 with simulated inference, 1 and 2 replicas, 1/10/25/50/100 users | `python -m scripts.benchmark --mode simulated --max-replicas 2 --seconds 60` |
+| k6 with only the gateway scaled | `python -m scripts.benchmark --mode simulated --scale-service gateway --max-replicas 2 --seconds 60` |
+
+The examples in the table assume an activated virtual environment. For local Python OCR, install English Tesseract data and set `TESSDATA_PREFIX` to the folder containing `eng.traineddata`. The Docker image supplies English OCR. Use `--resume` on the isolated parameter study to retry unsuccessful rows with the same configuration. Its first case per requested category is selected by file order. The gateway experiment indexes the chosen corpus and consumes provider quota for each configuration. Load tests produce raw k6 output, CSV files and charts. Select `--mode real` only for an explicitly budgeted live-provider load study.
+
+After a simulated benchmark, restore normal provider configuration and the local replica cap.
 
 ```sh
-docker compose up -d --scale gateway=2 --scale retrieval=2 --scale generation=2 --scale embedding=2
-docker compose up -d --scale ingestion=2 --scale offline_embedding=2
+docker compose up -d --wait --scale gateway=2 --scale embedding=2 --scale retrieval=2 --scale generation=2 generation gateway embedding retrieval
 ```
 
-## Evaluation and submission evidence
+## Branches and releases
 
-Use Python 3.12. Create a virtual environment and install dependencies with `python -m pip install -r requirements.txt`. Run the commands below from the project root. The judge can use separate `JUDGE_BASE_URL`, `JUDGE_MODEL` and `JUDGE_API_KEY` settings. The default uses the generation provider. Evaluation sends the retrieved policy excerpts to that endpoint.
-
-```sh
-python -m unittest discover -s tests
-python -m eval.run --questions eval/questions.jsonl --top-k 3 --workers 1 --out results/my-evaluation.json
-python -m scripts.experiments --workers 1
-python -m scripts.benchmark --mode simulated --seconds 60
-python -m scripts.benchmark --mode simulated --scale-service gateway --seconds 15
-```
-
-The [50-case reference set](eval/questions.jsonl) contains 15 factual, 10 conditional, 10 cross-document, 5 exclusion, 5 unanswerable and 5 irrelevant questions. Each answerable case identifies the document and page. A human reviewer should sign off on these references against the instructor's edition. For another snapshot, provide matching references with `--questions` and pass the same corpus directory to `scripts.experiments --data`.
-
-For a teacher run, set `DATA_DIR` in your local `.env` to the teacher's corpus, run `docker compose up -d ingestion`, and wait for `GET /documents` to list the expected files and revisions. Keep the teacher's question and reference file outside the ingestion folder. Use the same JSONL fields as the candidate file: a unique `id`, `category`, `question`, `reference_answer`, and `sources` with filenames and one-based PDF pages. The evaluator recognizes `unanswerable` and `irrelevant` as the two negative categories. Use a new output filename for each run.
-
-On Windows, run the evaluator with `.venv\Scripts\python.exe` from the repository root. Read `summary.strict_accuracy` for full-credit answers and correct abstentions divided by **all** questions. Errors and partial answers earn zero on that measure. Read `summary.correctness` for the mean judge score on successfully graded answerable questions. Review `rows` for individual answers, citations, retrieved pages, abstentions and errors. A nonzero exit code means at least one case failed; the result file retains the other cases.
-
-The evaluator stores per-question answers, citations' retrieval identifiers, application latency, error count, semantic quality metrics and two separate abstention rates. The parameter runner changes the ingestion configuration and waits for exact revision hashes before querying. It compares seven configurations varying token size, overlap and top-k. The load runner compares 1 and 2 replicas of each online service under 1, 10, 25, 50 and 100 users, saving raw k6 summaries, CSV and SVG charts in separate mode directories. The simulated endpoint emits representative response structure with fixed delay and zero token usage. To run paid-provider load tests, select `--mode real`. Account rate limits apply. To restore ordinary service after simulated testing:
-
-```sh
-docker compose up -d --scale gateway=1 --scale embedding=1 --scale retrieval=1 --scale generation=1 generation gateway embedding retrieval
-```
-
-To run the evaluator inside its own container, use `docker compose --profile tools run --rm evaluate`. For a lower-memory quality study, install `qdrant-client==1.14.3` in the Python environment and run `python -m eval.local_quality`. The latter uses an in-process Qdrant collection and real provider calls. Set `JUDGE_MODEL` to a separately available judge model and configure `EVAL_INTERVAL` in seconds to respect the provider's token limit. Its measurements exclude service networking and load balancing.
-
-The online retriever expands the candidate pool for explicitly named products, then combines vector similarity with a BM25 term score and selects evidence from each matched product for comparisons. Evaluation prompts and reference answers are separate from indexing and serving.
-
-This branch uses a single generation and evidence-verification path for every question. Retrieval combines dense and lexical scores and can anchor on distinctive words in document titles. Opaque filenames receive no inferred product identity. Each accepted claim requires supporting text from a cited passage. The published scores describe an earlier implementation tuned on the 50 development questions. A held-out score for this branch is pending.
-
-For Python-only OCR on a fresh machine, install Tesseract's English language data and point `TESSDATA_PREFIX` at the directory containing `eng.traineddata`. The Docker image already includes this prerequisite. The exact-cosine parameter study runs with `python -m eval.retrieval_study`; pass `--model-path` to use an existing FastEmbed-compatible model directory.
-
-[Technical report and measured results](REPORT.md) · [Candidate source index](https://ublinsurers.com/media/policy-wordings)
-
-For live demonstrations on the candidate snapshot, run `python -m scripts.faults` to exercise replica failover and `python -m scripts.ingestion_demo` to test OCR, duplicate handling, malformed input and concurrent query availability. Both scripts restore their temporary changes. Run `python -m eval.live_retrieval` to audit retrieval against every answerable case without LLM calls.
-
+Use `feature/generalized-rag`, `feature/dashboard`, `feature/ci-cd`, `feature/evaluation` and `feature/release` for their respective changes. Promote tested features through `dev` and `staging` to `main`. The verification workflow validates both Compose configurations, builds the runtime image and runs offline regression checks. A successful main release packages the static dashboard and public evidence and deploys them to GitHub Pages. The separate hosted benchmark runs the full 1/2/4-replica matrix without imposing that load on the local machine. [Release workflow](.github/workflows/pages.yml) · [Hosted benchmark workflow](.github/workflows/scale.yml) · [Measured hosted matrix](results/load-simulated-max4/summary.csv)

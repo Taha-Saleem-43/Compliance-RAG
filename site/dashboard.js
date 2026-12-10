@@ -8,6 +8,9 @@ if (location.hostname.endsWith('.github.io')) {
     const link = byId('repository');
     link.href = 'https://github.com/' + encodeURIComponent(owner) + '/' + encodeURIComponent(project);
     link.hidden = false;
+    document.querySelectorAll('[data-guide]').forEach(guide => {
+      guide.href = link.href + '/blob/HEAD/' + encodeURIComponent(guide.dataset.guide);
+    });
   }
 }
 const element = (tag, text, cls) => {
@@ -18,6 +21,7 @@ const element = (tag, text, cls) => {
 };
 const percent = value => Number.isFinite(value) ? (value * 100).toLocaleString('en', {maximumFractionDigits: 2}) + '%' : '—';
 const decimal = value => Number.isFinite(value) ? value.toLocaleString('en', {maximumFractionDigits: 2}) : '—';
+const dollars = value => Number.isFinite(value) ? '$' + value.toFixed(6) : '—';
 async function request(path, format = 'json') {
   const response = await fetch(path, {cache: 'no-cache'});
   if (!response.ok) throw Error('HTTP ' + response.status);
@@ -117,7 +121,7 @@ function drawOverview() {
   byId('facts').replaceChildren(...[
     ['Generator',cfg.generator || 'Unrecorded'],['Judge',cfg.judge || 'Unrecorded'],['Retrieved per query',s.top_k ?? 'Unrecorded'],
     ['Provider / grading errors',counts.error],['Unanswerable abstention',percent(s.unanswerable_abstention)],['Irrelevant abstention',percent(s.irrelevant_abstention)],
-    ['Estimated mean cost per query',Number.isFinite(s.cost_usd)?'$'+s.cost_usd.toFixed(6):'Unrecorded']
+    ['Estimated mean cost per query',dollars(s.cost_usd)]
   ].map(([k,v])=>caption(k,v)));
   byId('run-note').textContent=activeRun.note+' Strict accuracy counts errors and partial answers as zero. Semantic means exclude errored cases.';
   const download=byId('download');download.href='results/'+activeRun.id+'.json';download.hidden=false;download.download=activeRun.id+'.json';
@@ -150,9 +154,11 @@ function caseCard(row) {
       const list=element('ul');items.forEach(c=>{
         const li=element('li',c.number?'['+c.number+'] ':'');
         const name=(c.source||'Unknown source')+(c.page!=null?' · p. '+c.page:'');
-        if(!activeRun.ownQuestions && publicDocuments.has(c.source)){
+        if(publicDocuments.has(c.source)){
           const link=element('a',name);
-          link.href='sources/'+encodeURIComponent(c.source);
+          const page = Number.isInteger(c.page) && c.page > 0 ? '#page=' + c.page : '';
+          link.href='sources/'+encodeURIComponent(c.source)+page;
+          link.target='_blank';link.rel='noopener';link.title='Open the source PDF in a new tab';
           li.append(link);
         }else li.append(document.createTextNode(name));
         if(c.section)li.append(document.createTextNode(' · '+c.section));
@@ -160,7 +166,7 @@ function caseCard(row) {
         list.append(li);
       });body.append(element('h3',title),list);
     }
-    passages('Answer citations',row.citations);passages('Retrieved passages',row.retrieved);
+    passages('Answer citations',row.citations);passages('Reference pages',ref.sources);passages('Retrieved passages',row.retrieved);
     const meta=element('dl',undefined,'facts');meta.append(caption('Category',row.category || 'Unrecorded'));
     if(Number.isFinite(row.latency))meta.append(caption('Application latency',decimal(row.latency)+' s'));
     if(row.request_id)meta.append(caption('Request ID',row.request_id));
@@ -169,6 +175,10 @@ function caseCard(row) {
 }
 function activate(run) {
   activeRun=run;current=results.get(run.id);
+  const errors=current.rows.filter(row=>'error' in row).length;
+  byId('status').textContent=errors && errors===current.rows.length
+    ? 'All '+errors+' cases encountered a service or grading error. This run has no graded answers. Select another recorded run to inspect answer quality.'
+    : '';
   byId('category').replaceChildren(new Option('All categories',''),...Array.from(new Set(current.rows.map(r=>r.category).filter(Boolean))).sort().map(v=>new Option(v,v)));
   byId('outcome').value='';byId('search').value='';drawOverview();drawCases();
 }
@@ -180,7 +190,16 @@ async function init() {
   const available=runs.filter(r=>results.has(r.id)),select=byId('run');
   if(!available.length){byId('status').textContent='Evaluation files are unavailable. Open the repository results or try again later.';select.replaceChildren(new Option('No results available'));return;}
   select.replaceChildren(...available.map(r=>new Option(r.name,r.id)));
-  select.disabled=false;select.onchange=()=>activate(available.find(r=>r.id===select.value));byId('status').textContent='';activate(available[0]);
+  const measured=available.map(run=>{
+    const rows=results.get(run.id).rows, graded=rows.filter(row=>!('error' in row)).length;
+    return {run,graded,coverage:rows.length ? graded/rows.length : 0};
+  }).filter(item=>item.graded>0);
+  const contemporary=measured.filter(item=>!item.run.name.startsWith('Historical'));
+  const ranked=contemporary.length ? contemporary : measured;
+  ranked.sort((a,b)=>b.coverage-a.coverage || b.graded-a.graded);
+  const initial=ranked[0]?.run || available[0];
+  select.disabled=false;select.onchange=()=>activate(available.find(r=>r.id===select.value));
+  byId('status').textContent='';select.value=initial.id;activate(initial);
 }
 request('questions.jsonl','text').then(t=>{
   const records=t.trim().split(/\r?\n/).filter(Boolean).map(l=>JSON.parse(l));
@@ -236,26 +255,115 @@ async function benchmark(){
     table(byId('load-table'),['Replicas','Concurrent users',measures.find(([k])=>k===metric)[1]],valid.map(r=>[r.replicas,r.users,fmt(Number(r[metric]))]));
   }catch{if(seq===requestSequence){byId('bars').textContent='Benchmark data unavailable.';byId('load-table').replaceChildren();}}
 }
-byId('scope').onchange=benchmark;byId('measure').onchange=benchmark;benchmark();
+let scaleSelectionChanged=false;
+byId('scope').onchange=()=>{scaleSelectionChanged=true;benchmark();};
+byId('measure').onchange=benchmark;benchmark();
 request('results/load-simulated-max4/summary.csv','text').then(raw=>{
   const [header,...rows]=raw.trim().split(/\r?\n/);
   if(!header.split(',').includes('replicas')||!header.split(',').includes('users')||!rows.length)return;
   loadFiles.set('load-simulated-max4',raw);
   byId('scope').append(new Option('Hosted • entire online path','load-simulated-max4'));
+  if(!scaleSelectionChanged){byId('scope').value='load-simulated-max4';benchmark();}
 }).catch(()=>{});
-request('results/generalized-parameter-study.json').then(d=>{
-  if(!Array.isArray(d.runs) || !d.runs.length)return;
-  const eligible=d.configuration?.questions?.length;
-  byId('general-study-note').textContent='Local exact cosine index, production reranker and external grading. The graded column shows completed cases'+(eligible?' out of '+eligible+' selected questions per configuration.':'.');
-  table(byId('general-study-table'),['Chunk tokens','Overlap','Top-k','Graded','Errors','Correctness','Faithfulness','Context recall','Mean latency (s)'],
-    d.runs.map(run=>{
-      const p=run.parameters||{},s=run.summary||{},rows=run.rows||[];
-      const errors=rows.filter(r=>'error' in r).length;
-      return [p.chunk_size,percent(p.overlap),p.top_k,(rows.length-errors)+(eligible?'/'+eligible:''),errors,percent(s.correctness),percent(s.faithfulness),percent(s.recall),decimal(s.latency)];
-    }));
-  byId('general-study').hidden=false;
+const parameterFiles = [
+  {file:'generalized-parameter-hosted', label:'Hosted open models', note:'Hosted CPU inference using separate generation and judging models.'},
+  {file:'generalized-parameter-study', label:'Groq gateway models', note:'External inference on the generator, verifier and judge used in the gateway diagnostic.'}
+];
+const retrievalFiles = [
+  {file:'generalized-parameter-retrieval', label:'Generalized reranker', note:'Exact cosine search and the production reranker. Reference pages measure evidence location. Search timing covers local scoring and reranking.'},
+  {file:'live-retrieval', label:'Historical gateway audit', note:'Recorded live Qdrant retrieval with the earlier gateway. Timing includes the embedding, network search and reranking stages.'},
+  {file:'retrieval-study', label:'Historical dense baseline', note:'Exact cosine search without the reranker. Reported timing covers local search.'}
+];
+async function availableStudies(files) {
+  const found = await Promise.all(files.map(async entry => {
+    try {return {...entry, data:await request('results/' + entry.file + '.json')};}
+    catch {return null;}
+  }));
+  return found.filter(Boolean);
+}
+function attachStudyControls(prefix, entries, draw) {
+  const source=byId(prefix + '-source'), measure=byId(prefix + '-measure'), link=byId(prefix + '-download');
+  source.replaceChildren(...entries.map(entry=>new Option(entry.label,entry.file)));
+  const update=()=>{
+    const study=entries.find(entry=>entry.file===source.value);
+    link.href='results/'+study.file+'.json';link.hidden=false;
+    draw(study,measure.value);
+  };
+  source.disabled=false;source.onchange=update;measure.onchange=update;update();
+}
+const parameterHeaders=['Chunk tokens','Overlap','Top-k'];
+const parameterCells=p=>[decimal(p.chunk_size),percent(p.overlap),decimal(p.top_k)];
+function drawParameterStudy({data,note}, group) {
+  const columns={
+    answers:['Graded','Errors','Strict accuracy','Correctness','Relevancy','Faithfulness'],
+    context:['Graded','Context precision','Context recall','Unanswerable abstention','Irrelevant abstention'],
+    resources:['Graded','Mean query (s)','Cost / query (USD)','Chunks','Vector bytes','Index build (s)']
+  };
+  const eligible=data.configuration?.questions?.length, coverage=data.coverage;
+  let description=note+' Each setting varies one factor from 512 tokens, 10% overlap and top-k 5. Strict accuracy uses attempted cases. Semantic scores use graded answerable cases. A dash means the metric was unavailable.';
+  if(coverage)description+=' '+coverage.graded+' graded, '+coverage.errors+' errors, '+coverage.unattempted+' unattempted across '+coverage.planned+' planned question/configuration pairs.';
+  byId('general-study-note').textContent=description;
+  const values=data.runs.map(run=>{
+    const s=run.summary||{}, rows=run.rows||[], failed=rows.filter(r=>'error' in r).length;
+    const graded=(rows.length-failed)+(eligible?'/'+eligible:'');
+    const extras={
+      answers:[graded,failed,percent(s.strict_accuracy),percent(s.correctness),percent(s.relevancy),percent(s.faithfulness)],
+      context:[graded,percent(s.context_precision),percent(s.recall),percent(s.unanswerable_abstention),percent(s.irrelevant_abstention)],
+      resources:[graded,decimal(s.latency),dollars(s.cost_usd),decimal(run.chunks),decimal(run.vector_bytes),decimal(run.build_seconds)]
+    };
+    return [...parameterCells(run.parameters),...extras[group]];
+  });
+  table(byId('general-study-table'),[...parameterHeaders,...columns[group]],values);
+}
+availableStudies(parameterFiles).then(entries=>{
+  const measured=entries.filter(entry=>entry.data.runs?.length);
+  if(measured.length){
+    attachStudyControls('general',measured,drawParameterStudy);
+    byId('general-study').hidden=false;
+  }
+});
+
+function retrievalRows({file,data}) {
+  if(file==='generalized-parameter-retrieval')return data.runs.map(r=>({
+    ...r.parameters,chunks:r.chunks,bytes:r.vector_bytes,build:r.build_seconds,search:r.summary.mean_search_ms,
+    cases:r.summary.reference_labelled_cases,recall:r.summary.reference_page_recall,precision:r.summary.reference_page_precision
+  }));
+  if(file==='live-retrieval'){
+    const counts=new Set(data.rows.map(r=>r.found?.length));
+    return [{cases:data.summary.cases,top_k:counts.size===1?[...counts][0]:null,recall:data.summary.recall,precision:data.summary.precision,search:data.summary.seconds*1000}];
+  }
+  return data.map(r=>({
+    ...r,cases:r.questions,recall:r.mean_page_recall,precision:r.mean_chunk_page_precision,
+    bytes:r.vector_bytes,build:r.embedding_build_seconds,search:r.mean_exact_search_ms
+  }));
+}
+function drawRetrievalStudy(study, group) {
+  const rows=retrievalRows(study),resources=group==='resources';
+  let note=study.note + ' A dash means the study did not record that value.';
+  if(study.file==='generalized-parameter-retrieval' && Number.isFinite(study.data.query_embedding_batch_seconds)){
+    note+=' Query embeddings for the study took '+decimal(study.data.query_embedding_batch_seconds)+' s in a separate batch.';
+  }
+  byId('retrieval-note').textContent=note;
+  const columns=resources?['Chunks','Vector bytes','Index build (s)','Mean search (ms)']:['Labeled cases','Page recall','Page precision'];
+  const values=rows.map(r=>[
+    ...parameterCells(r), ...(resources ? [decimal(r.chunks),decimal(r.bytes),decimal(r.build),decimal(r.search)] : [decimal(r.cases),percent(r.recall),percent(r.precision)])
+  ]);
+  table(byId('retrieval'),[...parameterHeaders,...columns],values);
+}
+availableStudies(retrievalFiles).then(entries=>{
+  const measured=entries.filter(entry=>Array.isArray(entry.data) ? entry.data.length : entry.data.runs?.length || entry.data.rows?.length);
+  if(measured.length)attachStudyControls('retrieval',measured,drawRetrievalStudy);
+  else byId('retrieval-note').textContent='Retrieval study files are unavailable.';
+});
+request('results/deployment-verification.json').then(d=>{
+  const checked=Object.values(d.checks||{});
+  if(checked.length)byId('verification-note').textContent=checked.filter(v=>v===true).length+' of '+checked.length+
+    ' deployment checks passed on '+d.timestamp.slice(0,10)+'. Inspect gateway routing, Qdrant replication, monitoring and public panels.';
 }).catch(()=>{});
-request('results/retrieval-study.json').then(rows=>table(byId('retrieval'),['Chunk tokens','Overlap','Top-k','Page recall','Page precision'],rows.map(r=>[r.chunk_size,percent(r.overlap),r.top_k,percent(r.mean_page_recall),percent(r.mean_chunk_page_precision)]))).catch(()=>byId('retrieval').textContent='Retrieval study unavailable.');
+request('results/reference-review.json').then(d=>{
+  if(d.rows?.length)byId('reference-note').textContent='AI-assisted source review of '+d.rows.length+
+    ' development questions. Inspect citations, scope qualifications and support by question. Human sign-off is '+d.human_signoff+'.';
+}).catch(()=>{});
 request('live.json').then(d=>{
   if(new URL(d.dashboard).protocol!=='https:')return;
   for(const id of ['grafana','grafana-ops']){const a=byId(id);a.href=d.dashboard;a.hidden=false;}
