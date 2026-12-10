@@ -54,6 +54,7 @@ jobs:
           cp -r results site/results
           cp eval/questions.jsonl site/questions.jsonl
           cp README.md REPORT.md site/
+          cp "output/pdf/technical report.pdf" site/technical-report.pdf
           mkdir -p site/sources
           cp data/candidate/*.pdf site/sources/
       - uses: actions/upload-pages-artifact@v5

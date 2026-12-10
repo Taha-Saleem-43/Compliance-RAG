@@ -19,16 +19,16 @@
         <a href="#performance"><span class="nav-icon" aria-hidden="true">▥</span>Benchmarks</a>
         <a href="#operations"><span class="nav-icon" aria-hidden="true">⌁</span>Operations</a>
       </nav>
-      <div class="rail-bottom"><a id="repository" hidden>Repository <span>↗</span></a><a data-guide="REPORT.md" href="REPORT.md">Engineering report <span>↗</span></a></div>
+      <div class="rail-bottom"><a id="repository" hidden>Repository <span>↗</span></a><a href="technical-report.pdf">Technical report (PDF) <span>↗</span></a></div>
     </aside>
     <main id="main" tabindex="-1">
-      <div class="top"><span>Policy Atlas <b>/</b> <strong id="crumb">Overview</strong></span><a id="grafana" hidden>Grafana ↗</a></div>
-      <header class="mast"><div><h1 id="title">Evaluation overview</h1><p id="subtitle">Quality measurements for the insurance policy question-answering system.</p></div><div class="run-control" id="run-control"><label for="run">Evaluation run</label><select id="run" disabled><option>Loading runs…</option></select></div></header>
+      <div class="top"><span id="crumb" hidden></span><a id="grafana" hidden>Grafana ↗</a></div>
+      <header class="mast"><div><h1 id="title">Evaluation overview</h1><p id="subtitle">Quality measurements for the insurance policy question-answering system.</p></div><div class="run-control" id="run-control"><label for="run">Dataset and model</label><select id="run" disabled><option>Loading runs…</option></select></div></header>
       <p role="status" id="status">Loading evaluation evidence…</p>
       <section id="overview" aria-label="Evaluation overview" class="view">
         <div id="kpis" class="kpis"></div>
         <div class="overview-grid">
-          <article class="panel"><div class="panel-heading"><h2>Quality profile</h2><span class="tag">Mean scores</span></div><p class="note">Successfully graded answerable cases</p><div id="metrics" class="metrics"></div></article>
+          <article class="panel"><div class="panel-heading"><h2>Quality profile</h2></div><p class="note">Successfully graded answerable cases</p><div id="metrics" class="metrics"></div></article>
           <article class="panel"><div class="panel-heading"><h2>Case outcomes</h2><span id="total-label" class="tag"></span></div><div id="outcomes"></div><a class="text-link" href="#cases">Explore the cases →</a></article>
         </div>
         <article class="panel"><div class="panel-heading"><h2>Run details</h2><a id="download" class="text-link" hidden>Download JSON ↓</a></div><dl class="facts" id="facts"></dl><p class="note" id="run-note"></p></article>
@@ -38,7 +38,7 @@
       </section>
       <section id="performance" class="view" hidden aria-label="Benchmarks">
         <article class="panel"><div class="panel-heading"><h2>Concurrency and scaling</h2><a class="text-link" id="csv-download">Measurements CSV ↓</a></div><p class="note" id="load-note">k6 tests use a simulated generator with real embedding and retrieval. Successful throughput excludes failed requests.</p>
-        <div class="filters bench"><label>Scaled services<select id="scope"><option value="load-simulated">All online services</option><option value="load-simulated-gateway">Gateway only</option></select></label><label>Measurement<select id="measure"></select></label></div><div id="bars"></div><details class="data-details"><summary>View measurements as a table</summary><div class="scroll" id="load-table"></div></details></article>
+        <div class="filters bench"><label>Measurement<select id="measure"></select></label></div><div id="bars"></div><details class="data-details"><summary>View measurements as a table</summary><div class="scroll" id="load-table"></div></details></article>
         <article class="panel" id="general-study" hidden>
           <div class="panel-heading"><h2>Answer quality by configuration</h2><a id="general-download" class="text-link">Study JSON ↓</a></div>
           <div class="filters bench"><label>Inference study<select id="general-source"></select></label><label>Measurements<select id="general-measure"><option value="answers">Answer quality</option><option value="context">Context and abstention</option><option value="resources">Cost and resources</option></select></label></div>
@@ -47,7 +47,7 @@
         </article>
         <article class="panel">
           <div class="panel-heading"><h2>Retrieval measurements</h2><a id="retrieval-download" class="text-link" hidden>Study JSON ↓</a></div>
-          <div class="filters bench"><label>Retrieval study<select id="retrieval-source" disabled><option>Loading studies…</option></select></label><label>Measurements<select id="retrieval-measure"><option value="pages">Reference pages</option><option value="resources">Index and timing</option></select></label></div>
+          <div class="filters bench"><label hidden>Retrieval study<select id="retrieval-source" disabled><option>Loading studies…</option></select></label><label>Measurements<select id="retrieval-measure"><option value="pages">Reference pages</option><option value="resources">Index and timing</option></select></label></div>
           <p class="note" id="retrieval-note" aria-live="polite"></p><div id="retrieval" class="scroll" tabindex="0" role="region" aria-label="Retrieval measurements by configuration"></div>
         </article>
       </section>
@@ -57,8 +57,7 @@
          <article class="panel"><h2>Concurrent ingestion</h2><p>Inspect the live query, duplicate-file handling and malformed input recorded during ingestion.</p><a class="text-link" href="results/ingestion-demo.json">Open ingestion evidence ↗</a></article>
          <article class="panel"><h2>Monitoring and logs</h2><p>Grafana queries the deployment’s metrics and centralized logs. Public live panels depend on the host and its tunnel.</p><a class="text-link" id="grafana-ops" hidden>Open shared Grafana ↗</a></article>
          <article class="panel"><h2>Deployment verification</h2><p id="verification-note">Inspect replica routing, shard copies, scrape targets and public Grafana panel checks.</p><a class="text-link" href="results/deployment-verification.json">Open deployment evidence ↗</a></article>
-         <article class="panel"><h2>Reference audit</h2><p id="reference-note">Review source support, missing qualifications and citation notes for the development questions.</p><a class="text-link" href="results/reference-review.json">Open reference audit ↗</a></article>
-         <article class="panel"><h2>Deployment and API</h2><p>Find the Docker Compose setup, local query API, service topology and evaluation commands.</p><a class="text-link" data-guide="README.md" href="README.md">Open deployment guide ↗</a> · <a class="text-link" data-guide="REPORT.md" href="REPORT.md">Engineering report ↗</a></article>
+         <article class="panel"><h2>Deployment and API</h2><p>Find the Docker Compose setup, local query API, service topology and evaluation commands.</p><a class="text-link" data-guide="README.md" href="README.md">Open deployment guide ↗</a></article>
         </div>
       </section>
       <noscript>This dashboard requires JavaScript. Open the <a href="results/quality-holdout.json">raw results</a> for the full evidence.</noscript>

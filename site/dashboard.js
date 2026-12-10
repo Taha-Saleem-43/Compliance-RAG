@@ -29,14 +29,10 @@ async function request(path, format = 'json') {
 }
 
 const runs = [
-  {id:'quality-generalized', name:'Generalized gateway', note:'Development evaluation on the public candidate corpus.'},
-  {id:'quality-holdout', name:'Frozen-code diagnostic', ownQuestions:true, note:'AI authored these diagnostic questions separately on the same corpus. The questions were withheld from implementation. Human review and teacher sign-off are pending.'},
+  {id:'quality-generalized', name:'Assignment questions (50) · Groq', note:'Development evaluation on the public candidate corpus.'},
+  {id:'quality-holdout', name:'Supplementary diagnostic (10) · Groq', ownQuestions:true, note:'AI authored these diagnostic questions separately on the same corpus. The questions were withheld from implementation. Human review and teacher sign-off are pending.'},
   {id:'quality-hosted-holdout', name:'Hosted diagnostic (open models)', ownQuestions:true, note:'Separate CPU-hosted generator and judge on the same frozen diagnostic questions.'},
   {id:'quality-hosted-candidate', name:'Hosted candidate (open models)', note:'Open-model evaluation on public candidate questions.'},
-  {id:'quality-claims', name:'Historical · Claim and territory tuning', note:'Historical development tuning on the public candidate questions produced the recorded 66% strict accuracy. Those questions informed the implementation.'},
-  {id:'quality-revised', name:'Historical · Comparison ranking', note:'Historical development run with revised comparison retrieval.'},
-  {id:'quality-paced', name:'Historical · Initial paced gateway', note:'Historical gateway baseline on candidate questions.'},
-  {id:'quality-local', name:'Historical · Local retrieval baseline', note:'Historical in-process evaluation with a different retrieval configuration.'}
 ];
 const views = {
   overview:['Evaluation overview','Quality measurements for the insurance policy question-answering system.'],
@@ -94,8 +90,7 @@ function drawOverview() {
   const full = counts.full + counts['correct-abstention'];
   const cards = [
     ['Strict accuracy',percent(rows.length ? full/rows.length : null),full + ' of ' + rows.length + ' full credit'],
-    ['Mean correctness',percent(s.correctness),'Graded answerable cases'],
-    ['Faithfulness',percent(s.faithfulness),'Support in retrieved text'],
+    ['Graded cases',String(rows.length-counts.error)+' / '+rows.length,'Completed evaluations'],
     ['Mean latency',decimal(s.latency) + (Number.isFinite(s.latency)?' s':''),'Completed, graded queries']
   ];
   byId('kpis').replaceChildren(...cards.map(([label,val,hint],index) => {
@@ -196,7 +191,7 @@ async function init() {
   }).filter(item=>item.graded>0);
   const contemporary=measured.filter(item=>!item.run.name.startsWith('Historical'));
   const ranked=contemporary.length ? contemporary : measured;
-  ranked.sort((a,b)=>b.coverage-a.coverage || b.graded-a.graded);
+  ranked.sort((a,b)=>Number(b.run.id.includes('candidate') || b.run.id==='quality-generalized')-Number(a.run.id.includes('candidate') || a.run.id==='quality-generalized') || b.coverage-a.coverage);
   const initial=ranked[0]?.run || available[0];
   select.disabled=false;select.onchange=()=>activate(available.find(r=>r.id===select.value));
   byId('status').textContent='';select.value=initial.id;activate(initial);
@@ -227,7 +222,7 @@ byId('measure').append(...measures.map(([k,v])=>new Option(v,k)));
 let requestSequence=0;
 const loadFiles=new Map();
 async function benchmark(){
-  const seq=++requestSequence,scope=byId('scope').value,base='results/'+scope+'/',metric=byId('measure').value;
+  const seq=++requestSequence,scope='load-simulated-max4',base='results/'+scope+'/',metric=byId('measure').value;
   const fmt=v=>metric==='error_rate'?percent(v):decimal(v);
   byId('csv-download').href=base+'summary.csv';
   try{
@@ -255,24 +250,13 @@ async function benchmark(){
     table(byId('load-table'),['Replicas','Concurrent users',measures.find(([k])=>k===metric)[1]],valid.map(r=>[r.replicas,r.users,fmt(Number(r[metric]))]));
   }catch{if(seq===requestSequence){byId('bars').textContent='Benchmark data unavailable.';byId('load-table').replaceChildren();}}
 }
-let scaleSelectionChanged=false;
-byId('scope').onchange=()=>{scaleSelectionChanged=true;benchmark();};
 byId('measure').onchange=benchmark;benchmark();
-request('results/load-simulated-max4/summary.csv','text').then(raw=>{
-  const [header,...rows]=raw.trim().split(/\r?\n/);
-  if(!header.split(',').includes('replicas')||!header.split(',').includes('users')||!rows.length)return;
-  loadFiles.set('load-simulated-max4',raw);
-  byId('scope').append(new Option('Hosted • entire online path','load-simulated-max4'));
-  if(!scaleSelectionChanged){byId('scope').value='load-simulated-max4';benchmark();}
-}).catch(()=>{});
 const parameterFiles = [
   {file:'generalized-parameter-hosted', label:'Hosted open models', note:'Hosted CPU inference using separate generation and judging models.'},
   {file:'generalized-parameter-study', label:'Groq gateway models', note:'External inference on the generator, verifier and judge used in the gateway diagnostic.'}
 ];
 const retrievalFiles = [
   {file:'generalized-parameter-retrieval', label:'Generalized reranker', note:'Exact cosine search and the production reranker. Reference pages measure evidence location. Search timing covers local scoring and reranking.'},
-  {file:'live-retrieval', label:'Historical gateway audit', note:'Recorded live Qdrant retrieval with the earlier gateway. Timing includes the embedding, network search and reranking stages.'},
-  {file:'retrieval-study', label:'Historical dense baseline', note:'Exact cosine search without the reranker. Reported timing covers local search.'}
 ];
 async function availableStudies(files) {
   const found = await Promise.all(files.map(async entry => {
@@ -359,10 +343,6 @@ request('results/deployment-verification.json').then(d=>{
   const checked=Object.values(d.checks||{});
   if(checked.length)byId('verification-note').textContent=checked.filter(v=>v===true).length+' of '+checked.length+
     ' deployment checks passed on '+d.timestamp.slice(0,10)+'. Inspect gateway routing, Qdrant replication, monitoring and public panels.';
-}).catch(()=>{});
-request('results/reference-review.json').then(d=>{
-  if(d.rows?.length)byId('reference-note').textContent='AI-assisted source review of '+d.rows.length+
-    ' development questions. Inspect citations, scope qualifications and support by question. Human sign-off is '+d.human_signoff+'.';
 }).catch(()=>{});
 request('live.json').then(d=>{
   if(new URL(d.dashboard).protocol!=='https:')return;
