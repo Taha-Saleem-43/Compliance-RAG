@@ -54,6 +54,18 @@ The isolated retrieval experiment uses production BGE embeddings, exact cosine s
 
 At 10% overlap and top-k 5, the 512-token index recovered 90.4% of reference pages with 30.0% page precision across the 40 labeled questions. Reducing chunk size to 256 tokens recovered 91.7% with 36.5% page precision. The index grew from 98 to 163 vectors. At the 512/10%/5 baseline, mean page recall was 93.3% on 15 factual questions, 90.0% on ten conditional questions, 81.7% on ten cross-document questions and 100% on five exclusions. Finding a reference page does not establish that the returned passage contains the required conditions.
 
+The completed seven-configuration comparison covered all 50 development queries at each setting. The means below use the 40 questions with reference pages. With 512-token chunks, increasing top-k from 3 to 10 recovered more reference pages while lowering the share of returned chunks on those pages. The 256-token setting improved both measured page metrics over the 512-token baseline at top-k 5, while increasing the number of stored vectors. These are page-location measures. [All 350 retrieval rows and resource measurements](results/generalized-parameter-retrieval.json)
+
+| Chunk tokens | Overlap | Top-k | Reference-page recall | Reference-page precision | Indexed chunks |
+|---:|---:|---:|---:|---:|---:|
+| 512 | 10% | 5 | 90.42% | 30.00% | 98 |
+| 256 | 10% | 5 | 91.67% | 36.50% | 163 |
+| 1024 | 10% | 5 | 90.42% | 25.00% | 65 |
+| 512 | 0% | 5 | 90.42% | 28.00% | 97 |
+| 512 | 20% | 5 | 87.92% | 31.50% | 99 |
+| 512 | 10% | 3 | 87.08% | 42.50% | 98 |
+| 512 | 10% | 10 | 95.00% | 18.25% | 98 |
+
 The separate real-provider parameter experiment selects the first factual, first cross-document and first irrelevant question in file order. It compares chunk sizes 256/512/1024, overlap 0/10/20% and top-k 3/5/10 by changing one factor from 512/10%/5. The index is isolated from the published catalog. The Docker embedding pools, production reranker and external generation, verification and judge models participate. The initial measurement stopped at a generator daily quota response before producing a graded comparison. Raw rows preserve incomplete provider calls and quota metadata. Interpret a setting only when its compared cases completed. The guide includes a full live-gateway runner for all questions. [Provider parameter experiment](results/generalized-parameter-study.json) · [Reproduction commands](README.md#monitor-and-benchmark)
 
 An earlier exact-cosine study without the online reranker compared seven settings across 40 answerable questions. At 512 tokens and 10% overlap, raising top-k from 3 to 10 increased mean reference-page recall from 60.8% to 82.9%, while precision fell from 29.2% to 14.7%. The 256/10%/5 setting achieved 81.7% recall and 29.0% precision with 163 vectors. A 1,024-token index required 65 vectors. These measurements isolate retrieval and omit network and provider times. [Historical dense-only study](results/retrieval-study.json)
