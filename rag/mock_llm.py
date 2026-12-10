@@ -12,8 +12,7 @@ async def completion(body: dict):
     payload = json.loads(body["messages"][-1]["content"])
     context = payload["excerpts"]
     if "claims" in payload:
-        quote = " ".join(context[0]["text"].split()[:5])
-        result = {"proofs":[{"evidence":context[0]["number"],"quote":quote}]}
+        result = {"proofs":[{"claim":1,"spans":[context[0]["spans"][0]["id"]]}]}
     else:
         result = {"claims":[{"text":"Synthetic benchmark response.","evidence":[1]}] if context else []}
     return {"choices":[{"message":{"content":json.dumps(result)}}],
