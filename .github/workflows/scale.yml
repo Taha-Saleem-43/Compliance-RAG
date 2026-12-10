@@ -1,0 +1,48 @@
+name: Hosted four-replica benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature]
+    paths: ['.github/workflows/scale.yml', 'scripts/benchmark.py']
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GRAFANA_PASSWORD: ephemeral-runner-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: policy-rag:local
+          cache-from: type=gha
+      - name: Deploy simulated inference and real index
+        run: |
+          docker compose -f compose.yaml -f compose.simulated.yaml up -d --no-build --wait --wait-timeout 450
+          python - <<'PY'
+          import time, json
+          from urllib.request import urlopen
+          for i in range(100):
+              try:
+                  if len(json.load(urlopen('http://localhost:8000/documents',timeout=6))) == 5: break
+              except OSError: pass
+              time.sleep(5)
+          else: raise RuntimeError('Five-document snapshot did not publish')
+          PY
+      - name: Measure all fifteen load cells
+        run: python -m scripts.benchmark --mode simulated --max-replicas 4 --seconds 20
+      - name: Capture service health
+        if: always()
+        run: |
+          docker compose ps
+          docker compose logs --tail 8 embedding offline_embedding ingestion
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hosted-scalability
+          path: results/load-simulated-max4

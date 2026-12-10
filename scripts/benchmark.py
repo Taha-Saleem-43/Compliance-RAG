@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -43,6 +44,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--mode",choices=["real","simulated"],required=True)
     p.add_argument("--seconds",type=int,default=60)
+    p.add_argument("--max-replicas",type=int,choices=[2,4],default=2,help="Use 4 on a suitably provisioned benchmark host")
     p.add_argument("--scale-service",choices=ROLES,help="Scale one service while holding the other stages at one replica")
     a=p.parse_args()
     if a.seconds<15:
@@ -51,10 +53,10 @@ def main():
     if a.mode=="simulated":
         compose+=["-f","compose.simulated.yaml"]
     suffix="-"+a.scale_service if a.scale_service else ""
-    out=ROOT/"results"/("load-"+a.mode+suffix+"-max2")
+    out=ROOT/"results"/("load-"+a.mode+suffix+f"-max{a.max_replicas}")
     out.mkdir(parents=True,exist_ok=True)
     rows=[]
-    for count in (1,2):
+    for count in ((1,2,4) if a.max_replicas==4 else (1,2)):
         scale=[v for role in ROLES for v in ("--scale",f"{role}={count if not a.scale_service or a.scale_service==role else 1}")]
         services=ROLES+(["mock-llm"] if a.mode=="simulated" else [])
         subprocess.run(compose+["up","-d","--wait","--wait-timeout","240",*scale,*services],check=True)
@@ -63,7 +65,8 @@ def main():
         time.sleep(5)
         for users in (1,10,25,50,100):
             name=f"r{count}-u{users}.json"
-            subprocess.run(["docker","run","--rm","--network","policy-rag_default",
+            user=["--user",str(os.getuid())] if hasattr(os,"getuid") else []
+            subprocess.run(["docker","run","--rm",*user,"--network","policy-rag_default",
                             "-v",f"{ROOT/'eval'}:/tests:ro","-v",f"{out}:/out",
                             "-e",f"USERS={users}","-e",f"DURATION={a.seconds}s","grafana/k6:0.58.0",
                             "run","--summary-export","/out/"+name,"/tests/load.js"],check=True)
