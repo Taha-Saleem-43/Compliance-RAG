@@ -1,0 +1,58 @@
+name: Hosted open-model quality evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/evaluation']
+permissions:
+  contents: read
+concurrency:
+  group: hosted-quality-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 335
+    env:
+      COMPOSE_FILE: compose.yaml:.github/checks/quality.compose.yml
+      GRAFANA_PASSWORD: ephemeral-runner-only
+      LLM_BASE_URL: http://ollama:11434/v1
+      JUDGE_BASE_URL: http://ollama:11434/v1
+      LLM_API_KEY: runner-local
+      JUDGE_API_KEY: runner-local
+      LLM_MODEL: qwen2.5:3b-instruct-q4_K_M
+      JUDGE_MODEL: llama3.2:3b-instruct-q4_K_M
+      EVAL_INTERVAL: "0"
+      PRICE_INPUT_PER_M: "0"
+      PRICE_OUTPUT_PER_M: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: policy-rag:local
+          cache-from: type=gha,scope=rag-runtime
+      - name: Start the gateway, ingestion pipeline and runner-local inference
+        run: |
+          export HOSTED_QUALITY_OUTPUT="$RUNNER_TEMP/hosted-quality-results"
+          mkdir -p "$HOSTED_QUALITY_OUTPUT"
+          echo "HOSTED_QUALITY_OUTPUT=$HOSTED_QUALITY_OUTPUT" >> "$GITHUB_ENV"
+          sed -i -e 's/timeout client 100s/timeout client 1200s/' -e 's/timeout server 95s/timeout server 1150s/' ops/haproxy.cfg
+          docker compose --profile tools config --quiet
+          docker compose up -d --no-build --wait --wait-timeout 600 ollama qdrant1 qdrant2 qdrant3 router embedding offline_embedding retrieval generation ingestion gateway
+          docker compose exec -T ollama ollama pull "$LLM_MODEL"
+          docker compose exec -T ollama ollama pull "$JUDGE_MODEL"
+      - name: Verify corpus and score both datasets through the gateway
+        run: docker compose run --rm --no-deps evaluate python -u -m hosted.hosted_quality
+      - name: Collect runtime diagnostics
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail 15 ollama ingestion generation gateway
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hosted-open-model-evaluation
+          path: ${{ runner.temp }}/hosted-quality-results/quality-hosted-*.json
+          if-no-files-found: warn

@@ -16,7 +16,8 @@ def score(row, base, k, ask=None):
     output = dict(id=row["id"],category=row["category"])
     try:
         if ask is None:
-            res = httpx.post(base+"/query",json=dict(question=row["question"],top_k=k,include_context=True),timeout=100)
+            res = httpx.post(base+"/query",json=dict(question=row["question"],top_k=k,include_context=True),
+                             timeout=float(os.getenv("EVAL_GATEWAY_TIMEOUT_SECONDS","100")))
             res.raise_for_status()
             data = res.json()
         else:

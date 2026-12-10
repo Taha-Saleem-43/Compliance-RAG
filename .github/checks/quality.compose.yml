@@ -1,0 +1,35 @@
+services:
+  ollama:
+    image: ollama/ollama:0.12.11
+    environment:
+      OLLAMA_CONTEXT_LENGTH: "8192"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "2"
+      OLLAMA_KEEP_ALIVE: "6h"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  gateway:
+    environment:
+      RAG_INTERNAL_TIMEOUT_SECONDS: "1080"
+  generation:
+    environment:
+      LLM_TIMEOUT_SECONDS: "240"
+      LLM_JSON_SCHEMA: "1"
+  evaluate:
+    environment:
+      EVAL_GATEWAY_TIMEOUT_SECONDS: "1200"
+      EVAL_ATTEMPTS: "2"
+      EVAL_RETRY_DELAY: "2"
+      LLM_TIMEOUT_SECONDS: "240"
+      JUDGE_JSON_SCHEMA: "1"
+      GITHUB_SHA: ${GITHUB_SHA}
+      GITHUB_REPOSITORY: ${GITHUB_REPOSITORY}
+      GITHUB_RUN_ID: ${GITHUB_RUN_ID}
+      GITHUB_RUN_ATTEMPT: ${GITHUB_RUN_ATTEMPT}
+    volumes:
+      - ./.github/checks:/app/hosted:ro
+      - ./data/candidate:/app/data/candidate:ro
+      - ${HOSTED_QUALITY_OUTPUT:?Set an empty result directory}:/app/results

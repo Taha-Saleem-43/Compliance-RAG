@@ -86,7 +86,8 @@ def call(method, url, body=None, *, attempts=2, **kwargs):
 
 def internal(service, route, payload):
     base = os.getenv(service.upper()+"_URL", f"http://router:8080/{service}")
-    return call("POST", base.rstrip("/") + route, payload, attempts=1, timeout=90)
+    return call("POST", base.rstrip("/") + route, payload, attempts=1,
+                timeout=float(os.getenv("RAG_INTERNAL_TIMEOUT_SECONDS","90")))
 
 
 def qurl(path=""):

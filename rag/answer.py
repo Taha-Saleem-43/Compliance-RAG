@@ -37,6 +37,14 @@ class Proofs(StrictRecord):
     proofs: list[Proof]
 
 
+class JudgeScores(StrictRecord):
+    relevancy: float
+    correctness: float
+    faithfulness: float
+    relevant_indices: list[int]
+    recall: float
+
+
 def completion(messages, judge=False, *, verify=False):
     prefix = "JUDGE" if judge else "LLM"
     key = os.getenv(prefix+"_API_KEY") or os.getenv("LLM_API_KEY")
@@ -49,11 +57,12 @@ def completion(messages, judge=False, *, verify=False):
     url = base.rstrip("/")+"/chat/completions"
     headers = {"Authorization":"Bearer "+key}
     body = dict(model=model,messages=messages,temperature=0,response_format={"type":"json_object"})
-    if not judge and urlsplit(url).hostname=="api.groq.com" and model in {"openai/gpt-oss-20b","openai/gpt-oss-120b"}:
-        schema = Proofs if verify else Claims
+    groq_schema = not judge and urlsplit(url).hostname=="api.groq.com" and model in {"openai/gpt-oss-20b","openai/gpt-oss-120b"}
+    if groq_schema or os.getenv(prefix+"_JSON_SCHEMA")=="1":
+        schema = JudgeScores if judge else (Proofs if verify else Claims)
         body["response_format"] = {"type":"json_schema","json_schema":{
             "name":schema.__name__.lower(),"strict":True,"schema":schema.model_json_schema()}}
-    response = call("POST",url,body,headers=headers,timeout=35)
+    response = call("POST",url,body,headers=headers,timeout=float(os.getenv("LLM_TIMEOUT_SECONDS","35")))
     usage = response.get("usage") or {}
     price = 0.0
     for direction, field in [("input","prompt_tokens"),("output","completion_tokens")]:
