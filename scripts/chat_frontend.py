@@ -22,6 +22,7 @@ jobs = {}
 query_slots = asyncio.Semaphore(3)
 MAX_BYTES = 60 * 1024 * 1024
 TTL = 3600
+CHAT_TOP_K = 3
 
 
 def prune():
@@ -111,7 +112,7 @@ async def answer(payload: Question):
 
         question = {"question":payload.question}
         if not payload.uploads:
-            return await post("http://router:8000/query", question)
+            return await post("http://router:8000/query", {**question, "top_k": CHAT_TOP_K})
         start = time.monotonic()
         vector = (await post("http://embedding:8000/embed", {"texts":[payload.question],"query":True}))["vectors"][0]
         candidates = []
@@ -124,7 +125,7 @@ async def answer(payload: Question):
             for i in np.argsort(scores)[-20:]:
                 if scores[i] >= .35:
                     candidates.append(dict(passages[i], id=f"{key[:8]}-{i}", revision="upload", score=float(scores[i])))
-        contexts = order(payload.question, candidates, [], 5)
+        contexts = order(payload.question, candidates, [], CHAT_TOP_K)
         result = await post("http://generation:8000/generate", {**question,"contexts":contexts})
         result["latency_seconds"] = time.monotonic() - start
         return result
