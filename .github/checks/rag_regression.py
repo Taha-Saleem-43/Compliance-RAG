@@ -29,12 +29,20 @@ def check_gateway():
         return answer.generate(payload["question"], payload["contexts"])
 
     with TestClient(service.app) as client, patch.object(service, "internal", side_effect=dispatch):
-        with patch.object(answer, "completion", return_value=({"claims": []}, {}, 0)):
+        # Supply deterministic model outputs; the actual selector, verifier
+        # validation, provenance assembly and HTTP gateway run unmodified.
+        quote = contexts[1]["text"]
+        claim = {"claims": [{"text": quote, "evidence": [1]}]}
+        proof = {"proofs": [{"claim": 1, "spans": [1]}]}
+        with patch.object(answer, "completion", side_effect=[(claim, {}, 0), (proof, {}, 0)]):
             response = client.post("/query", json={
                 "question": "How often should a barometer be recalibrated?", "top_k": 1, "include_context": True,
             })
             response.raise_for_status()
-            assert [c["id"] for c in response.json()["contexts"]] == ["b"], "Top-1 retrieval regression"
+            result = response.json()
+            assert [c["id"] for c in result["contexts"]] == ["b"], "Top-1 retrieval regression"
+            assert not result["abstained"] and result["answer"] == quote + " [1]", "Grounded answer regression"
+            assert result["citations"][0]["id"] == "b" and result["citations"][0]["quotes"] == [quote], "Grounding regression"
         with patch.object(answer, "completion", return_value=({"claims": [{"text": "Unsupported.", "evidence": [2]}]}, {}, 0)):
             response = client.post("/query", json={"question": "How often should a barometer be recalibrated?", "top_k": 1})
             assert response.status_code == 502, "Gateway accepted an out-of-range citation"

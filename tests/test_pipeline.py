@@ -15,11 +15,44 @@ from rag.ranking import order, product_revisions
 
 
 class PipelineTests(unittest.TestCase):
+    def test_verified_spans_retain_source_format_and_only_supported_citations(self):
+        source = "Header. Tray\tcapacity:\n  eight   vials."
+        contexts = [dict(source="17.txt",page=3,text=source),
+                    dict(source="84.txt",page=1,text="Eight modules per crate.")]
+        claims = {"claims":[{"text":"A tray holds eight vials.","evidence":[1,2]}]}
+        proofs = {"proofs":[{"claim":1,"spans":[2,2]}]}
+        with patch.object(answer,"completion",side_effect=[(claims,{},0),(proofs,{},0)]):
+            result=answer.generate("What is the tray capacity?",contexts)
+        self.assertEqual(result["answer"],"A tray holds eight vials. [1]")
+        self.assertEqual(result["citations"],[dict(source="17.txt",page=3,number=1,
+                                                   quotes=["Tray\tcapacity:\n  eight   vials."])])
+
+    def test_cross_source_or_duplicate_claim_proof_abstains(self):
+        contexts=[dict(source="17.txt",page=3,text="Rinse with cold water."),
+                  dict(source="84.txt",page=1,text="Use a dry brush.")]
+        claims={"claims":[{"text":c["text"],"evidence":[i]} for i,c in enumerate(contexts,1)]}
+        for proofs,reason in [
+            ([{"claim":1,"spans":[2]},{"claim":2,"spans":[2]}],"verifier_invalid_citation"),
+            ([{"claim":1,"spans":[1]},{"claim":1,"spans":[1]}],"verifier_invalid_claim"),
+            ([{"claim":1,"spans":[True]},{"claim":2,"spans":[2]}],"verifier_invalid_span"),
+        ]:
+            with self.subTest(reason=reason), patch.object(answer,"completion",
+                    side_effect=[(claims,{},0),({"proofs":proofs},{},0)]):
+                result=answer.generate("Compare the cleaning instructions.",contexts)
+            self.assertEqual(result["abstention_reason"],reason)
+            self.assertEqual(result["citations"],[])
+
+    def test_long_unpunctuated_support_is_bounded_and_recoverable(self):
+        paragraph=("long filler "*85)+"x"*1200+" more material"
+        spans=list(answer.source_spans(paragraph))
+        self.assertTrue(all(s and len(s)<=600 and s in paragraph for s in spans))
+        self.assertEqual("".join(paragraph.split()),"".join("".join(spans).split()))
+
     def test_document_answer_preserves_linked_duties(self):
         clause="Give immediate notice and thereafter the insured shall supply the requested information."
         ctx=[dict(source="Motor.pdf",page=2,text=clause+" Forward all legal papers.")]
         response={"claims":[{"text":"Give notice.","evidence":[1]}]}
-        proof={"proofs":[{"evidence":1,"quote":clause}]}
+        proof={"proofs":[{"claim":1,"spans":[1]}]}
         with patch.object(answer,"completion",side_effect=[(response,{},0),(proof,{},0)]):
             result=answer.generate("What documents are required for a motor claim?",ctx)
         self.assertEqual(result["citations"][0]["quotes"],[clause])
@@ -29,7 +62,7 @@ class PipelineTests(unittest.TestCase):
         ctx=[dict(source="A.pdf",page=7,text="Submit expense receipts."),
              dict(source="B.pdf",page=4,text="Submit original invoices.")]
         claims={"claims":[{"text":c["text"],"evidence":[i]} for i,c in enumerate(ctx,1)]}
-        proofs={"proofs":[{"quote":c["text"],"evidence":i} for i,c in enumerate(ctx,1)]}
+        proofs={"proofs":[{"claim":i,"spans":[i]} for i,c in enumerate(ctx,1)]}
         with patch.object(answer,"completion",side_effect=[(claims,{},0),(proofs,{},0)]):
             result=answer.generate("Compare the evidence requirements.",ctx)
         self.assertEqual([c["quotes"] for c in result["citations"]],[[c["text"]] for c in ctx])
@@ -60,8 +93,8 @@ class PipelineTests(unittest.TestCase):
         clause="The duration of a covered trip must not exceed 7 days."
         ctx=[dict(source="Domestic Travel.pdf",page=1,text=clause)]
         claim={"claims":[{"text":"A domestic journey cannot last longer than 7 days.","evidence":[1]}]}
-        for quote,expected in [(clause,None),("must not exceed 30 days","verifier_quote_mismatch")]:
-            proof={"proofs":[{"evidence":1,"quote":quote}]}
+        for span,expected in [(1,None),(99,"verifier_invalid_span")]:
+            proof={"proofs":[{"claim":1,"spans":[span]}]}
             with patch.object(answer,"completion",side_effect=[(claim,{},0),(proof,{},0)]):
                 result=answer.generate("How long can a domestic journey last?",ctx)
             self.assertEqual(result.get("abstention_reason"),expected)
@@ -94,7 +127,7 @@ class PipelineTests(unittest.TestCase):
         quote="Cash is excluded from baggage cover."
         context=[dict(source="travel.pdf",page=1,text=quote)]
         claim={"claims":[{"text":quote,"evidence":[1]}]}
-        proof={"proofs":[{"quote":quote,"evidence":1}]}
+        proof={"proofs":[{"claim":1,"spans":[1]}]}
         with patch.object(answer,"completion",side_effect=[(claim,{},0),(proof,{},0)]):
             self.assertFalse(answer.generate("Is cash covered?",context)["abstained"])
     def test_provider_evidence_gap_sets_abstention_flag(self):
