@@ -1,17 +1,17 @@
 {
   "summary": {
     "cases": 50,
-    "errors": 47,
+    "errors": 46,
     "top_k": 3,
-    "full_credit_cases": 2,
-    "strict_accuracy": 0.04,
-    "latency": 3.5131323833338683,
-    "context_precision": 0.7916666666666666,
+    "full_credit_cases": 3,
+    "strict_accuracy": 0.06,
+    "latency": 3.2227164372507104,
+    "context_precision": 0.861111111111111,
     "recall": 1.0,
     "faithfulness": 1.0,
     "relevancy": 1.0,
-    "correctness": 0.975,
-    "cost_usd": 0.00037442499999999995,
+    "correctness": 0.9833333333333333,
+    "cost_usd": 0.00036050625,
     "unanswerable_abstention": 0.2,
     "irrelevant_abstention": 0.0
   },
@@ -189,7 +189,61 @@
     {
       "id": "Q03",
       "category": "simple",
-      "error": "HTTPStatusError"
+      "latency": 2.3514685990012367,
+      "answer": "A covered domestic insured trip may last no longer than 7 days. [1]",
+      "abstained": false,
+      "cost_usd": 0.00031874999999999997,
+      "tokens": {
+        "prompt_tokens": 2750,
+        "completion_tokens": 375,
+        "total_tokens": 3125
+      },
+      "request_id": "5003a98b-6c21-4039-8c4e-ed2039e7d59e",
+      "citations": [
+        {
+          "document_id": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+          "page": 1,
+          "section": "Definition",
+          "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "id": "81d22e30-d2fb-56f8-a4a0-86181a6a906d",
+          "score": 0.68441004,
+          "number": 1,
+          "quotes": [
+            "The maximum duration of anyone Covered Trip\nmust not exceed 7 days"
+          ]
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "81d22e30-d2fb-56f8-a4a0-86181a6a906d",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": "cece3193-7f08-5639-9ddf-e164a67392b3",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 6
+        },
+        {
+          "id": "16d94dff-cb07-5914-9ce3-420d9dfef186",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 11
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0,
+      "question": "How long can one domestic insured trip last?",
+      "reference_answer": "Seven days.",
+      "sources": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        }
+      ]
     },
     {
       "id": "Q04",
@@ -514,6 +568,43 @@
         "observed_utc": "2026-12-10T17:28:23.442050+00:00",
         "retry_after_seconds": 537
       }
+    },
+    {
+      "trial": "sequential-candidate-recheck",
+      "utc": "2026-12-10T17:44:13.285634+00:00",
+      "previous_summary": {
+        "cases": 50,
+        "errors": 47,
+        "top_k": 3,
+        "full_credit_cases": 2,
+        "strict_accuracy": 0.04,
+        "latency": 3.5131323833338683,
+        "context_precision": 0.7916666666666666,
+        "recall": 1.0,
+        "faithfulness": 1.0,
+        "relevancy": 1.0,
+        "correctness": 0.975,
+        "cost_usd": 0.00037442499999999995,
+        "unanswerable_abstention": 0.2,
+        "irrelevant_abstention": 0.0
+      },
+      "attempts": [
+        {
+          "id": "Q03",
+          "previous_error": "HTTPStatusError",
+          "outcome": "graded"
+        },
+        {
+          "id": "Q04",
+          "previous_error": "HTTPStatusError",
+          "outcome": "HTTPStatusError"
+        },
+        {
+          "id": "Q05",
+          "previous_error": "HTTPStatusError",
+          "outcome": "HTTPStatusError"
+        }
+      ]
     }
   ]
 }

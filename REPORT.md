@@ -35,6 +35,8 @@ The same gateway attempted all 50 public development cases at top-k 3 on its fir
 
 A one-time retry on the same models and published revisions graded Q01 at 0.95 correctness and Q02 at 1.0. The next two calls returned service errors. An isolated replay of Q03 confirmed a daily token-limit HTTP 429 at generation. Together with the existing negative-control result, three of 50 requests now have grades, two earned full credit and 47 have service errors. Mean correctness was 97.5% and mean faithfulness 100% across only two answerable questions. Those two means cannot establish performance on the full set. The full-run strict count was 2/50 (4%). [Attempt history and updated development results](results/quality-generalized.json)
 
+A subsequent sequential retry graded Q03 at full credit. Q04 and Q05 returned service errors. The Groq run currently has 4/50 graded rows, 46 service errors, and 3/50 operational full credit. The three graded answerable questions averaged 98.33% correctness and 100.00% faithfulness. [Sequential attempt log](results/quality-generalized.json)
+
 ### Reading the metrics
 
 | Metric | Computation |
