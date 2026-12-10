@@ -1,32 +1,75 @@
-name: Publish evaluation dashboard
+name: RAG checks and dashboard release
+
 on:
   push:
-    branches: [main]
+    branches: [main, dev, feature, staging, 'feature/**']
+  pull_request:
+    branches: [main, dev, feature, staging, 'feature/**']
   workflow_dispatch:
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: github-pages
-  cancel-in-progress: false
+
 jobs:
-  build:
+  verify:
+    name: Container and RAG regression checks
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate real and simulated Compose configurations
+        env:
+          GRAFANA_PASSWORD: ci-only
+        run: |
+          docker compose --profile tools config --quiet
+          docker compose -f compose.yaml -f compose.simulated.yaml config --quiet
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: policy-rag:ci
+          cache-from: type=gha,scope=rag-runtime
+          cache-to: type=gha,scope=rag-runtime,mode=max
+      - name: Test the built runtime offline
+        run: |
+          docker run --rm --network none \
+            -v "$PWD/tests:/app/tests:ro" -v "$PWD/eval:/app/eval:ro" \
+            -v "$PWD/data/candidate:/app/data/candidate:ro" \
+            -v "$PWD/results:/app/results:ro" -v "$PWD/.github/checks:/app/checks:ro" \
+            policy-rag:ci sh -ec 'python -m unittest discover -s tests -v && python -m checks.rag_regression'
+  build:
+    name: Package public results
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - run: cp -r results site/results
+      - name: Assemble dashboard and public evidence
+        run: |
+          cp -r results site/results
+          cp eval/questions.jsonl site/questions.jsonl
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
   publish:
+    name: Deploy verified dashboard
     needs: build
     runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
         uses: actions/deploy-pages@v5
-
