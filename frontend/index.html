@@ -3,74 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Policy Assistant</title>
-  <meta name="description" content="Ask questions about the indexed insurance policy wordings. Answers cite the source documents.">
+  <title>Policy Atlas · Policy workspace</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1 14.6-3.7-3.7 1.4-1.4 2.3 2.3 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>
-      </span>
-      <div>
-        <h1>Policy Assistant</h1>
-
-      </div>
-    </div>
+  <aside class="rail">
+    <div class="brand"><span class="mark" aria-hidden="true">▰</span>Policy Atlas</div>
     <nav class="tabs" role="tablist" aria-label="Workspace">
-      <button role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="true" class="tab">Ask a question</button>
-      <button role="tab" id="tab-upload" aria-controls="panel-upload" aria-selected="false" class="tab">Upload policy</button>
+      <button role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="true"><span aria-hidden="true">✳</span> Ask Atlas</button>
+      <button role="tab" id="tab-upload" aria-controls="panel-upload" aria-selected="false"><span aria-hidden="true">▤</span> Documents</button>
     </nav>
-  </header>
-
+    <div class="rail-art" aria-hidden="true"><i></i><i></i><i></i></div>
+  </aside>
   <main>
-    <!-- ------------------------------------------------------------- chat -->
-    <section id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" class="panel chat-panel">
-      <div class="chat-tools" hidden id="chat-tools"><strong>Conversation</strong>        <button type="button" id="new-chat" class="ghost" title="Clear the conversation">New chat</button></div>
+    <header class="bar"><span>Workspace <b aria-hidden="true">/</b> <strong id="location">Ask Atlas</strong></span>
+      <button type="button" id="attach">＋ Add PDF</button>
+    </header>
+    <section id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" class="panel chat">
+      <div class="chat-tools" hidden id="chat-tools"><h2>Conversation</h2><button type="button" id="new-chat">＋ New chat</button></div>
       <div id="messages" class="messages" aria-live="polite">
-        <div id="empty" class="empty">
-          <div class="hero">
-            <div class="hero-copy"><h2>Understand<br><em>your coverage.</em></h2>
-            <p>Ask about your insurance policy and get answers with references to the exact pages.</p></div>
-            <div class="seal" aria-hidden="true"><svg viewBox="0 0 100 112"><path d="M50 7 88 21v30c0 25-16 43-38 54C28 94 12 76 12 51V21Z" fill="#244f43" stroke="#bad3ab" stroke-width="2"/><path d="m50 14 31 12v25c0 19-12 35-31 46-19-11-31-27-31-46V26Z" fill="none" stroke="#87a78c"/><path d="M50 33q3 19 17 23-14 4-17 24-3-20-17-24 14-4 17-23Z" fill="#d7e9b9"/></svg></div>
-          </div>
-          <div class="section-head"><h3>Suggested questions</h3><button id="more" type="button" aria-expanded="false" aria-controls="chips">View all <span aria-hidden="true">↗</span></button></div>
-          <div id="chips" class="chips"></div>
+        <div id="empty">
+          <h1>Ask your <em>policy.</em></h1>
+          <p>Explore coverage, exclusions and claims with answers linked to the policy wording.</p>
         </div>
       </div>
-
       <form id="ask-form" class="composer" autocomplete="off">
-
-        <div class="input-wrap">
-          <textarea id="question" rows="1" maxlength="2000" placeholder="Ask a question about your policy…"
-                    aria-label="Question"></textarea>
-          <span id="counter" class="counter" hidden></span>
+        <textarea id="question" rows="2" maxlength="2000" placeholder="What would you like to know?" aria-label="Your policy question"></textarea>
+        <div class="compose-tools">
+          <label for="scope">Search in <select id="scope"><option value="catalog">Policy library</option><option value="uploads" disabled>My uploads</option></select></label>
+          <span id="counter" hidden></span>
+          <button type="submit" id="send" title="Send question (Enter)" aria-label="Send question">Send <span aria-hidden="true">↑</span></button>
         </div>
-        <button type="submit" id="send" class="primary" aria-label="Send">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
-        </button>
       </form>
-      <p class="hint">Enter to send &nbsp; · &nbsp; Shift+Enter for a new line</p>
+      <section class="starters" aria-labelledby="suggestions"><div class="section-head"><h2 id="suggestions">Question starters</h2><button id="more" type="button" aria-expanded="false" aria-controls="chips">View all ↗</button></div><div id="chips"></div></section>
     </section>
-
-    <!-- ----------------------------------------------------------- upload -->
-    <section id="panel-upload" role="tabpanel" aria-labelledby="tab-upload" class="panel upload-panel" hidden>
-      <h2>Add a policy document</h2>
-      <p class="muted">Upload a policy PDF for this tab. Once indexed, your questions use the uploaded policies. Uploads expire after one hour. Relevant passages are sent to the configured AI provider.</p>
-
-      <form id="upload-form" class="dropzone" tabindex="0">
-        <input type="file" id="file" accept="application/pdf,.pdf" hidden>
-        <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M19 15v4H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4h-2ZM11 5.8V16h2V5.8l3.6 3.6L18 8l-6-6-6 6 1.4 1.4L11 5.8Z"/></svg>
-        <p><button type="button" id="pick" class="link">Choose a PDF</button> or drop it here</p>
-        <p class="muted small">Up to 60 MB and 150 pages</p>
+    <section id="panel-upload" role="tabpanel" aria-labelledby="tab-upload" class="panel library" hidden>
+      <h1>Your <em>documents.</em></h1>
+      <p>Upload policy PDFs to search them in this tab. Uploads expire after one hour. Relevant passages are sent to the configured AI provider.</p>
+      <form id="upload-form" class="dropzone">
+        <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+        <div class="upload-icon" aria-hidden="true">↑</div>
+        <h2>Drop your policy PDFs here</h2>
+        <p>Up to 60 MB and 150 pages per PDF</p>
+        <button type="button" id="pick">Choose files</button>
       </form>
-
-      <h3>Uploads this session</h3>
-      <ul aria-live="polite" id="jobs" class="jobs"><li class="muted small" id="no-jobs">No uploads yet.</li></ul>
+      <h2>Session uploads</h2>
+      <ul aria-live="polite" id="jobs"><li id="no-jobs">No documents uploaded yet.</li></ul>
     </section>
   </main>
-
   <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -1,18 +1,29 @@
 # Policy Atlas · Insurance policy RAG
 
-Ask questions about an indexed policy collection and inspect the PDF page and source text behind each answer. Grafana provides live monitoring while the deployment is running. [Engineering report](REPORT.md)
+Ask questions about an indexed policy collection and inspect the PDF page and source text behind each answer. For grading, start with the [technical report (PDF)](output/pdf/technical%20report.pdf), [engineering evidence](REPORT.md), [50 questions and reference answers](eval/questions.jsonl), and [recorded evaluation results](#recorded-evaluation-results).
+
+The [public Grafana dashboard](https://clevermeadow2695.grafana.net/public-dashboards/0a3b7a0be69d47ebbba245c7df828547) opens without an account. It shows telemetry from the shared deployment. A fresh clone starts its own local Grafana instance.
 
 ## Run the system
 
 Use Docker Desktop with Linux containers or Docker Engine with Compose. Allow internet access for the first image and BGE model downloads and for provider calls. Ports 8000, 3000 and 9090 must be available on the host.
 
-1. On a fresh checkout, copy `.env.example` to `.env`. Set `GRAFANA_PASSWORD`, `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY`. The endpoint must support OpenAI-compatible chat completions with JSON output. Set `PRICE_INPUT_PER_M` and `PRICE_OUTPUT_PER_M` to the generator's USD rates per million tokens. Generation and verification use the same model. Verification can use a separate credential through `VERIFIER_API_KEY`.
+On Windows, start Docker Desktop, then run these commands in PowerShell for a fresh checkout:
+
+```powershell
+git clone https://github.com/Taha-Saleem-43/Compliance-RAG.git
+cd Compliance-RAG
+Copy-Item .env.example .env
+notepad .env
+```
+
+1. Choose your own `GRAFANA_PASSWORD` for the local `admin` login. Set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` for a provider with available quota. The endpoint must support OpenAI-compatible chat completions with JSON output. Set `PRICE_INPUT_PER_M` and `PRICE_OUTPUT_PER_M` to the generator's USD rates per million tokens. Generation and verification use the same model. Verification can use a separate credential through `VERIFIER_API_KEY`.
 2. For grading, set `JUDGE_MODEL`, `JUDGE_API_KEY` and optionally `JUDGE_BASE_URL`. Unset values fall back to the corresponding generator settings. The reported Groq diagnostic used GPT-OSS 20B for generation and verification and GPT-OSS 120B for grading. Keep credentials in the local environment.
 3. Set `DATA_DIR` to the PDF or UTF-8 text collection. The default contains five public UBL policy wordings, three of which require OCR. The manifest identifies the exact candidate edition. References use one-based PDF pages. [Corpus manifest](data/candidate/manifest.json)
-4. From the repository root, run the following commands. The example starts two replicas of each online application role on one machine.
+4. Save `.env`. From the repository root, run the following commands for a single-replica deployment. To reproduce the two-replica demonstration, append `--scale gateway=2 --scale retrieval=2 --scale generation=2 --scale embedding=2` to the first command.
 
 ```sh
-docker compose up --build -d --wait --scale gateway=2 --scale retrieval=2 --scale generation=2 --scale embedding=2
+docker compose up --build -d --wait
 docker compose ps
 docker compose logs --tail 50 ingestion
 ```
@@ -34,6 +45,8 @@ Open the local API, expand `POST /query`, select **Try it out**, enter a questio
 ```
 
 Match each numbered claim to the citation's source, PDF page, section, chunk ID and supporting quote. An HTTP 200 with `abstained: true` means the system withheld an answer because retrieval, generation or verification found insufficient support. Inspect `abstention_reason` and the retrieved passages. Provider and validation failures carry error responses. The `request_id` connects a request to its service logs. Responses also include application latency, token usage and estimated inference cost.
+
+If the query returns HTTP 503, run `docker compose logs --since 5m gateway retrieval generation`. An `upstream_failure` with status 429 in the generation logs means the model provider rate-limited the request. Wait for quota to reset or configure a provider with available quota in `.env` and run `docker compose up -d generation`. Retry the example before starting the full evaluation.
 
 ## Inside the two pipelines
 
@@ -92,8 +105,8 @@ Use `summary.strict_accuracy` for full-credit answers and correct abstentions di
 
 | Experiment | Recorded result | Evidence |
 |---|---|---|
-| Assignment questions, Groq | 3 of 50 attempts earned full credit (6%). There were 46 errors and four graded cases. | [Case results](results/quality-generalized.json) |
-| Separate ten-question diagnostic, Groq | 9 of 10 earned full credit (90%), with zero errors. These AI-authored cases used the same corpus. | [Diagnostic results](results/quality-holdout.json) |
+| Assignment questions, Groq | Four of 50 questions received grades. Three earned full credit (6% across all attempts). API requests for the other 46 ended before grading. | [Case results](results/quality-generalized.json) |
+| Separate ten-question diagnostic, Groq | All 10 received grades and nine earned full credit (90%). These AI-authored cases used the same corpus. | [Diagnostic results](results/quality-holdout.json) |
 | Retrieval configuration study | Seven configurations were tested. With 512-token chunks, 10% overlap and top-k 5, mean reference-page recall was 90.42%, precision was 30%, and mean search time was 24.10 ms across 40 labeled cases. | [Retrieval measurements](results/generalized-parameter-retrieval.json) |
 | End-to-end configuration study, Groq | The first request failed and 20 of the 21 planned question/configuration pairs were unattempted. This run yielded no graded answers for comparing configurations. | [Study coverage](results/generalized-parameter-study.json) |
 | Concurrency and scaling | The hosted run measured 15 combinations using simulated generation and real embedding and retrieval. At two replicas per online service and 100 concurrent users, it recorded 53.08 successful requests/s, 2.38 s P95 latency and zero request errors. | [All load measurements](results/load-simulated-max4/summary.csv) |

@@ -2,7 +2,7 @@
 // Talks to the gateway on the same origin: POST /query, POST /ingest/upload, GET /ingest/jobs/{id}.
 // All model output is inserted as text nodes (never innerHTML), so answers cannot inject markup.
 
-const SAMPLE_QUESTIONS = [ // the assignment's 10 sample queries (eval/questions_sample10.jsonl)
+const SAMPLE_QUESTIONS = [
   "Does motor insurance cover damage caused by flooding?",
   "What risks are covered under the motor insurance policy?",
   "What are the major exclusions under the home insurance policy?",
@@ -119,7 +119,8 @@ function renderSources(citations, msgId) {
       el("span", { class: "ref" }, `[${c.ref}]`),
       el("span", { class: "policy" }, c.policy || c.file),
       el("span", { class: "score", title: "Retrieval similarity" }, Number.isFinite(c.score) ? c.score.toFixed(2) : ""),
-      el("span", { class: "where" }, [c.file, pages(c), c.section].filter(Boolean).join(" · ")),
+      el("span", { class: "where" }, [pages(c), c.section].filter(Boolean).join(" · ")),
+      ...(c.quotes || []).map(quote => el("blockquote", { class: "quote" }, quote)),
     ));
   return el("details", { class: "sources" },
     el("summary", {}, `Sources (${citations.length})`),
@@ -218,12 +219,13 @@ async function ask(question) {
   setBusy(true);
   addUser(question);
   const thinking = addThinking();
+  const uploads = $("scope").value === "uploads" ? [...uploadIds] : [];
   let node;
   try {
     const res = await fetch("/query", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ question, uploads: [...uploadIds] }),
+      body: JSON.stringify({ question, uploads }),
     });
     // gateway and query-api both set X-Request-ID (same value), so fetch joins them as "a, a"
     const rid = (res.headers.get("x-request-id") || "").split(",")[0].trim() || null;
@@ -232,7 +234,13 @@ async function ask(question) {
     if (res.ok && body) {
       node = addAnswer(body, rid);
     } else {
-      if (res.status === 404 && uploadIds.size) uploadIds.clear();
+      if (res.status === 404 && uploads.length) {
+        const states = await Promise.allSettled(uploads.map(id => fetch("/ingest/jobs/" + encodeURIComponent(id))));
+        states.forEach((state, i) => {
+          if (state.status === "fulfilled" && state.value.status === 404) uploadIds.delete(uploads[i]);
+        });
+        refreshScope();
+      }
       const [title, detail] = describeError(res.status, body, res.headers.get("retry-after"));
       node = addError(title, detail, rid);
     }
@@ -242,12 +250,20 @@ async function ask(question) {
   thinking.replaceWith(node);
   scrollToBottom();
   setBusy(false);
-  input.focus();
+  if (!$("panel-chat").hidden) input.focus();
+}
+
+function refreshScope() {
+  const option = $("scope").querySelector('[value="uploads"]');
+  option.disabled = uploadIds.size === 0;
+  option.textContent = uploadIds.size ? `My uploads (${uploadIds.size})` : "My uploads";
+  if (option.disabled) $("scope").value = "catalog";
 }
 
 function setBusy(on) {
   busy = on;
   $("new-chat").disabled = on;
+  $("scope").disabled = on;
   sendBtn.disabled = on || !input.value.trim();
   input.readOnly = on;
   document.querySelectorAll(".chip").forEach((c) => (c.disabled = on));
@@ -335,10 +351,24 @@ tabs.forEach(([tabId]) => $(tabId).addEventListener("click", () => {
   for (const [t, p] of tabs) {
     const on = t === tabId;
     $(t).setAttribute("aria-selected", String(on));
+    $(t).tabIndex = on ? 0 : -1;
     $(p).hidden = !on;
   }
-  if (tabId === "tab-chat") input.focus();
+  $("location").textContent = tabId === "tab-chat" ? "Ask Atlas" : "Documents";
+  if (tabId === "tab-chat") autosize();
 }));
+$("tab-upload").tabIndex = -1;
+$("attach").addEventListener("click", () => {
+  $("tab-upload").click();
+  $("pick").focus();
+});
+document.querySelector(".tabs").addEventListener("keydown", event => {
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+  const next = event.key === "Home" || (event.key !== "End" && event.target.id === "tab-upload") ? "tab-chat" : "tab-upload";
+  $(next).click();
+  $(next).focus();
+});
 
 // ------------------------------------------------------------------ upload
 const fileInput = $("file");
@@ -407,16 +437,18 @@ async function upload(file) {
       if (!res.ok) continue;
       const state = await res.json();
       row.set(state.status, jobText(state));
-      if (state.status === "indexed") uploadIds.add(job.job_id);
+      if (state.status === "indexed") {
+        const first = uploadIds.size === 0;
+        uploadIds.add(job.job_id);
+        refreshScope();
+        if (first) $("scope").value = "uploads";
+      }
       if (FINAL_JOB_STATES.has(state.status)) return;
     } catch { /* transient: keep polling */ }
   }
 }
 
 $("pick").addEventListener("click", () => fileInput.click());
-drop.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
-});
 fileInput.addEventListener("change", () => {
   [...fileInput.files].forEach(upload);
   fileInput.value = "";
