@@ -15,6 +15,33 @@ from rag.ranking import order, product_revisions
 
 
 class PipelineTests(unittest.TestCase):
+    def test_document_answer_preserves_linked_duties(self):
+        clause="Give immediate notice and thereafter the insured shall supply the requested information."
+        ctx=[dict(source="Motor.pdf",page=2,text=clause+" Forward all legal papers.")]
+        response={"claims":[{"text":"Give notice.","evidence":[1]}]}
+        with patch.object(answer,"completion",return_value=(response,{},0)):
+            result=answer.generate("What documents are required for a motor claim?",ctx)
+        self.assertIn(clause,result["answer"])
+        self.assertEqual(result["citations"][0]["page"],2)
+
+    def test_claim_documents_are_isolated_by_policy(self):
+        ctx=[dict(source="Domestic-Air-Travel.pdf",page=7,text="Submit expense receipts."),
+             dict(source="Policy-Wording-ScheduleEx.-Countries.pdf",page=4,text="Submit original invoices.")]
+        def extract(messages):
+            request=json.loads(messages[1]["content"])
+            self.assertEqual(len(request["excerpts"]),1)
+            passage=request["excerpts"][0]
+            return {"claims":[{"text":passage["text"],"evidence":[passage["number"]]}]}, {}, 0
+        with patch.object(answer,"completion",side_effect=extract):
+            result=answer.generate("What evidence supports domestic and international delay claims?",ctx)
+        self.assertFalse(result["abstained"])
+        self.assertEqual([c["page"] for c in result["citations"]],[7,4])
+
+    def test_definition_outranks_incidental_mention(self):
+        hits=[dict(id="a",revision="r",score=.83,text="Visit by an immediate family member."),
+              dict(id="b",revision="r",score=.67,text="Immediate family member shall mean spouse or dependent child.")]
+        self.assertEqual(order("Who are immediate family members?",hits,["r"],1)[0]["id"],"b")
+
     def test_personal_value_needs_more_than_schedule_reference(self):
         q="What is my vehicle's agreed value?"
         ctx=[dict(source="Motor.pdf",page=1,text="The agreed value is listed in the schedule.")]

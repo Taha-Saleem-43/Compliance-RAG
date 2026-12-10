@@ -1,0 +1,372 @@
+{
+  "summary": {
+    "cases": 6,
+    "errors": 0,
+    "top_k": 3,
+    "full_credit_cases": 3,
+    "strict_accuracy": 0.5,
+    "latency": 1.982374754166661,
+    "context_precision": 0.8888888888888888,
+    "recall": 0.8833333333333333,
+    "faithfulness": 0.8333333333333334,
+    "relevancy": 0.8083333333333333,
+    "correctness": 0.8083333333333333,
+    "cost_usd": 0.0004743375,
+    "unanswerable_abstention": null,
+    "irrelevant_abstention": null
+  },
+  "configuration": {
+    "generator": "openai/gpt-oss-20b",
+    "judge": "openai/gpt-oss-120b",
+    "topology": "live HTTP gateway",
+    "workers": 1,
+    "interval_seconds": 35.0,
+    "snapshot": [
+      {
+        "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+        "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+        "chunks": 23
+      },
+      {
+        "source": "Home-Insurance-Policy-Wording.pdf",
+        "revision": "d47863198f5bbdacd1e325c6ad1c8456a37e6ddfca2f1a4a3d0f82bf3fd98f5a",
+        "chunks": 21
+      },
+      {
+        "source": "Motor-Insurance-Policy-Wording.pdf",
+        "revision": "bf625c599beb4d7bb45e47168ea33c4c65cbce27296586c2a3a2613c46b6b65c",
+        "chunks": 9
+      },
+      {
+        "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+        "revision": "3cebb3706c07fa9a67b4fdb13ae1b7c27047647214a1a50740ccb0819e57814d",
+        "chunks": 6
+      },
+      {
+        "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+        "revision": "b652d3abb3998692e842dbf57b30587a8b8fe7d6dea1e844a342c1d182c7c671",
+        "chunks": 39
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "Q11",
+      "category": "simple",
+      "latency": 1.2545636009999726,
+      "answer": "Original ticket or boarding pass [1] Claim Form duly filled [1]",
+      "abstained": false,
+      "cost_usd": 0.00017985,
+      "tokens": {
+        "prompt_tokens": 1426,
+        "completion_tokens": 243,
+        "total_tokens": 1669
+      },
+      "request_id": "ad2581ae-3b28-4c0f-b8e1-72b51dae08f9",
+      "citations": [
+        {
+          "number": 1,
+          "page": 14,
+          "section": "General Documents (For all types of claims)",
+          "document_id": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+          "id": "b95a2b99-0573-505d-8bf7-ca07d8ca005f",
+          "score": 0.8017372
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "b95a2b99-0573-505d-8bf7-ca07d8ca005f",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 14
+        },
+        {
+          "id": "fdc65398-2252-521a-ac51-596c801157c1",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 10
+        },
+        {
+          "id": "36b5b73c-4651-5c68-af8c-edaefab994f7",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 15
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q18",
+      "category": "conditional",
+      "latency": 2.475180306000766,
+      "answer": "Notice shall be given in writing to the Company immediately-upon the occurrence of any accident or loss or damage and in the event of any claim and thereafter the Insured shall give all such information and assistance as the Company shall require. [3] Every letter claim writ summons and/or process shall be forwarded to the Company immediately on receipt by the Insured. [3] Notice shall also be given in writing to the Company immediately the insured shall have knowledge of any impending prosecution. [3] In case of theft or other criminal act which may be the subject of a claim under this Policy the Insured shall give immediate notice to the Police and co-operate with the Company in securing the conviction of the offender. [3]",
+      "abstained": false,
+      "cost_usd": 0.00072375,
+      "tokens": {
+        "prompt_tokens": 2170,
+        "completion_tokens": 1870,
+        "total_tokens": 4040
+      },
+      "request_id": "b54096ea-f09d-4e9c-bc16-1292b22ecf61",
+      "citations": [
+        {
+          "number": 3,
+          "document_id": "3b9719692ad6295ce6b69f67fcb2b63057975bb354e5508c28015323e751f660",
+          "revision": "bf625c599beb4d7bb45e47168ea33c4c65cbce27296586c2a3a2613c46b6b65c",
+          "page": 2,
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "section": "The Company shall not be liable under this Policy in respect of",
+          "id": "d12b08d0-5a9f-56f0-a6d9-1a321a956c56",
+          "score": 0.7383952
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "b95a2b99-0573-505d-8bf7-ca07d8ca005f",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 14
+        },
+        {
+          "id": "3e083faf-d52b-599e-8ed7-391b3528465b",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": "d12b08d0-5a9f-56f0-a6d9-1a321a956c56",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        }
+      ],
+      "context_precision": 0.3333333333333333,
+      "relevancy": 0.9,
+      "correctness": 0.95,
+      "faithfulness": 1.0,
+      "recall": 0.8
+    },
+    {
+      "id": "Q30",
+      "category": "cross",
+      "latency": 1.6346265849997508,
+      "answer": "In domestic lost baggage claims, the carrier must issue a Property Irregularity Report and provide a letter stating the compensation received for the lost baggage. [1] In international lost baggage claims, the carrier is liable for compensation, and the company supplements that compensation up to a schedule\u2011defined limit; the carrier must provide an original certificate or complaint reporting the loss, and the loss is considered final after the period stipulated by the carrier, with a minimum of 21 days. [2] [3]",
+      "abstained": false,
+      "cost_usd": 0.0003882,
+      "tokens": {
+        "queue_time": 0.211084262,
+        "prompt_tokens": 1432,
+        "prompt_time": 0.080683944,
+        "completion_tokens": 936,
+        "completion_time": 0.994165802,
+        "total_tokens": 2368,
+        "total_time": 1.074849746,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 814
+        }
+      },
+      "request_id": "7c08586e-c536-40a4-922c-a7dea3c5a39e",
+      "citations": [
+        {
+          "number": 1,
+          "page": 14,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "document_id": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+          "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+          "section": "General Documents (For all types of claims)",
+          "id": "b95a2b99-0573-505d-8bf7-ca07d8ca005f",
+          "score": 0.6492127
+        },
+        {
+          "number": 2,
+          "document_id": "cdc020b0c31acdd9fee680f6cd986eac1fb958dc4a6dcedf0549f0f70a7a0880",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "section": "PKR            PKR             PKR",
+          "page": 3,
+          "revision": "b652d3abb3998692e842dbf57b30587a8b8fe7d6dea1e844a342c1d182c7c671",
+          "id": "88a5dfd7-c890-515e-9283-0f7fd59aed52",
+          "score": 0.73511046
+        },
+        {
+          "number": 3,
+          "page": 3,
+          "document_id": "cdc020b0c31acdd9fee680f6cd986eac1fb958dc4a6dcedf0549f0f70a7a0880",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "revision": "b652d3abb3998692e842dbf57b30587a8b8fe7d6dea1e844a342c1d182c7c671",
+          "section": "PKR            PKR             PKR",
+          "id": "466c5093-4469-52c7-9f2c-6cf2fa06ef30",
+          "score": 0.692013
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "b95a2b99-0573-505d-8bf7-ca07d8ca005f",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 14
+        },
+        {
+          "id": "88a5dfd7-c890-515e-9283-0f7fd59aed52",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        },
+        {
+          "id": "466c5093-4469-52c7-9f2c-6cf2fa06ef30",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 0.95,
+      "correctness": 0.9,
+      "faithfulness": 1.0,
+      "recall": 0.5
+    },
+    {
+      "id": "Q33",
+      "category": "cross",
+      "latency": 2.243883547000223,
+      "answer": "Domestic Air Travel Policy Wording \u2014 Expenses must be accompanied by supporting receipts. [1] International travel \u2014 The Insured must obtain written confirmation from the carriers or their agents of the actual date and time of departure and the reasons for delay before a claim is considered under this Section of the Policy. [2] International travel \u2014 Payment will be made on presentation of the relevant original invoices up to USD 500 in the event of delay of more than 8 hours. [2]",
+      "abstained": false,
+      "cost_usd": 0.000425625,
+      "tokens": {
+        "prompt_tokens": 1847,
+        "completion_tokens": 957,
+        "total_tokens": 2804
+      },
+      "request_id": "6b8459f3-6daa-4373-83f0-9110a42cedb0",
+      "citations": [
+        {
+          "number": 1,
+          "document_id": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+          "section": "Transfer Due to Fight Cancellation & Delayed Departure",
+          "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+          "page": 7,
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "id": "c21b2afb-c873-51bd-8733-a27033e6a3c6",
+          "score": 0.73247886
+        },
+        {
+          "number": 2,
+          "section": "EXCLUSIONS APPLICABLE TO LOSS OF BAGGAGE CHECKED-IN",
+          "page": 4,
+          "document_id": "cdc020b0c31acdd9fee680f6cd986eac1fb958dc4a6dcedf0549f0f70a7a0880",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "revision": "b652d3abb3998692e842dbf57b30587a8b8fe7d6dea1e844a342c1d182c7c671",
+          "id": "a8c396c9-3a59-549d-bd24-9a0ada5557bb",
+          "score": 0.7278162
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "c21b2afb-c873-51bd-8733-a27033e6a3c6",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 7
+        },
+        {
+          "id": "a8c396c9-3a59-549d-bd24-9a0ada5557bb",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        },
+        {
+          "id": "81d22e30-d2fb-56f8-a4a0-86181a6a906d",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q35",
+      "category": "cross",
+      "latency": 2.3918539229998714,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.000681075,
+      "tokens": {
+        "prompt_tokens": 3625,
+        "completion_tokens": 1364,
+        "total_tokens": 4989
+      },
+      "request_id": "698c04f0-9f71-42c5-ac50-a7faa39ef9c0",
+      "citations": [],
+      "abstention_reason": "verifier_quote_mismatch",
+      "retrieved": [
+        {
+          "id": "9c642c8b-142b-5d28-8a44-05f59263a1d2",
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 12
+        },
+        {
+          "id": "b43dbd78-88a9-59da-922e-f9d447be5ca7",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": "ed05c6d7-8475-5d04-b48e-6f94a1be11d8",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 3
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 0,
+      "correctness": 0,
+      "faithfulness": 0,
+      "recall": 1.0
+    },
+    {
+      "id": "Q37",
+      "category": "exclusions",
+      "latency": 1.8941405629993824,
+      "answer": "Organised speed testing is excluded from coverage under the policy\u2019s limitations as to use. [1]",
+      "abstained": false,
+      "cost_usd": 0.00044752500000000005,
+      "tokens": {
+        "prompt_tokens": 3043,
+        "completion_tokens": 731,
+        "total_tokens": 3774
+      },
+      "request_id": "3c574b93-2507-4158-b494-1ddb4f54527b",
+      "citations": [
+        {
+          "number": 1,
+          "page": 3,
+          "section": "LIMITATIONS AS TO USE",
+          "revision": "bf625c599beb4d7bb45e47168ea33c4c65cbce27296586c2a3a2613c46b6b65c",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "document_id": "3b9719692ad6295ce6b69f67fcb2b63057975bb354e5508c28015323e751f660",
+          "id": "ed05c6d7-8475-5d04-b48e-6f94a1be11d8",
+          "score": 0.7309978
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "ed05c6d7-8475-5d04-b48e-6f94a1be11d8",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 3
+        },
+        {
+          "id": "b43dbd78-88a9-59da-922e-f9d447be5ca7",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": "044c8e47-31c4-5db8-9715-0abf8ae456c9",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0
+    }
+  ]
+}

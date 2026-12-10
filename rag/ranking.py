@@ -47,6 +47,22 @@ def order(question,candidates,groups,k):
             score+=idf*counts[t]*2.2/(counts[t]+1.2*(.25+.75*counts.total()/avg_length))
         scores.append(score)
     peak=max(scores) or 1
+    # Score the label of a definition or territorial clause separately from incidental mentions.
+    heading_terms = {w.rstrip("s") for w in query}
+    geographic = bool(query & {"territory","territorial","geographical","geographic"})
+    definition = re.search(r"\b(?:who (?:are|is)|define|definition of|meaning of)\b",question,re.I)
+    heading_scores = [0.0]*len(passages)
+    if geographic or definition:
+        for i,p in enumerate(passages):
+            text=" ".join(p["text"].lower().split())
+            if geographic and re.search(r"\b(?:geograph(?:ic|ical)(?: scope| coverage| limits?)|territorial limits?)\s*[:–-]",text):
+                heading_scores[i]=1.0
+            if definition:
+                for m in re.finditer(r"\b(?:shall mean|means|is defined as)\b",text):
+                    label=re.findall(r"[a-z0-9]+",text[:m.start()])[-4:]
+                    matched={w.rstrip("s") for w in label} & heading_terms
+                    if len(matched)>=2:
+                        heading_scores[i]=1.0
     locality=[0.0]*len(passages)
     if len(groups)>1:
         # Policy names identify the comparison sides. Within each side prefer
@@ -60,7 +76,7 @@ def order(question,candidates,groups,k):
                 words=[singular(w) for w in terms(p["text"])]
                 locality[i]=max((len(focus.intersection(words[j:j+16])) for j in range(0,len(words),8)),default=0)/len(focus)
     ranked=sorted(range(len(passages)),key=lambda i:passages[i]["score"]+.20*scores[i]/peak+
-                  (.10 if passages[i]["revision"] in groups else 0)+.35*locality[i],reverse=True)
+                  (.10 if passages[i]["revision"] in groups else 0)+.35*locality[i]+.45*heading_scores[i],reverse=True)
     result=[passages[i] for i in ranked]
     if len(groups)>1:
         anchors=[next((p for p in result if p["revision"]==rev),None) for rev in groups]

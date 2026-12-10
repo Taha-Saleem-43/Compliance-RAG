@@ -1,12 +1,27 @@
 # Engineering and evaluation report
 
-## Candidate answer-check changes
+## Claim documents and territorial coverage, 10 December 2026
 
-This branch adds a reason code to abstaining API responses, evaluation rows and service logs. Separate codes identify empty retrieval, generator abstention, missing subject overlap, missing schedule values, and verifier failures involving support, proof count, citation or quotation. Limits and definitions can pass verification with direct supporting text. The evaluator still penalizes abstentions on answerable cases.
+The live gateway earned **33/50 full-credit cases (66%)**, compared with **31/50 (62%)** on the same five-policy candidate snapshot. Mean judge correctness on all 40 answerable questions rose from **0.617 to 0.7935**. Of those 40, 23 earned full credit, 10 partial credit and seven abstained. The gateway correctly abstained on all five unanswerable and all five irrelevant questions. All 50 cases received final grades. These results measure the candidate set used for development. [Final answers, citations and scores](results/quality-claims.json)
 
-The first [fixed-context replay](results/abstention-replay.json) used the exact three chunks from each of the deployed baseline's 14 answerable abstentions and 10 negative controls. The seven full-credit recoveries were Q03, Q12, Q21, Q22, Q31, Q38 and Q39. Two answers received partial credit, two remained abstentions, and three answerable cases failed upstream. Five negative controls abstained correctly, one returned an unsupported response and four failed upstream. These are selected regression cases. The published 50-case score remains 31/50.
+| Target | Previous correctness | Updated correctness | Evidence in the updated answer |
+|---|---:|---:|---|
+| Q18, motor claim documents | 0 | 0.95 | Motor p. 2 covers written notice, information and assistance, forwarding legal papers, and police notice for theft or other criminal acts. |
+| Q33, departure-delay evidence | 0.40 | 1 | Domestic p. 7 requires receipts. International p. 4 requires invoices and carrier or agent confirmation of departure time and reason. |
+| Q06, immediate family | 0 | 1 | International p. 1 defines spouse, parents and dependent children up to 18. |
+| Q26, territorial coverage | 0.50 | 0.95 | Domestic p. 2 and international p. 1 distinguish Pakistan outside the city of residence from travel outside Pakistan. |
 
-Manual review found two problems in that first pass. Q06 used a close-relative list to answer an immediate-family definition. Q44 repeated that an individual value appeared in a schedule without providing the requested value. The branch now requires verification of definition and membership claims and rejects a schedule reference alone as an answer to a personal amount question. With the captured claims, Q06 was rejected for an invalid verifier citation and Q44 for a missing schedule amount. Those checks reused prior generator output. Daily provider quota blocked a complete live rerun of the follow-up changes.
+We used top-k 3, one evaluation worker, GPT-OSS 20B for generation and GPT-OSS 120B for judging. The first pass graded 47 cases. After refining the document extractor to preserve linked duties, we regraded all three questions that use the claim-document path plus the three service failures, replacing every score in that batch. The other 44 successful first-pass scores were retained. No grade was selected by taking the higher of two attempts. Twenty regression tests passed. [First pass](results/quality-claims-first-pass.json) · [Six final gateway rechecks](results/quality-claims-recheck-1.json)
+
+All seven remaining answerable abstentions followed verifier rejection. Four had quote mismatches (Q12, Q16, Q22, Q35), two had invalid verifier citations (Q25, Q38), and one had a proof-count mismatch (Q36). Q25 previously earned 0.98, so the improvement includes a regression on that question.
+
+## Earlier fixed-context answer-check study
+
+The answer-check update added a reason code to abstaining API responses, evaluation rows and service logs. Separate codes identify empty retrieval, generator abstention, missing subject overlap, missing schedule values, and verifier failures involving support, proof count, citation or quotation. Limits and definitions can pass verification with direct supporting text. The evaluator still penalizes abstentions on answerable cases.
+
+The first [fixed-context replay](results/abstention-replay.json) used the exact three chunks from each of the deployed baseline's 14 answerable abstentions and 10 negative controls. The seven full-credit recoveries were Q03, Q12, Q21, Q22, Q31, Q38 and Q39. Two answers received partial credit, two remained abstentions, and three answerable cases failed upstream. Five negative controls abstained correctly, one returned an unsupported response and four failed upstream. These are selected regression cases. The live baseline for that study was 31/50.
+
+Manual review found two problems in that first pass. Q06 used a close-relative list to answer an immediate-family definition. Q44 repeated that an individual value appeared in a schedule without providing the requested value. The branch now requires verification of definition and membership claims and rejects a schedule reference alone as an answer to a personal amount question. With the captured claims, Q06 was rejected for an invalid verifier citation and Q44 for a missing schedule amount. Those checks reused prior generator output. At that stage, daily provider quota blocked a complete live rerun of the follow-up changes.
 
 To repeat the comparison with the current code and the original Qdrant snapshot, run the following from the repository root. It reads the source chunks by their recorded IDs and makes real generation and judging calls. Use a new output file to retain earlier measurements.
 
@@ -16,7 +31,7 @@ To repeat the comparison with the current code and the original Qdrant snapshot,
 
 ## Revised deployed gateway, 10 December 2026
 
-The revised system received full credit on **31/50 (62%)** candidate questions, up from **30/50 (60%)**. All 50 received final grades. Across the 40 answerable cases, 21 received full credit, five received partial credit and 14 triggered an abstention. All five unanswerable and five irrelevant questions triggered appropriate abstentions. Mean answer correctness was **0.617** across all 40 answerable questions. The earlier 0.630 mean covered 38 graded answerable cases. Teacher-dataset accuracy remains unmeasured. [Latest results and citations](results/quality-revised.json)
+The revised system received full credit on **31/50 (62%)** candidate questions, up from **30/50 (60%)**. All 50 received final grades. Across the 40 answerable cases, 21 received full credit, five received partial credit and 14 triggered an abstention. All five unanswerable and five irrelevant questions triggered appropriate abstentions. Mean answer correctness was **0.617** across all 40 answerable questions. The earlier 0.630 mean covered 38 graded answerable cases. Teacher-dataset accuracy remains unmeasured. [Baseline results and citations](results/quality-revised.json)
 
 | Judge or service measurement | Latest mean |
 |---|---:|
