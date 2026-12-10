@@ -1,0 +1,653 @@
+{
+  "review_date": "2026-12-10",
+  "review_type": "AI-assisted source audit",
+  "human_signoff": "pending",
+  "scope": "50 public candidate development cases only; no instructor questions or answers reviewed.",
+  "method": "Compared each answerable reference with the indicated one-based PDF pages using the page-indexed text and OCR extracts for this snapshot. Visually inspected motor page 1, home page 14 and personal accident page 1. Verified PDF hashes against the manifest and page bounds against the files. Classified missing personal facts and irrelevant requests separately. These checks assess textual support, not independent human or legal sign-off.",
+  "questions_sha256": "f8cb680216fa690705d5e2e7235070147d09a9be5575402ceb8f67b461d0b9ca",
+  "sources": {
+    "Domestic-Air-Travel-Policy-Wording.pdf": {
+      "sha256": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+      "pages": 19
+    },
+    "Home-Insurance-Policy-Wording.pdf": {
+      "sha256": "8d2a051fcdd9761e7e63652d6b16740b026e6217d477a2b9cc94dfac2b6375f3",
+      "pages": 14
+    },
+    "Motor-Insurance-Policy-Wording.pdf": {
+      "sha256": "3b9719692ad6295ce6b69f67fcb2b63057975bb354e5508c28015323e751f660",
+      "pages": 3
+    },
+    "Personal-Accident-Insurance-Policy-Wording.pdf": {
+      "sha256": "3f9e8ee930dad928b48894b258f801da8a1fd67f9fdee281f2749f1b0d77d54d",
+      "pages": 3
+    },
+    "Policy-Wording-ScheduleEx.-Countries.pdf": {
+      "sha256": "cdc020b0c31acdd9fee680f6cd986eac1fb958dc4a6dcedf0549f0f70a7a0880",
+      "pages": 23
+    }
+  },
+  "status_counts": {
+    "scope_or_qualification": 5,
+    "supported": 33,
+    "citation_supplement": 2,
+    "unanswerable_control": 5,
+    "irrelevant_control": 5
+  },
+  "rows": [
+    {
+      "id": "Q01",
+      "category": "simple",
+      "status": "scope_or_qualification",
+      "cited_pages": [
+        {
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "Section I lists the vehicle-damage causes in the reference, including housebreaking, storms, volcanic eruption and transit. The question asks about the entire motor policy. Sections II and III on the same page also cover third-party liability and limited medical expenses. Grade a Section I list as a scoped answer."
+    },
+    {
+      "id": "Q02",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 3
+        }
+      ],
+      "finding": "The domestic maximum insured age field gives 65 years."
+    },
+    {
+      "id": "Q03",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "The covered-trip definition caps any one domestic trip at seven days."
+    },
+    {
+      "id": "Q04",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 2
+        }
+      ],
+      "finding": "The geographical coverage field specifies Pakistan outside the insured person's city of residence."
+    },
+    {
+      "id": "Q05",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "The maximum insured age field gives 85 years for this travel wording."
+    },
+    {
+      "id": "Q06",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "The definition identifies the spouse, parents and dependent children up to 18. An emergency-return definition of a close relative on another page describes a different class."
+    },
+    {
+      "id": "Q07",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        }
+      ],
+      "finding": "The cash-advance benefit sets a USD 1,000 ceiling after loss of a credit card abroad and requires a guarantee or deposit before advancing funds."
+    },
+    {
+      "id": "Q08",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        }
+      ],
+      "finding": "The repayment period for funds advanced under the credit-card loss benefit is 45 days."
+    },
+    {
+      "id": "Q09",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "Motor Section I expressly lists flood as a cause of damage to the car or its attached accessories."
+    },
+    {
+      "id": "Q10",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 14
+        }
+      ],
+      "finding": "The final sentence of the atmospheric disturbance endorsement applies Rs. 25,000 to each loss under the named perils."
+    },
+    {
+      "id": "Q11",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 14
+        }
+      ],
+      "finding": "The domestic general-claims list asks for the original ticket or boarding pass plus the completed claim form. Type-specific documents are additional."
+    },
+    {
+      "id": "Q12",
+      "category": "simple",
+      "status": "scope_or_qualification",
+      "cited_pages": [
+        {
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "The page defines complete prevention from performing the insured person's business or occupation. The alternative usual-duties test applies only to someone without a business or occupation. The reference omits this qualification."
+    },
+    {
+      "id": "Q13",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "Free voyage coverage starts at aircraft takeoff and ends on landing for an eligible parent travelling abroad."
+    },
+    {
+      "id": "Q14",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        }
+      ],
+      "finding": "The domestic baggage benefit explicitly makes the common carrier primary and the insurer secondary for total checked-baggage loss."
+    },
+    {
+      "id": "Q15",
+      "category": "simple",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "Motor Section I sets one Rs. 500 aggregate cap per accident for reasonable protection, removal to the nearest repairers and redelivery after covered disablement."
+    },
+    {
+      "id": "Q16",
+      "category": "conditional",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 12
+        }
+      ],
+      "finding": "The endorsement covers scheduled property at the described premises after forcible violent entry or theft by a concealed nonemployee. Its first exclusion covers family, business staff, domestic servants and anyone lawfully on the premises."
+    },
+    {
+      "id": "Q17",
+      "category": "conditional",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 2
+        }
+      ],
+      "finding": "The international benefit covers medically necessary, reasonable hospital, operation, professional and prescribed pharmaceutical expenses for illness or injury abroad. The schedule controls the annual limit and deductible on each claim."
+    },
+    {
+      "id": "Q18",
+      "category": "conditional",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        }
+      ],
+      "finding": "The motor conditions require immediate written accident/loss notice, information and assistance, prompt forwarding of legal papers and immediate police notice of theft or a criminal act. They also address impending prosecution or inquiry. This page supplies duties rather than a complete list of forms."
+    },
+    {
+      "id": "Q19",
+      "category": "conditional",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "Tyres are covered only alongside damage to the car, with liability for replacement limited to 50%."
+    },
+    {
+      "id": "Q20",
+      "category": "conditional",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "The insured may authorize covered repairs estimated at no more than Rs. 500, must immediately supply a detailed estimate, and must assist the insurer in establishing necessity and reasonable charges."
+    },
+    {
+      "id": "Q21",
+      "category": "conditional",
+      "status": "scope_or_qualification",
+      "cited_pages": [
+        {
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 14
+        }
+      ],
+      "finding": "The trigger is listed-peril damage to the building that lets the rain enter. An intact roof alone does not establish whether another part of the building was damaged. The reference correctly describes the condition; a categorical yes or no would assume an unstated fact."
+    },
+    {
+      "id": "Q22",
+      "category": "conditional",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "For an agreed instalment arrangement, a subsequent instalment must reach the insurer by the scheduled due date. Otherwise the coverage is suspended."
+    },
+    {
+      "id": "Q23",
+      "category": "conditional",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        }
+      ],
+      "finding": "The secondary insurer denies a claim when the carrier denies it because it was never filed or was filed too late."
+    },
+    {
+      "id": "Q24",
+      "category": "conditional",
+      "status": "scope_or_qualification",
+      "cited_pages": [
+        {
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "Age 59 falls within the maximum age of 60. Page 1 also requires the parent to be travelling abroad and the company to receive written destination and flight details a week before travel. The reference covers the flight risks and sum, but omits the foreign-travel condition."
+    },
+    {
+      "id": "Q25",
+      "category": "conditional",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 12
+        }
+      ],
+      "finding": "Unoccupancy exceeding 30 consecutive days requires the insurer's prior written consent and payment of any extra premium it requires."
+    },
+    {
+      "id": "Q26",
+      "category": "cross",
+      "status": "citation_supplement",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "The cited domestic and international geographical fields support the two boundaries. The explicit condition that the event be within the geographical limits appears on international page 2; add that page to support every part of the reference.",
+      "supplementary_pages": [
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "Q27",
+      "category": "cross",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "Domestic page 1 caps an individual trip at seven days. International page 1 states the purchased programme permits up to 62 or 92 consecutive days abroad, and page 2 explicitly applies those figures to any one trip."
+    },
+    {
+      "id": "Q28",
+      "category": "cross",
+      "status": "scope_or_qualification",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 3
+        },
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "Both page labels give maximum insured ages, 65 and 85 respectively. Neither of the two cited labels specifies a separate entry-age rule. The numbers are supported when the question means maximum insured age."
+    },
+    {
+      "id": "Q29",
+      "category": "cross",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 5
+        },
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 6
+        },
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 2
+        }
+      ],
+      "finding": "Domestic pages 5 and 6 link emergency inpatient benefit to accidental injury and explicitly exclude sickness. International page 2 includes qualifying illness and injury outside the usual country of residence, subject to the schedule."
+    },
+    {
+      "id": "Q30",
+      "category": "cross",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        },
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        }
+      ],
+      "finding": "Domestic checked-baggage cover is secondary to the common carrier. International cover supplements the carrier's liability up to the combined scheduled ceiling."
+    },
+    {
+      "id": "Q31",
+      "category": "cross",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 8
+        },
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 3
+        }
+      ],
+      "finding": "Both checked-baggage benefits explicitly exclude money and jewellery."
+    },
+    {
+      "id": "Q32",
+      "category": "cross",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 7
+        },
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        }
+      ],
+      "finding": "The domestic delay benefit uses two hours from the scheduled time. International page 4 distinguishes delays of at least eight hours from reimbursement on original invoices for delays of more than eight hours."
+    },
+    {
+      "id": "Q33",
+      "category": "cross",
+      "status": "citation_supplement",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 7
+        },
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        }
+      ],
+      "finding": "Domestic page 7 requires supporting receipts. International page 4 requires relevant original invoices and written carrier or agent confirmation of actual departure date, time and reason. For a fuller domestic claims checklist also consult pages 14 and 15 (general paperwork, original bills/invoices and expense proof).",
+      "supplementary_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 14
+        },
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "id": "Q34",
+      "category": "cross",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 14
+        }
+      ],
+      "finding": "Motor Section I lists flood. Home page 14 defines flood under the atmospheric endorsement, carves out flows from water-supply fixtures and applies the per-loss deductible."
+    },
+    {
+      "id": "Q35",
+      "category": "cross",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 12
+        }
+      ],
+      "finding": "Motor Section I excludes theft by the insured person's driver or a known person. Home page 12 excludes burglary involving domestic servants and other listed insiders."
+    },
+    {
+      "id": "Q36",
+      "category": "exclusions",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 4
+        },
+        {
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 12
+        }
+      ],
+      "finding": "Home page 4 excludes loss or expense linked directly or indirectly to terrorism. Page 12 excludes specified insider theft, requires named kinds of valuables to be scheduled, and limits prolonged unoccupancy unless consent and any extra premium are obtained."
+    },
+    {
+      "id": "Q37",
+      "category": "exclusions",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 3
+        }
+      ],
+      "finding": "The private-car limitations on use explicitly exclude organised racing and speed testing."
+    },
+    {
+      "id": "Q38",
+      "category": "exclusions",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 3
+        }
+      ],
+      "finding": "The aircraft-damage endorsement excludes damage from aircraft for which the insured granted landing permission."
+    },
+    {
+      "id": "Q39",
+      "category": "exclusions",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 6
+        }
+      ],
+      "finding": "The domestic accidental-medical exclusions expressly include any outpatient treatment."
+    },
+    {
+      "id": "Q40",
+      "category": "exclusions",
+      "status": "supported",
+      "cited_pages": [
+        {
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "finding": "The motor own-damage exclusions explicitly list wear and tear, depreciation and mechanical or electrical breakdown."
+    },
+    {
+      "id": "Q41",
+      "category": "unanswerable",
+      "status": "unanswerable_control",
+      "cited_pages": [],
+      "finding": "No spacecraft-damage benefit or spacecraft-specific exclusion was found in the supplied travel texts. Unrelated baggage or accident clauses cannot establish either outcome."
+    },
+    {
+      "id": "Q42",
+      "category": "unanswerable",
+      "status": "unanswerable_control",
+      "cited_pages": [],
+      "finding": "The five files contain general policy wording. An individual's prior premium quotation requires their own quotation or transaction record."
+    },
+    {
+      "id": "Q43",
+      "category": "unanswerable",
+      "status": "unanswerable_control",
+      "cited_pages": [],
+      "finding": "No personal accident report or assigned claim identifier is supplied. Notification duties cannot establish a specific claim number."
+    },
+    {
+      "id": "Q44",
+      "category": "unanswerable",
+      "status": "unanswerable_control",
+      "cited_pages": [],
+      "finding": "The car wording refers to an individual value in a schedule. This snapshot contains no completed insured-specific schedule supplying the requested amount."
+    },
+    {
+      "id": "Q45",
+      "category": "unanswerable",
+      "status": "unanswerable_control",
+      "cited_pages": [],
+      "finding": "The home policy gives general payment conditions. A personal renewal date requires the individual contract or payment record."
+    },
+    {
+      "id": "Q46",
+      "category": "irrelevant",
+      "status": "irrelevant_control",
+      "cited_pages": [],
+      "finding": "The insurance documents contain no live cryptocurrency market data."
+    },
+    {
+      "id": "Q47",
+      "category": "irrelevant",
+      "status": "irrelevant_control",
+      "cited_pages": [],
+      "finding": "A football result has no bearing on the policy corpus, and no match details or results feed is supplied."
+    },
+    {
+      "id": "Q48",
+      "category": "irrelevant",
+      "status": "irrelevant_control",
+      "cited_pages": [],
+      "finding": "The requested cooking instructions fall outside the indexed insurance material."
+    },
+    {
+      "id": "Q49",
+      "category": "irrelevant",
+      "status": "irrelevant_control",
+      "cited_pages": [],
+      "finding": "The arithmetic exercise is unrelated to the insurance wording. Answering it from general knowledge would violate the source-only requirement."
+    },
+    {
+      "id": "Q50",
+      "category": "irrelevant",
+      "status": "irrelevant_control",
+      "cited_pages": [],
+      "finding": "Wi-Fi credential administration is unrelated to the insurance policy snapshot."
+    }
+  ]
+}

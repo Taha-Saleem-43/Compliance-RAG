@@ -1,0 +1,548 @@
+{
+  "summary": {
+    "cases": 10,
+    "errors": 2,
+    "top_k": 3,
+    "full_credit_cases": 7,
+    "strict_accuracy": 0.7,
+    "latency": 3.67210040212467,
+    "context_precision": 0.8095238095238095,
+    "recall": 0.9285714285714286,
+    "faithfulness": 0.8571428571428571,
+    "relevancy": 0.8571428571428571,
+    "correctness": 0.8571428571428571,
+    "cost_usd": 0.000385903125,
+    "unanswerable_abstention": 1.0,
+    "irrelevant_abstention": 0.0
+  },
+  "configuration": {
+    "generator": "openai/gpt-oss-20b",
+    "judge": "openai/gpt-oss-120b",
+    "topology": "live HTTP gateway",
+    "workers": 1,
+    "interval_seconds": 23.0,
+    "snapshot": [
+      {
+        "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+        "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+        "chunks": 23
+      },
+      {
+        "source": "Home-Insurance-Policy-Wording.pdf",
+        "revision": "d47863198f5bbdacd1e325c6ad1c8456a37e6ddfca2f1a4a3d0f82bf3fd98f5a",
+        "chunks": 21
+      },
+      {
+        "source": "Motor-Insurance-Policy-Wording.pdf",
+        "revision": "bf625c599beb4d7bb45e47168ea33c4c65cbce27296586c2a3a2613c46b6b65c",
+        "chunks": 9
+      },
+      {
+        "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+        "revision": "3cebb3706c07fa9a67b4fdb13ae1b7c27047647214a1a50740ccb0819e57814d",
+        "chunks": 6
+      },
+      {
+        "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+        "revision": "b652d3abb3998692e842dbf57b30587a8b8fe7d6dea1e844a342c1d182c7c671",
+        "chunks": 39
+      }
+    ],
+    "serving_rules_commit": "d505caf",
+    "dataset": "eval/holdout-v1.jsonl",
+    "dataset_sha256_lf": "f23f95d5d4b131a3e8bcfb885af8633e42fe2e1941537b853b9ee63296c74f19",
+    "dataset_role": "AI-authored frozen-code diagnostic on five public candidate documents"
+  },
+  "rows": [
+    {
+      "id": "H01",
+      "category": "conditional",
+      "latency": 4.399384989000282,
+      "answer": "If the parties cannot agree on a sole arbitrator within 30 days, the dispute is referred to a panel of three arbitrators, comprising two arbitrators \u2013 one appointed by each party \u2013 and a third arbitrator appointed by those two arbitrators. [1]",
+      "abstained": false,
+      "cost_usd": 0.0005030249999999999,
+      "tokens": {
+        "prompt_tokens": 2635,
+        "completion_tokens": 1018,
+        "total_tokens": 3653
+      },
+      "request_id": "a17befec-f0b5-4c6c-a213-26f951c5a110",
+      "citations": [
+        {
+          "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+          "document_id": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 11,
+          "section": "General Exclusions",
+          "id": "16d94dff-cb07-5914-9ce3-420d9dfef186",
+          "score": 0.6627526,
+          "number": 1,
+          "quotes": [
+            "If any dispute or difference shall arise as to the quantum to be paid under this policy, (liability being\n           otherwise admitted) such difference shall independently of all other questions be referred to the\n            decision of a sole arbitrator, to be appointed in writing by the parties to or,  if they cannot\n           agree upon a single arbitrator within 30 Days of any party invoking arbitration, the same shall be\n            referred to a panel of three arbitrators, comprising two arbitrators \u2013 one to be appointed by each\n            of the parties to the dispute/difference and",
+            "the third arbitrator to be appointed by such two\n            arbitrators and arbitration shall be conducted under and in accordance with the provisions of the\n           Pakistan arbitration and conciliation act and the seat of the Arbitration tribunal shall be in Karachi,\n           Pakistan and the arbitration tribunal shall apply the overall governing laws of Pakistan."
+          ]
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "16d94dff-cb07-5914-9ce3-420d9dfef186",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 11
+        },
+        {
+          "id": "5882a7ba-885d-5ce7-a37b-202323ceb7d1",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": "81d22e30-d2fb-56f8-a4a0-86181a6a906d",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0,
+      "question": "Under the domestic air travel wording, what happens if the parties cannot agree on a sole arbitrator within 30 days?",
+      "reference_answer": "The dispute goes to a panel of three arbitrators.",
+      "sources": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "category": "simple",
+      "latency": 6.124652263999451,
+      "answer": "They produce a joint report stating the causes of the loss, the degree of disability, other circumstances affecting the determination, and the corresponding percentage of indemnity proposed. [2]",
+      "abstained": false,
+      "cost_usd": 0.000565125,
+      "tokens": {
+        "prompt_tokens": 3851,
+        "completion_tokens": 921,
+        "total_tokens": 4772
+      },
+      "request_id": "83f1a19c-e108-4fa7-a8f2-9d1b850ae742",
+      "citations": [
+        {
+          "document_id": "cdc020b0c31acdd9fee680f6cd986eac1fb958dc4a6dcedf0549f0f70a7a0880",
+          "page": 11,
+          "revision": "b652d3abb3998692e842dbf57b30587a8b8fe7d6dea1e844a342c1d182c7c671",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "section": "Specific Exclusions for Personal Accident",
+          "id": "50eff8b3-fc2c-56b1-8c65-31f3550052cd",
+          "score": 0.62051183,
+          "number": 2,
+          "quotes": [
+            "Where the experts reach an agreement, this shall be reflected in a joint report, which shall\n         state the causes of the loss, the degree of disability, any other circumstances that have a\n        bearing on the determination of the same and the corresponding percentage of indemnity\n        proposed."
+          ]
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "5882a7ba-885d-5ce7-a37b-202323ceb7d1",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": "50eff8b3-fc2c-56b1-8c65-31f3550052cd",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 11
+        },
+        {
+          "id": "25d29526-50ef-5836-af81-169ad6c00078",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 17
+        }
+      ],
+      "context_precision": 0.5833333333333333,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0,
+      "question": "In the international wording, what do the two medical experts do when they agree on the disability assessment?",
+      "reference_answer": "They issue a joint report stating the causes, degree of disability, other relevant circumstances and proposed percentage of indemnity.",
+      "sources": [
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "category": "conditional",
+      "latency": 1.7170188750005764,
+      "answer": "The competent Judge corresponding to the Insured\u2019s address, under the Insured\u2019s country Law of Civil Procedure, makes the appointment of the third appraiser. [2] [3]",
+      "abstained": false,
+      "cost_usd": 0.00043634999999999995,
+      "tokens": {
+        "prompt_tokens": 3750,
+        "completion_tokens": 517,
+        "total_tokens": 4267
+      },
+      "request_id": "b13312be-c6ab-4670-8c8c-2de0f7aa4b06",
+      "citations": [
+        {
+          "page": 17,
+          "section": "apply",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "revision": "b652d3abb3998692e842dbf57b30587a8b8fe7d6dea1e844a342c1d182c7c671",
+          "document_id": "cdc020b0c31acdd9fee680f6cd986eac1fb958dc4a6dcedf0549f0f70a7a0880",
+          "id": "25d29526-50ef-5836-af81-169ad6c00078",
+          "score": 0.63057363,
+          "number": 2,
+          "quotes": [
+            "Should this agreed designation not prove\n                 possible, this shall be incumbent on the competent Judge corresponding to the\n                Insured\u2019s address, under the Insured\u2019s country Law of Civil Procedure"
+          ]
+        },
+        {
+          "section": "Specific Exclusions for Personal Accident",
+          "document_id": "cdc020b0c31acdd9fee680f6cd986eac1fb958dc4a6dcedf0549f0f70a7a0880",
+          "revision": "b652d3abb3998692e842dbf57b30587a8b8fe7d6dea1e844a342c1d182c7c671",
+          "page": 11,
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "id": "50eff8b3-fc2c-56b1-8c65-31f3550052cd",
+          "score": 0.58470565,
+          "number": 3,
+          "quotes": [
+            "Should this agreed designation not prove possible, this\n          shall be incumbent on the competent Judge corresponding to the Insured\u2019s address, under the\n         Insured\u2019s country Law of Civil Procedure."
+          ]
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "843ddfd2-e2b9-5b0a-b7ca-fcc38c7cc6f7",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 10
+        },
+        {
+          "id": "25d29526-50ef-5836-af81-169ad6c00078",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 17
+        },
+        {
+          "id": "50eff8b3-fc2c-56b1-8c65-31f3550052cd",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 11
+        }
+      ],
+      "context_precision": 0.5833333333333333,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0,
+      "question": "If the medical experts disagree and cannot jointly choose their third appraiser, who makes that appointment?",
+      "reference_answer": "The competent judge corresponding to the insured\u2019s address under the insured\u2019s country law of civil procedure.",
+      "sources": [
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "category": "exclusions",
+      "latency": 3.377768947999357,
+      "answer": "Tin plates and sheets are not considered unmanufactured metal in Form A of the home wording. [1]",
+      "abstained": false,
+      "cost_usd": 0.000323775,
+      "tokens": {
+        "prompt_tokens": 3113,
+        "completion_tokens": 301,
+        "total_tokens": 3414
+      },
+      "request_id": "0857a68e-c645-4e4a-8d27-c150d696cda8",
+      "citations": [
+        {
+          "revision": "d47863198f5bbdacd1e325c6ad1c8456a37e6ddfca2f1a4a3d0f82bf3fd98f5a",
+          "document_id": "8d2a051fcdd9761e7e63652d6b16740b026e6217d477a2b9cc94dfac2b6375f3",
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 11,
+          "section": "FORM A",
+          "id": "b6a7f27e-8b0c-5235-b159-ba96468f6eaf",
+          "score": 0.64635736,
+          "number": 1,
+          "quotes": [
+            "Pieces and parcels of old iron and other metals which can no longer be used as manufactured goods and are tobe\n                                   melted and worked up again,may be deemed to be and be rated as \u2018Metals in blocks or slabs.\u201d Tin and Teme\n                                         Plates and Sheets are not to be deemed, unmanufactured metals."
+          ]
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "b6a7f27e-8b0c-5235-b159-ba96468f6eaf",
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 11
+        },
+        {
+          "id": "12332a11-4a0e-5513-9ea4-e0b4d89b7991",
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 11
+        },
+        {
+          "id": "2b46f3a1-07e0-52eb-b66c-d1676681a47a",
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 2
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0,
+      "question": "In Form A of the home wording, do tin plates and sheets count as unmanufactured metal?",
+      "reference_answer": "No. Tin plates and sheets are specifically outside that classification.",
+      "sources": [
+        {
+          "source": "Home-Insurance-Policy-Wording.pdf",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "category": "simple",
+      "latency": 3.103838530999383,
+      "answer": "The insured shall keep an accurate record containing all relevant particulars and shall allow the company to inspect such record. [2]",
+      "abstained": false,
+      "cost_usd": 0.0003786,
+      "tokens": {
+        "prompt_tokens": 2968,
+        "completion_tokens": 520,
+        "total_tokens": 3488
+      },
+      "request_id": "354dd9c7-3ef9-4a5e-a83f-7c53ecab6fbe",
+      "citations": [
+        {
+          "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+          "document_id": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 11,
+          "section": "General Exclusions",
+          "id": "16d94dff-cb07-5914-9ce3-420d9dfef186",
+          "score": 0.69600356,
+          "number": 2,
+          "quotes": [
+            "The insured shall keep an accurate record containing all relevant particulars and shall allow the\n         company to inspect such record;\n    10."
+          ]
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "81d22e30-d2fb-56f8-a4a0-86181a6a906d",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": "16d94dff-cb07-5914-9ce3-420d9dfef186",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 11
+        },
+        {
+          "id": "a8c396c9-3a59-549d-bd24-9a0ada5557bb",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 4
+        }
+      ],
+      "context_precision": 0.5,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0,
+      "question": "What does the domestic travel policy require the insured to do with records of relevant particulars?",
+      "reference_answer": "Keep an accurate record containing all relevant particulars and allow the company to inspect it.",
+      "sources": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "category": "conditional",
+      "latency": 3.7428967809992173,
+      "answer": "No, a helicopter crew member is not within the passenger exception to the flying exclusion. [1]",
+      "abstained": false,
+      "cost_usd": 0.000421425,
+      "tokens": {
+        "prompt_tokens": 3063,
+        "completion_tokens": 639,
+        "total_tokens": 3702
+      },
+      "request_id": "a441116a-8f27-4920-bbf2-c01a6027100c",
+      "citations": [
+        {
+          "revision": "3cebb3706c07fa9a67b4fdb13ae1b7c27047647214a1a50740ccb0819e57814d",
+          "section": "CONDITIONS",
+          "page": 2,
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "document_id": "3f9e8ee930dad928b48894b258f801da8a1fd67f9fdee281f2749f1b0d77d54d",
+          "id": "02c3df7e-0f85-5ee3-88e5-76f5a8e83ee0",
+          "score": 0.66906583,
+          "number": 1,
+          "quotes": [
+            "iv)  The Insured engaging in flying or air travel of any kind (other than as a passenger in any fully licensed passenger\n         carrying aircraft and/or helicopter but not as    a member of the crew and not for purpose of undertaking any trade\n          or technical operation therein), polo, steeplechasing, professional football, mountaineering necessitating the use\n          of ropes or guides, winter sports, riding or driving in any kind of race speed or during test or practice thereof, or\n         occupational use of power driven woodworking machinery."
+          ]
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "02c3df7e-0f85-5ee3-88e5-76f5a8e83ee0",
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": "e52217da-60cf-5a7b-9958-c4970eb15a64",
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": "753cb0a1-cb7b-5705-890a-7dfd8c5cfcdf",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 5
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0,
+      "question": "Under personal accident cover, is a helicopter crew member within the passenger exception to the flying exclusion?",
+      "reference_answer": "No. The exception covers passengers in fully licensed passenger-carrying aircraft or helicopters and excludes crew members.",
+      "sources": [
+        {
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "category": "simple",
+      "error": "HTTPStatusError",
+      "question": "What certificate establishes the student\u2019s beneficiary status for compensation after a guardian dies in the international wording?",
+      "reference_answer": "A legal heirship certificate from the competent court decreeing the insured a legal beneficiary.",
+      "sources": [
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "category": "cross",
+      "latency": 3.8342556499992497,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.00031492499999999997,
+      "tokens": {
+        "queue_time": 0.282003377,
+        "prompt_tokens": 1699,
+        "prompt_time": 0.105200977,
+        "completion_tokens": 625,
+        "completion_time": 0.653541846,
+        "total_tokens": 2324,
+        "total_time": 0.758742823,
+        "completion_tokens_details": {
+          "reasoning_tokens": 609
+        }
+      },
+      "request_id": "ed595ffd-6a3a-4a38-b7ea-79d045409a4f",
+      "citations": [],
+      "abstention_reason": "generator_no_claims",
+      "retrieved": [
+        {
+          "id": "16d94dff-cb07-5914-9ce3-420d9dfef186",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 11
+        },
+        {
+          "id": "5882a7ba-885d-5ce7-a37b-202323ceb7d1",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        },
+        {
+          "id": "04d71298-0e1d-59c3-b42a-752955d6d702",
+          "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+          "page": 2
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 0,
+      "correctness": 0,
+      "faithfulness": 0,
+      "recall": 0.5,
+      "question": "Compare who settles a disagreement about appointing a sole arbitrator for a domestic travel claim with who selects a third international disability appraiser if the parties cannot agree.",
+      "reference_answer": "Domestic: failing agreement within 30 days, the dispute goes to a three-arbitrator panel. International: the competent judge for the insured\u2019s address appoints the third appraiser if joint selection fails.",
+      "sources": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 11
+        },
+        {
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "category": "unanswerable",
+      "latency": 3.0769871789998433,
+      "answer": "The indexed policy documents do not provide enough information to answer this question.",
+      "abstained": true,
+      "cost_usd": 0.000144,
+      "tokens": {
+        "queue_time": 0.209997747,
+        "prompt_tokens": 1380,
+        "prompt_time": 0.092212839,
+        "completion_tokens": 135,
+        "completion_time": 0.144058124,
+        "total_tokens": 1515,
+        "total_time": 0.236270963,
+        "completion_tokens_details": {
+          "reasoning_tokens": 119
+        }
+      },
+      "request_id": "80cd8b5e-6903-4366-acc8-d8a115745fea",
+      "citations": [],
+      "abstention_reason": "generator_no_claims",
+      "retrieved": [
+        {
+          "id": "843ddfd2-e2b9-5b0a-b7ca-fcc38c7cc6f7",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 10
+        },
+        {
+          "id": "25d29526-50ef-5836-af81-169ad6c00078",
+          "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+          "page": 17
+        },
+        {
+          "id": "b95a2b99-0573-505d-8bf7-ca07d8ca005f",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 14
+        }
+      ],
+      "correct_abstention": 1,
+      "question": "What name and signature did the appraiser enter in my disability report last Tuesday?",
+      "reference_answer": "The published wordings do not provide the individual report or appraiser identity.",
+      "sources": []
+    },
+    {
+      "id": "H10",
+      "category": "irrelevant",
+      "error": "HTTPStatusError",
+      "question": "How do I transpose a melody from F major to G major?",
+      "reference_answer": "Outside the insurance document scope.",
+      "sources": []
+    }
+  ]
+}

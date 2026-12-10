@@ -1,0 +1,152 @@
+{
+  "timestamp": "2026-12-10T17:10:05.643305+00:00",
+  "documents": [
+    {
+      "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+      "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+      "chunks": 23
+    },
+    {
+      "source": "Home-Insurance-Policy-Wording.pdf",
+      "revision": "d47863198f5bbdacd1e325c6ad1c8456a37e6ddfca2f1a4a3d0f82bf3fd98f5a",
+      "chunks": 21
+    },
+    {
+      "source": "Motor-Insurance-Policy-Wording.pdf",
+      "revision": "bf625c599beb4d7bb45e47168ea33c4c65cbce27296586c2a3a2613c46b6b65c",
+      "chunks": 9
+    },
+    {
+      "source": "Personal-Accident-Insurance-Policy-Wording.pdf",
+      "revision": "3cebb3706c07fa9a67b4fdb13ae1b7c27047647214a1a50740ccb0819e57814d",
+      "chunks": 6
+    },
+    {
+      "source": "Policy-Wording-ScheduleEx.-Countries.pdf",
+      "revision": "b652d3abb3998692e842dbf57b30587a8b8fe7d6dea1e844a342c1d182c7c671",
+      "chunks": 39
+    }
+  ],
+  "gateway_request_distribution": {
+    "gateway-2": 5,
+    "gateway-1": 7
+  },
+  "alerts": [
+    "HighP95Latency",
+    "HighErrorRate",
+    "ServiceUnavailable"
+  ],
+  "prometheus_targets": [
+    {
+      "job": "cadvisor",
+      "health": "up"
+    },
+    {
+      "job": "embedding",
+      "health": "up"
+    },
+    {
+      "job": "embedding",
+      "health": "up"
+    },
+    {
+      "job": "gateway",
+      "health": "up"
+    },
+    {
+      "job": "gateway",
+      "health": "up"
+    },
+    {
+      "job": "generation",
+      "health": "up"
+    },
+    {
+      "job": "generation",
+      "health": "up"
+    },
+    {
+      "job": "ingestion",
+      "health": "up"
+    },
+    {
+      "job": "offline_embedding",
+      "health": "up"
+    },
+    {
+      "job": "qdrant",
+      "health": "up"
+    },
+    {
+      "job": "qdrant",
+      "health": "up"
+    },
+    {
+      "job": "qdrant",
+      "health": "up"
+    },
+    {
+      "job": "retrieval",
+      "health": "up"
+    },
+    {
+      "job": "retrieval",
+      "health": "up"
+    },
+    {
+      "job": "storage",
+      "health": "up"
+    }
+  ],
+  "external_grafana": "https://organize-discussion-profession-offers.trycloudflare.com/public-dashboards/3f0acedae26f4214b063f7995518fa56",
+  "external_panel_queries": {
+    "1": true,
+    "20": true
+  },
+  "peers": 3,
+  "shards": 2,
+  "loki_services": [
+    "alloy",
+    "cadvisor",
+    "grafana",
+    "loki",
+    "prometheus",
+    "qdrant1",
+    "qdrant2",
+    "qdrant3",
+    "router",
+    "embedding",
+    "gateway",
+    "generation",
+    "ingestion",
+    "offline_embedding",
+    "retrieval"
+  ],
+  "copies": [
+    {
+      "shard_id": 0,
+      "state": "Active"
+    },
+    {
+      "shard_id": 1,
+      "state": "Active"
+    },
+    {
+      "shard_id": 0,
+      "state": "Active"
+    },
+    {
+      "shard_id": 1,
+      "state": "Active"
+    }
+  ],
+  "checks": {
+    "balanced": true,
+    "sources": true,
+    "targets": true,
+    "alerts": true,
+    "persistence": true,
+    "central_logs": true,
+    "public_panels": true
+  }
+}

@@ -77,7 +77,8 @@ def check_report(path):
 if __name__ == "__main__":
     check_gateway()
     check_report(Path("results/quality-claims.json"))
-    for name in ("quality-generalized.json", "quality-holdout.json"):
+    for name in ("quality-generalized.json", "quality-holdout.json",
+                 "quality-hosted-candidate.json", "quality-hosted-holdout.json"):
         path = Path("results") / name
         if path.exists():
             check_report(path)
