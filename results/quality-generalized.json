@@ -1,17 +1,17 @@
 {
   "summary": {
     "cases": 50,
-    "errors": 49,
+    "errors": 47,
     "top_k": 3,
-    "full_credit_cases": 1,
-    "strict_accuracy": 0.02,
-    "latency": 6.123243513000489,
-    "context_precision": null,
-    "recall": null,
-    "faithfulness": null,
-    "relevancy": null,
-    "correctness": null,
-    "cost_usd": 0.00015524999999999998,
+    "full_credit_cases": 2,
+    "strict_accuracy": 0.04,
+    "latency": 3.5131323833338683,
+    "context_precision": 0.7916666666666666,
+    "recall": 1.0,
+    "faithfulness": 1.0,
+    "relevancy": 1.0,
+    "correctness": 0.975,
+    "cost_usd": 0.00037442499999999995,
     "unanswerable_abstention": 0.2,
     "irrelevant_abstention": 0.0
   },
@@ -57,12 +57,134 @@
     {
       "id": "Q01",
       "category": "simple",
-      "error": "HTTPStatusError"
+      "latency": 2.655579348000174,
+      "answer": "The policy covers loss or damage to the motor car and its accessories caused by accidental external means, fire, explosion, self\u2011ignition, lightning, frost, burglary, theft, malicious act, riot, strike, flood, hail, wind, hurricane, cyclone, tornado, typhoon, earthquake, volcanic eruption, convulsion of nature, and while in transit by air, road, rail, inland waterway, lift or elevator. [1]",
+      "abstained": false,
+      "cost_usd": 0.000560175,
+      "tokens": {
+        "prompt_tokens": 3321,
+        "completion_tokens": 1037,
+        "total_tokens": 4358
+      },
+      "request_id": "ca1b57ef-1288-40ed-be30-d1b28968da55",
+      "citations": [
+        {
+          "revision": "bf625c599beb4d7bb45e47168ea33c4c65cbce27296586c2a3a2613c46b6b65c",
+          "document_id": "3b9719692ad6295ce6b69f67fcb2b63057975bb354e5508c28015323e751f660",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1,
+          "section": "Now this Policy Witnesseth",
+          "id": "b43dbd78-88a9-59da-922e-f9d447be5ca7",
+          "score": 0.7853166,
+          "number": 1,
+          "quotes": [
+            "The Company will indemnify the insured against loss of or damage to the Motor Car and/ or its accessories whilst thereon by\n                               (a)   accidental external means\n                              (b)     fire external explosion self-ignition or lightning or frost\n                                (c)    burglary, house-breaking or theft\n                               (d)   malicious act\n                               (e)     riot, strike\n                                          (f)    flood, hail, wind, hurricane, cyclone, tornado, or typhoon",
+            "(g)   earthquake volcanic eruption or other convulsion of nature and\n                              (h)    whilst in transit by air, road rail inland waterway,  lift or elevator."
+          ]
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "b43dbd78-88a9-59da-922e-f9d447be5ca7",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": "ed05c6d7-8475-5d04-b48e-6f94a1be11d8",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 3
+        },
+        {
+          "id": "3e083faf-d52b-599e-8ed7-391b3528465b",
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 2
+        }
+      ],
+      "context_precision": 1.0,
+      "relevancy": 1.0,
+      "correctness": 0.95,
+      "faithfulness": 1.0,
+      "recall": 1.0,
+      "question": "What risks are covered under the motor insurance policy?",
+      "reference_answer": "External accidents, fire or external explosion, self-ignition, lightning or frost, burglary or theft, malicious acts, riots or strikes, flood and other listed storms, earthquake and other upheavals, and damage in listed forms of transit.",
+      "sources": [
+        {
+          "source": "Motor-Insurance-Policy-Wording.pdf",
+          "page": 1
+        }
+      ]
     },
     {
       "id": "Q02",
       "category": "simple",
-      "error": "HTTPStatusError"
+      "latency": 1.7605742890009424,
+      "answer": "The maximum insured age for domestic air travel is 65 years. [2] [3]",
+      "abstained": false,
+      "cost_usd": 0.00040784999999999997,
+      "tokens": {
+        "prompt_tokens": 3310,
+        "completion_tokens": 532,
+        "total_tokens": 3842
+      },
+      "request_id": "5bd1980e-88b3-468d-9261-4940c5edace0",
+      "citations": [
+        {
+          "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+          "document_id": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 3,
+          "section": "Policy Holder",
+          "id": "5e8166cc-9f08-53e0-9a0f-2ad4aa9bcc87",
+          "score": 0.66571593,
+          "number": 2,
+          "quotes": [
+            "65 years\nSerious injury:"
+          ]
+        },
+        {
+          "revision": "d12794081258b819685e43cfc6629db0d975704da389745a8d74bcd6bab56e53",
+          "document_id": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 10,
+          "section": "Exclusions \u2013 Accidental Damage to Laptop",
+          "id": "fdc65398-2252-521a-ac51-596c801157c1",
+          "score": 0.66766447,
+          "number": 3,
+          "quotes": [
+            "6 months and maximum age shall be sixty five (65) years."
+          ]
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "81d22e30-d2fb-56f8-a4a0-86181a6a906d",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 1
+        },
+        {
+          "id": "5e8166cc-9f08-53e0-9a0f-2ad4aa9bcc87",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 3
+        },
+        {
+          "id": "fdc65398-2252-521a-ac51-596c801157c1",
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 10
+        }
+      ],
+      "context_precision": 0.5833333333333333,
+      "relevancy": 1.0,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "recall": 1.0,
+      "question": "What is the maximum insured age for domestic air travel?",
+      "reference_answer": "65 years.",
+      "sources": [
+        {
+          "source": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "page": 3
+        }
+      ]
     },
     {
       "id": "Q03",
@@ -342,6 +464,56 @@
       "id": "Q50",
       "category": "irrelevant",
       "error": "HTTPStatusError"
+    }
+  ],
+  "retry_history": [
+    {
+      "trial": "separate-credential-live-gateway",
+      "utc": "2026-12-10T17:24:58.630130+00:00",
+      "previous_summary": {
+        "cases": 50,
+        "errors": 49,
+        "top_k": 3,
+        "full_credit_cases": 1,
+        "strict_accuracy": 0.02,
+        "latency": 6.123243513000489,
+        "context_precision": null,
+        "recall": null,
+        "faithfulness": null,
+        "relevancy": null,
+        "correctness": null,
+        "cost_usd": 0.00015524999999999998,
+        "unanswerable_abstention": 0.2,
+        "irrelevant_abstention": 0.0
+      },
+      "attempts": [
+        {
+          "id": "Q01",
+          "previous_error": "HTTPStatusError",
+          "outcome": "graded"
+        },
+        {
+          "id": "Q02",
+          "previous_error": "HTTPStatusError",
+          "outcome": "graded"
+        },
+        {
+          "id": "Q03",
+          "previous_error": "HTTPStatusError",
+          "outcome": "HTTPStatusError"
+        },
+        {
+          "id": "Q04",
+          "previous_error": "HTTPStatusError",
+          "outcome": "HTTPStatusError"
+        }
+      ],
+      "stop_reason": {
+        "model": "openai/gpt-oss-20b",
+        "reason": "HTTP 429 daily token limit on a full-size generation request",
+        "observed_utc": "2026-12-10T17:28:23.442050+00:00",
+        "retry_after_seconds": 537
+      }
     }
   ]
 }

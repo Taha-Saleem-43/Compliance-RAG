@@ -33,6 +33,8 @@ The recorded gateway configuration used 512-token chunks, 10% overlap, top-k 3, 
 
 The same gateway attempted all 50 public development cases at top-k 3 on its first pass. One unanswerable case correctly abstained. The other 49 requests returned service errors. The operational full-credit count was 1/50 (2%). All 40 answerable questions lacked grades, so the first pass yielded no mean correctness, faithfulness, relevancy, context precision or context recall. Logs recorded HTTP 429 at generation, and the separate parameter experiment captured a daily token limit. [Gateway results and retry history](results/quality-generalized.json) · [Provider limit observation](results/generalized-parameter-study.json)
 
+A one-time retry on the same models and published revisions graded Q01 at 0.95 correctness and Q02 at 1.0. The next two calls returned service errors. An isolated replay of Q03 confirmed a daily token-limit HTTP 429 at generation. Together with the existing negative-control result, three of 50 requests now have grades, two earned full credit and 47 have service errors. Mean correctness was 97.5% and mean faithfulness 100% across only two answerable questions. Those two means cannot establish performance on the full set. The full-run strict count was 2/50 (4%). [Attempt history and updated development results](results/quality-generalized.json)
+
 ### Reading the metrics
 
 | Metric | Computation |
