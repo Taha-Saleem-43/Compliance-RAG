@@ -37,7 +37,7 @@ def chunks(text, size, overlap, tokenizer):
     headings = []
     for match in re.finditer(r"[^\r\n]+", text):
         label = match.group().strip(" \t:;|")
-        if not 4 <= len(label) <= 90 or label.casefold() in {"head office","what it covers?","what it does not cover?"}:
+        if not 4 <= len(label) <= 90:
             continue
         if re.match(r"(?i)^section\s+[\divxl]+\b",label) or label.isupper() or match.group().rstrip().endswith(":"):
             headings.append((match.start(),label))
