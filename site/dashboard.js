@@ -1,6 +1,15 @@
 'use strict';
 
 const byId = id => document.getElementById(id);
+if (location.hostname.endsWith('.github.io')) {
+  const owner = location.hostname.split('.')[0];
+  const project = location.pathname.split('/').filter(Boolean)[0];
+  if (project) {
+    const link = byId('repository');
+    link.href = 'https://github.com/' + encodeURIComponent(owner) + '/' + encodeURIComponent(project);
+    link.hidden = false;
+  }
+}
 const element = (tag, text, cls) => {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -17,8 +26,10 @@ async function request(path, format = 'json') {
 
 const runs = [
   {id:'quality-generalized', name:'Generalized gateway', note:'Development evaluation on the public candidate corpus.'},
-  {id:'quality-holdout', name:'Independent diagnostic', ownQuestions:true, note:'Separate diagnostic question set. Check the downloadable run for dataset scope and provenance.'},
-  {id:'quality-claims', name:'Historical · Claim and territory tuning', note:'Historical development run. The candidate questions informed the implementation.'},
+  {id:'quality-holdout', name:'Frozen-code diagnostic', ownQuestions:true, note:'AI authored these diagnostic questions separately on the same corpus. The questions were withheld from implementation. Human review and teacher sign-off are pending.'},
+  {id:'quality-hosted-holdout', name:'Hosted diagnostic (open models)', ownQuestions:true, note:'Separate CPU-hosted generator and judge on the same frozen diagnostic questions.'},
+  {id:'quality-hosted-candidate', name:'Hosted candidate (open models)', note:'Open-model evaluation on public candidate questions.'},
+  {id:'quality-claims', name:'Historical · Claim and territory tuning', note:'Historical development tuning on the public candidate questions produced the recorded 66% strict accuracy. Those questions informed the implementation.'},
   {id:'quality-revised', name:'Historical · Comparison ranking', note:'Historical development run with revised comparison retrieval.'},
   {id:'quality-paced', name:'Historical · Initial paced gateway', note:'Historical gateway baseline on candidate questions.'},
   {id:'quality-local', name:'Historical · Local retrieval baseline', note:'Historical in-process evaluation with a different retrieval configuration.'}
@@ -43,6 +54,7 @@ const outcomeFor = row => {
   return 'incorrect';
 };
 let current, activeRun, reference = new Map();
+const publicDocuments = new Set();
 const results = new Map();
 function caption(text, value) {
   const wrap = element('div'); wrap.append(element('dt',text),element('dd',value)); return wrap;
@@ -59,7 +71,16 @@ function runView() {
   byId('title').textContent = views[view][0]; byId('subtitle').textContent = views[view][1];
   byId('run-control').hidden = !['overview','cases'].includes(view);
 }
-window.addEventListener('hashchange', () => {runView();window.scrollTo(0,0);});
+document.querySelector('.skip').addEventListener('click', event => {
+  event.preventDefault();
+  byId('main').focus();
+});
+window.addEventListener('hashchange', () => {
+  runView();
+  byId('title').tabIndex = -1;
+  byId('title').focus({preventScroll:true});
+  window.scrollTo(0,0);
+});
 runView();
 
 function drawOverview() {
@@ -127,7 +148,14 @@ function caseCard(row) {
     function passages(title,items) {
       if(!items?.length)return;
       const list=element('ul');items.forEach(c=>{
-        const li=element('li',(c.number?'['+c.number+'] ':'')+(c.source||'Unknown source')+(c.page!=null?' · p. '+c.page:'')+(c.section?' · '+c.section:''));
+        const li=element('li',c.number?'['+c.number+'] ':'');
+        const name=(c.source||'Unknown source')+(c.page!=null?' · p. '+c.page:'');
+        if(!activeRun.ownQuestions && publicDocuments.has(c.source)){
+          const link=element('a',name);
+          link.href='sources/'+encodeURIComponent(c.source);
+          li.append(link);
+        }else li.append(document.createTextNode(name));
+        if(c.section)li.append(document.createTextNode(' · '+c.section));
         if(Array.isArray(c.quotes))for(const q of c.quotes)li.append(element('blockquote',q));
         list.append(li);
       });body.append(element('h3',title),list);
@@ -154,12 +182,19 @@ async function init() {
   select.replaceChildren(...available.map(r=>new Option(r.name,r.id)));
   select.disabled=false;select.onchange=()=>activate(available.find(r=>r.id===select.value));byId('status').textContent='';activate(available[0]);
 }
-request('questions.jsonl','text').then(t=>{const records=t.trim().split(/\r?\n/).filter(Boolean).map(l=>JSON.parse(l));reference=new Map(records.map(q=>[q.id,q]));drawCases();}).catch(()=>{});
+request('questions.jsonl','text').then(t=>{
+  const records=t.trim().split(/\r?\n/).filter(Boolean).map(l=>JSON.parse(l));
+  reference=new Map(records.map(q=>[q.id,q]));
+  records.forEach(q=>(q.sources||[]).forEach(c=>publicDocuments.add(c.source)));
+  drawCases();
+}).catch(()=>{});
 ['category','outcome'].forEach(id=>byId(id).addEventListener('change',drawCases));byId('search').addEventListener('input',drawCases);
 init();
 
 function table(root,cols,rows) {
   const t=element('table'),thead=element('thead'),tbody=element('tbody'),h=element('tr');
+  const label=root.closest('article')?.querySelector('h2')?.textContent;
+  if(label)t.setAttribute('aria-label',label);
   cols.forEach(col=>{const th=element('th',col);th.scope='col';h.append(th);});thead.append(h);
   rows.forEach(values=>{const tr=element('tr');values.forEach(val=>tr.append(element('td',val)));tbody.append(tr);});
   t.append(thead,tbody);root.replaceChildren(t);
@@ -171,15 +206,20 @@ const measures=[
 const colors=['#245c47','#b68535','#597b98','#775b80'];
 byId('measure').append(...measures.map(([k,v])=>new Option(v,k)));
 let requestSequence=0;
+const loadFiles=new Map();
 async function benchmark(){
-  const seq=++requestSequence,base='results/'+byId('scope').value+'/',metric=byId('measure').value;
+  const seq=++requestSequence,scope=byId('scope').value,base='results/'+scope+'/',metric=byId('measure').value;
   const fmt=v=>metric==='error_rate'?percent(v):decimal(v);
   byId('csv-download').href=base+'summary.csv';
   try{
-    const raw=await request(base+'summary.csv','text');if(seq!==requestSequence)return;
+    const raw=loadFiles.get(scope) ?? await request(base+'summary.csv','text');
+    if(seq!==requestSequence)return;
+    loadFiles.set(scope,raw);
     const [header,...lines]=raw.trim().split(/\r?\n/).map(line=>line.split(','));
     const rows=lines.map(values=>Object.fromEntries(header.map((k,i)=>[k,values[i]])));
     const valid=rows.filter(r=>r[metric]?.trim() && Number.isFinite(Number(r[metric])));
+    byId('load-note').textContent=(scope==='load-simulated-max4'?'Hosted runner':'Historical development host')+
+      ' · Simulated generator with real embedding and retrieval. '+valid.length+' measured cells for this metric. Successful throughput excludes failed requests.';
     const users=[...new Set(valid.map(r=>Number(r.users)))].sort((a,b)=>a-b);
     const replicas=[...new Set(valid.map(r=>Number(r.replicas)))].sort((a,b)=>a-b);
     const color=n=>colors[replicas.indexOf(n)%colors.length];
@@ -197,6 +237,24 @@ async function benchmark(){
   }catch{if(seq===requestSequence){byId('bars').textContent='Benchmark data unavailable.';byId('load-table').replaceChildren();}}
 }
 byId('scope').onchange=benchmark;byId('measure').onchange=benchmark;benchmark();
+request('results/load-simulated-max4/summary.csv','text').then(raw=>{
+  const [header,...rows]=raw.trim().split(/\r?\n/);
+  if(!header.split(',').includes('replicas')||!header.split(',').includes('users')||!rows.length)return;
+  loadFiles.set('load-simulated-max4',raw);
+  byId('scope').append(new Option('Hosted • entire online path','load-simulated-max4'));
+}).catch(()=>{});
+request('results/generalized-parameter-study.json').then(d=>{
+  if(!Array.isArray(d.runs) || !d.runs.length)return;
+  const eligible=d.configuration?.questions?.length;
+  byId('general-study-note').textContent='Local exact cosine index, production reranker and external grading. The graded column shows completed cases'+(eligible?' out of '+eligible+' selected questions per configuration.':'.');
+  table(byId('general-study-table'),['Chunk tokens','Overlap','Top-k','Graded','Errors','Correctness','Faithfulness','Context recall','Mean latency (s)'],
+    d.runs.map(run=>{
+      const p=run.parameters||{},s=run.summary||{},rows=run.rows||[];
+      const errors=rows.filter(r=>'error' in r).length;
+      return [p.chunk_size,percent(p.overlap),p.top_k,(rows.length-errors)+(eligible?'/'+eligible:''),errors,percent(s.correctness),percent(s.faithfulness),percent(s.recall),decimal(s.latency)];
+    }));
+  byId('general-study').hidden=false;
+}).catch(()=>{});
 request('results/retrieval-study.json').then(rows=>table(byId('retrieval'),['Chunk tokens','Overlap','Top-k','Page recall','Page precision'],rows.map(r=>[r.chunk_size,percent(r.overlap),r.top_k,percent(r.mean_page_recall),percent(r.mean_chunk_page_precision)]))).catch(()=>byId('retrieval').textContent='Retrieval study unavailable.');
 request('live.json').then(d=>{
   if(new URL(d.dashboard).protocol!=='https:')return;

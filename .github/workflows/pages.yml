@@ -2,9 +2,9 @@ name: RAG checks and dashboard release
 
 on:
   push:
-    branches: [main, dev, feature, staging, 'feature/**']
+    branches: [main, dev, staging, 'feature/**']
   pull_request:
-    branches: [main, dev, feature, staging, 'feature/**']
+    branches: [main, dev, staging, 'feature/**']
   workflow_dispatch:
 
 permissions:
@@ -53,6 +53,9 @@ jobs:
         run: |
           cp -r results site/results
           cp eval/questions.jsonl site/questions.jsonl
+          cp README.md REPORT.md site/
+          mkdir -p site/sources
+          cp data/candidate/*.pdf site/sources/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

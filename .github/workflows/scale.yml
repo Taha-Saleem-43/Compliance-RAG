@@ -2,7 +2,7 @@ name: Hosted four-replica benchmark
 on:
   workflow_dispatch:
   push:
-    branches: [feature]
+    branches: ['feature/scalability']
     paths: ['.github/workflows/scale.yml', 'scripts/benchmark.py']
 permissions:
   contents: read

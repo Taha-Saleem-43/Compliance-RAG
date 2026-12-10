@@ -19,7 +19,7 @@
         <a href="#performance"><span class="nav-icon" aria-hidden="true">▥</span>Benchmarks</a>
         <a href="#operations"><span class="nav-icon" aria-hidden="true">⌁</span>Operations</a>
       </nav>
-      <div class="rail-bottom"><a href="https://github.com/Taha-Saleem-43/Compliance-RAG">Repository <span>↗</span></a><a href="https://github.com/Taha-Saleem-43/Compliance-RAG/blob/main/REPORT.md">Engineering report <span>↗</span></a></div>
+      <div class="rail-bottom"><a id="repository" hidden>Repository <span>↗</span></a><a href="REPORT.md">Engineering report <span>↗</span></a></div>
     </aside>
     <main id="main" tabindex="-1">
       <div class="top"><span>Policy Atlas <b>/</b> <strong id="crumb">Overview</strong></span><a id="grafana" hidden>Grafana ↗</a></div>
@@ -37,19 +37,20 @@
         <div class="panel"><div class="filters"><label>Search cases<input id="search" type="search" placeholder="ID, question, answer or source"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Outcome<select id="outcome"><option value="">All outcomes</option></select></label></div><div class="list-label"><h2>Question results</h2><span id="case-count" aria-live="polite"></span></div><div id="case-list"></div></div>
       </section>
       <section id="performance" class="view" hidden aria-label="Benchmarks">
-        <article class="panel"><div class="panel-heading"><h2>Concurrency and scaling</h2><a class="text-link" id="csv-download">Measurements CSV ↓</a></div><p class="note">Historical k6 tests used a simulated generator with real embedding and retrieval. Successful throughput excludes failed requests.</p>
+        <article class="panel"><div class="panel-heading"><h2>Concurrency and scaling</h2><a class="text-link" id="csv-download">Measurements CSV ↓</a></div><p class="note" id="load-note">k6 tests use a simulated generator with real embedding and retrieval. Successful throughput excludes failed requests.</p>
         <div class="filters bench"><label>Scaled services<select id="scope"><option value="load-simulated">All online services</option><option value="load-simulated-gateway">Gateway only</option></select></label><label>Measurement<select id="measure"></select></label></div><div id="bars"></div><details class="data-details"><summary>View measurements as a table</summary><div class="scroll" id="load-table"></div></details></article>
-        <article class="panel"><div class="panel-heading"><h2>Retrieval parameters</h2><a class="text-link" href="results/retrieval-study.json">Study JSON ↓</a></div><p class="note">Exact cosine retrieval over the candidate corpus. Recall counts distinct reference pages, precision counts chunks on a reference page.</p><div id="retrieval" class="scroll"></div></article>
+        <article class="panel" id="general-study" hidden><div class="panel-heading"><h2>Generalized parameter study</h2><a class="text-link" href="results/generalized-parameter-study.json">Study JSON ↓</a></div><p class="note" id="general-study-note"></p><div id="general-study-table" class="scroll"></div></article>
+        <article class="panel"><div class="panel-heading"><h2>Page retrieval study</h2><a class="text-link" href="results/retrieval-study.json">Study JSON ↓</a></div><p class="note">Historical exact cosine retrieval over the candidate corpus. Recall counts distinct reference pages, precision counts chunks on a reference page.</p><div id="retrieval" class="scroll"></div></article>
       </section>
       <section id="operations" class="view" hidden aria-label="Operations">
         <div class="ops-list">
          <article class="panel"><h2>Replica failover</h2><p>Inspect the queries recorded while an embedding replica or a Qdrant peer was paused.</p><a class="text-link" href="results/faults.json">Open failover evidence ↗</a></article>
          <article class="panel"><h2>Concurrent ingestion</h2><p>Inspect the live query, duplicate-file handling and malformed input recorded during ingestion.</p><a class="text-link" href="results/ingestion-demo.json">Open ingestion evidence ↗</a></article>
          <article class="panel"><h2>Monitoring and logs</h2><p>Grafana queries the deployment’s metrics and centralized logs. Public live panels depend on the host and its tunnel.</p><a class="text-link" id="grafana-ops" hidden>Open shared Grafana ↗</a></article>
-         <article class="panel"><h2>Deployment and API</h2><p>Find the Docker Compose setup, local query API, service topology and evaluation commands.</p><a class="text-link" href="https://github.com/Taha-Saleem-43/Compliance-RAG#readme">Open deployment guide ↗</a></article>
+         <article class="panel"><h2>Deployment and API</h2><p>Find the Docker Compose setup, local query API, service topology and evaluation commands.</p><a class="text-link" href="README.md">Open deployment guide ↗</a></article>
         </div>
       </section>
-      <noscript>This dashboard requires JavaScript. Open the <a href="https://github.com/Taha-Saleem-43/Compliance-RAG/tree/main/results">raw results</a> for the full evidence.</noscript>
+      <noscript>This dashboard requires JavaScript. Open the <a href="results/quality-holdout.json">raw results</a> for the full evidence.</noscript>
     </main>
   </div>
 </body>
